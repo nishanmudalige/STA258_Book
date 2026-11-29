@@ -1699,7 +1699,7 @@ $$6.5,\ 7.2,\ 5.8,\ 6.9,\ 7.5,\ 6.1,\ 5.9,\ 6.7,\ 7.0,\ 6.4$$
 
 The Normal Q--Q plot of these 10 values is shown below.
 
-```{r ch5-q3-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q3-qq, fig.alt="Normal Q-Q plot of the 10 sleep times. The x-axis shows theoretical standard normal quantiles (ticks at -1, 0 and 1); the y-axis shows sample quantiles in hours (ticks from 6 to 7.5). A red straight reference line is drawn through the points for the first and third quartiles. Points as (theoretical quantile, sorted value): (-1.55, 5.8), (-1.00, 5.9), (-0.66, 6.1), (-0.38, 6.4), (-0.12, 6.5), (0.12, 6.7), (0.38, 6.9), (0.66, 7.0), (1.00, 7.2), (1.55, 7.5). Caption: n = 10 students.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 sleep10 <- c(6.5,7.2,5.8,6.9,7.5,6.1,5.9,6.7,7.0,6.4)
 df_sleep10 <- data.frame(hours = sleep10)
@@ -2024,7 +2024,7 @@ $$(\bar{x}_1 - \bar{x}_2) \pm t_{df,\,\alpha/2} \cdot \sqrt{\frac{s_1^2}{n_1} + 
 $$\frac{s_1^2}{n_1} = \frac{22500}{20} = 1125, \qquad \frac{s_2^2}{n_2} = \frac{14400}{18} = 800$$
 
 **Welch degrees of freedom:**
-$$df = \frac{(1125 + 800)^2}{\dfrac{1125^2}{19} + \dfrac{800^2}{17}} = \frac{1925^2}{66{,}611.8421 + 37{,}647.0588} = \frac{3{,}705{,}625}{104{,}258.9009} \approx 35.5481 \approx 35$$
+$$df = \frac{(1125 + 800)^2}{\dfrac{1125^2}{19} + \dfrac{800^2}{17}} = \frac{1925^2}{66{,}611.8421 + 37{,}647.0588} = \frac{3{,}705{,}625}{104{,}258.9009} \approx 35.5425 \approx 35$$
 
 > 💡 **Exam tip:** If the Welch formula is too tedious, use the conservative approximation $df = \min(n_1-1,\ n_2-1) = \min(19,\ 17) = 17$. This gives a slightly larger $t^*$ and a wider (safer) interval.
 
@@ -2213,7 +2213,7 @@ Construct a **95% confidence interval** for $p_1 - p_2$, where $p_1$ is the true
 <div class="content">
 - Two-proportion $z$-interval:
 $$(\hat{p}_1 - \hat{p}_2) \pm z_{\alpha/2}\sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$$
-- Compute each $\hat{p}_i = x_i/n_i$ first, then the pooled standard error.
+- Compute each $\hat{p}_i = x_i/n_i$ first, then the unpooled standard error in the formula above (each sample uses its own $\hat{p}_i$). A pooled proportion is used only when testing $H_0: p_1 = p_2$ (see the Hypothesis Tests chapter), not for this confidence interval.
 - For 95%: $z_{0.025} = 1.96$.
 </div>
 </details>
@@ -2393,7 +2393,7 @@ A fitness coach wants to know whether a 6-week training program changes particip
 
 Let $d = \text{Before} - \text{After}$. The Normal Q--Q plot of the 10 paired differences $d_i$ is shown below.
 
-```{r ch5-q17-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q17-qq, fig.alt="Normal Q-Q plot of the 10 paired differences d. The x-axis shows theoretical standard normal quantiles (ticks at -1, 0 and 1); the y-axis shows sample quantiles (ticks at 2, 3, 4 and 5). A red straight reference line is drawn through the points for the first and third quartiles. Points as (theoretical quantile, sorted value): (-1.55, 2), (-1.00, 2), (-0.66, 2), (-0.38, 3), (-0.12, 3), (0.12, 3), (0.38, 3), (0.66, 4), (1.00, 4), (1.55, 5). Caption: n = 10 paired differences.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 before <- c(78,82,76,88,80,75,84,79,81,77)
 after  <- c(74,79,73,84,78,72,81,77,76,75)
@@ -2590,7 +2590,7 @@ qnorm(___)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For a two-sided interval at confidence level $1-\alpha$, the critical value is $z_{\alpha/2} = $ `qnorm(1 - alpha/2)`.
+- For a two-sided interval at confidence level $1-\alpha$, the critical value is $z_{\alpha/2}$, computed in R as `qnorm(1 - alpha/2)`.
 - For 92% confidence, $\alpha = 0.08$, so $\alpha/2 = 0.04$ and you need `qnorm(1 - 0.04)`.
 </div>
 </details>
@@ -2967,7 +2967,7 @@ The `$conf.int` output gives the 90% CI for $\mu_A - \mu_B$.
 
 <div class="exercise-box">
 <div class="exercise-label">Question 28</div>
-A pilot study of 20 students found that the sample standard deviation of daily study time is $s = 7.5$ hours per week. A researcher wants to estimate the true mean study time within $E = 2$ hours with **95% confidence**. The population standard deviation $\sigma$ is unknown.
+A pilot study of 20 students found that the sample standard deviation of weekly study time is $s = 7.5$ hours per week. A researcher wants to estimate the true mean weekly study time within $E = 2$ hours per week with **95% confidence**. The population standard deviation $\sigma$ is unknown.
 
 How large should the sample be? Use the iterative $t$-based method.
 </div>
@@ -3007,7 +3007,7 @@ The value has stabilized at $n = 57$.
 
 $$\boxed{n = 57}$$
 
-The researcher should survey at least **57 students** to estimate the mean study time within 2 hours with 95% confidence.
+The researcher should survey at least **57 students** to estimate the mean weekly study time within 2 hours per week with 95% confidence.
 </div>
 </details>
 
@@ -3156,7 +3156,7 @@ $$n = \frac{z_{\alpha/2}^2\,p^*(1-p^*)}{E^2}$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
 **Calculation:**
-$$n = \frac{(1.96)^2(0.32)(0.68)}{(0.03)^2} = \frac{3.8416 \times 0.2176}{0.0009} = \frac{0.8359}{0.0009} = 928.7\overline{7}$$
+$$n = \frac{(1.96)^2(0.32)(0.68)}{(0.03)^2} = \frac{3.8416 \times 0.2176}{0.0009} = \frac{0.83593216}{0.0009} \approx 928.81$$
 
 Since $n$ must be a whole number and we always **round up**:
 $$\boxed{n = 929}$$
@@ -3505,7 +3505,7 @@ At least **510 students per group** (1020 total) are required.
 <div class="exercise-label">Question 40</div>
 A researcher records the exam scores of $n = 25$ students. The Normal Q--Q plot below shows the distribution of these scores.
 
-```{r ch5-q40-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q40-qq, fig.alt="Normal Q-Q plot of the 25 exam scores. The x-axis shows theoretical standard normal quantiles (ticks from -2 to 2); the y-axis shows sample quantiles (ticks from 60 to 100). A red straight reference line is drawn through the points for the first and third quartiles. The sorted scores plotted from the lowest theoretical quantile (-2.05) to the highest (2.05) are: 64, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 93; the middle score, 78, is at theoretical quantile 0. Caption: n = 25 students.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 scores <- c(75,82,68,90,77,85,71,88,64,79,83,70,93,76,87,66,81,74,89,72,84,69,78,91,73)
 df_scores <- data.frame(score = scores)
@@ -3520,7 +3520,7 @@ ggplot(df_scores, aes(sample = score)) +
 
 **(a)** Based on the Q--Q plot, assess whether the normality assumption is reasonable for this sample, and state whether a one-sample $t$-procedure is appropriate.
 
-**(b)** Construct a **95% $t$-confidence interval** for the true mean exam score. Assume the population variance is unknown.
+**(b)** The sample mean of the 25 scores is $\bar{x} = 78.6$ and the sample standard deviation is $s \approx 8.40$. Construct a **95% $t$-confidence interval** for the true mean exam score. Assume the population variance is unknown.
 </div>
 
 <details data-type="hint">
@@ -3559,7 +3559,7 @@ The 95% $t$-CI for the true mean exam score is approximately $\mathbf{(75.13,\ 8
 <div class="exercise-label">Question 41</div>
 Researchers record braking distances (metres) for two car models under identical conditions. The side-by-side boxplots below compare the distributions for Car X ($n = 12$) and Car Y ($n = 12$).
 
-```{r ch5-q41-box, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q41-box, fig.alt="Side-by-side vertical boxplots of braking distance in metres for Car X and Car Y, 12 cars each, y-axis ticks from 30 to 40. Car X: box from about 34.1 to 35.9, median line at about 35.05, whiskers from 33.5 to 36.7. Car Y: box from about 31.4 to 38.7, median line at about 35.35, whiskers from 29.8 to 40.5. Neither group has separate outlier dots. Caption: n = 12 per group, Car X: low variance, Car Y: high variance.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 x_X <- c(34.2,36.1,33.8,35.4,34.9,36.7,33.5,35.2,34.6,36.3,33.9,35.8)
 x_Y <- c(31.5,38.4,29.8,40.2,33.1,37.6,30.4,39.7,32.8,38.1,31.2,40.5)
@@ -3581,7 +3581,7 @@ ggplot(df_brake, aes(x = car, y = distance, fill = car)) +
 
 The Normal Q--Q plots for each (small) group are shown below.
 
-```{r ch5-q41-qq, echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q41-qq, fig.alt="Two Normal Q-Q plots side by side, Car X on the left and Car Y on the right, each with theoretical standard normal quantiles on the x-axis (ticks at -1, 0 and 1), sample quantiles on the y-axis and a red straight reference line through the points for the first and third quartiles. Both panels use the theoretical quantiles -1.73, -1.15, -0.81, -0.55, -0.32, -0.10, 0.10, 0.32, 0.55, 0.81, 1.15, 1.73. Car X sorted values in that order (y-axis ticks 33 to 37): 33.5, 33.8, 33.9, 34.2, 34.6, 34.9, 35.2, 35.4, 35.8, 36.1, 36.3, 36.7. Car Y sorted values in that order (y-axis ticks 25 to 45): 29.8, 30.4, 31.2, 31.5, 32.8, 33.1, 37.6, 38.1, 38.4, 39.7, 40.2, 40.5.", echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 library(patchwork)
 x_X <- c(34.2,36.1,33.8,35.4,34.9,36.7,33.5,35.2,34.6,36.3,33.9,35.8)
@@ -3609,7 +3609,7 @@ p_X + p_Y
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- Car Y's box is much wider, indicating greater spread — this justifies **not** assuming equal variances.
+- Car Y's box is much taller, indicating greater spread — this justifies **not** assuming equal variances.
 - Because $n_X = n_Y = 12$ are both small, the Central Limit Theorem cannot be relied on for either group — check each group's own Q--Q plot for strong curvature or outliers.
 - Use `t.test(x_X, x_Y, var.equal = FALSE, conf.level = 0.95)$conf.int`.
 - The CI includes zero if there is no evidence of a difference in means.
@@ -3619,7 +3619,7 @@ p_X + p_Y
 <details data-type="answer">
 <summary>✅ Answer</summary>
 <div class="content">
-**(a)** Car X has a very compact box (low variance, $s_X \approx 1.06$ m), while Car Y's box is much wider (high variance, $s_Y \approx 4.15$ m), suggesting Car Y's braking distance is far less consistent.
+**(a)** Car X has a very compact box (low variance, $s_X \approx 1.06$ m), while Car Y's box is much taller (high variance, $s_Y \approx 4.15$ m), suggesting Car Y's braking distance is far less consistent.
 
 **(b)** The Car X points fall very close to the reference line, supporting normality. The Car Y points show slightly more scatter around the line — consistent with its larger variance — but there is no strong curvature or clear outlier, so normality is still a reasonable working assumption for both small samples. Since neither group shows a serious departure from normality, the Welch $t$-procedure (which already does not assume equal variances) is **appropriate**.
 
@@ -3642,7 +3642,7 @@ The 95% Welch CI for $\mu_X - \mu_Y$ is approximately $\mathbf{(-2.93,\ 2.44)}$.
 <div class="exercise-label">Question 42</div>
 The histogram below shows the distribution of nightly sleep durations (hours) for $n = 20$ participants in `sleep_study.csv`. The dashed line marks the sample mean.
 
-```{r ch5-q42-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q42-hist, fig.alt="Histogram of nightly sleep duration in hours for 20 participants, with 0.3-hour bars from 6.4 to 8.5 hours; each bar includes its right endpoint. Bar heights: 6.4-6.7 has 3, 6.7-7.0 has 3, 7.0-7.3 has 4, 7.3-7.6 has 2, 7.6-7.9 has 3, 7.9-8.2 has 4, 8.2-8.5 has 1. A dashed vertical line marks the sample mean, labelled x-bar = 7.41. Caption: n = 20 participants, dashed line = sample mean.", echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 sleep_hrs <- c(7.2,6.8,8.1,7.5,6.5,7.9,7.0,8.3,6.7,7.4,8.0,7.2,6.9,7.8,8.2,7.1,6.6,7.7,8.0,7.3)
 df_sleep <- data.frame(hours = sleep_hrs)
@@ -3713,7 +3713,7 @@ The 95% $t$-CI for the true mean sleep duration is approximately $\mathbf{(7.15,
 <div class="exercise-label">Question 43</div>
 The side-by-side boxplots below compare plant yields (kg) under two fertiliser treatments from `plant_yield.csv` ($n_A = n_B = 15$).
 
-```{r ch5-q43-box, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q43-box, fig.alt="Side-by-side vertical boxplots of yield in kg for Fertiliser A and Fertiliser B, 15 plants each, y-axis ticks from 44 to 56. Fertiliser A: box from 49.5 to 54.2, median line at 51.9, whiskers from 47.5 to 56.1. Fertiliser B: box from about 43.75 to 47.2, median line at 45.3, whiskers from 41.2 to 49.4. Neither group has separate outlier dots. Caption: n = 15 per group.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 fa <- c(52.1,48.7,55.3,49.2,53.8,47.5,56.1,50.4,54.6,48.1,51.9,53.2,49.8,55.7,50.0)
 fb <- c(45.3,42.8,48.1,43.6,46.9,41.2,49.4,44.7,47.5,42.3,45.8,46.1,43.9,48.6,44.2)
@@ -3733,7 +3733,7 @@ ggplot(df_yield, aes(x = group, y = yield, fill = group)) +
 
 Based on the boxplots, the two groups appear to have different means. Both groups are **small samples** ($n_A = n_B = 15$), so before comparing the means we should check the normality assumption. The Normal Q--Q plots for each group are shown below.
 
-```{r ch5-q43-qq, echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q43-qq, fig.alt="Two Normal Q-Q plots side by side, Fertiliser A on the left and Fertiliser B on the right, each with theoretical standard normal quantiles on the x-axis (ticks from -2 to 2), sample quantiles on the y-axis and a red straight reference line through the points for the first and third quartiles. Both panels use the theoretical quantiles -1.83, -1.28, -0.97, -0.73, -0.52, -0.34, -0.17, 0, 0.17, 0.34, 0.52, 0.73, 0.97, 1.28, 1.83. Fertiliser A sorted values in that order (y-axis ticks 45 to 55): 47.5, 48.1, 48.7, 49.2, 49.8, 50.0, 50.4, 51.9, 52.1, 53.2, 53.8, 54.6, 55.3, 55.7, 56.1. Fertiliser B sorted values in that order (y-axis ticks 42.5 to 50): 41.2, 42.3, 42.8, 43.6, 43.9, 44.2, 44.7, 45.3, 45.8, 46.1, 46.9, 47.5, 48.1, 48.6, 49.4.", echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 library(patchwork)
 fa <- c(52.1,48.7,55.3,49.2,53.8,47.5,56.1,50.4,54.6,48.1,51.9,53.2,49.8,55.7,50.0)
