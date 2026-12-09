@@ -2270,7 +2270,12 @@ A physiologist studying cardiovascular fitness measures resting heart rate ($y$,
 $\bar{x} = \dfrac{1+3+5+7+9}{5} = 5$, $\quad\bar{y} = \dfrac{80+74+70+65+62}{5} = 70.2$
 
 $$S_{xx} = \sum(x_i-\bar{x})^2 = (-4)^2+(-2)^2+0^2+2^2+4^2 = 16+4+0+4+16 = 40$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-4)(9.8)+(-2)(3.8)+(0)(-0.2)+(2)(-5.2)+(4)(-8.2) = -39.2-7.6+0-10.4-32.8 = -90$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-4)(9.8)+(-2)(3.8)+(0)(-0.2)+(2)(-5.2)+(4)(-8.2) \\
+&= -39.2-7.6+0-10.4-32.8 \\
+&= -90
+\end{aligned}$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-90}{40} = -2.25$$
@@ -2493,21 +2498,23 @@ For the data in Question 1 (rainfall and wheat yield):
 <summary>✅ Answer</summary>
 <div class="content">
 
-From Q1: $\hat{\beta}_1 \approx 0.01149$, $S_{xy} = 502.5$, $S_{yy} \approx 5.788$
+From Q1: $\hat{\beta}_1 = S_{xy}/S_{xx} = 502.5/43{,}750 \approx 0.01149$, $S_{xy} = 502.5$, $S_{yy} \approx 5.78833$
 
 **(a)**
-$$\text{SSR} = \hat{\beta}_1 S_{xy} = 0.01149 \times 502.5 \approx 5.772$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 5.788 - 5.772 \approx 0.017$$
-$$\text{SST} = S_{yy} = 5.788$$
-Verify: $\text{SSR} + \text{SSE} = 5.772 + 0.017 = 5.788 = \text{SST}$ ✓
+$$\text{SSR} = \hat{\beta}_1 S_{xy} = \frac{502.5}{43{,}750} \times 502.5 = \frac{502.5^2}{43{,}750} \approx 5.77157 \approx 5.772$$
+$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 5.78833 - 5.77157 \approx 0.01676 \approx 0.017$$
+$$\text{SST} = S_{yy} \approx 5.78833 \approx 5.788$$
+Verify (using more decimal places): $\text{SSR} + \text{SSE} = 5.77157 + 0.01676 = 5.78833 = \text{SST}$ ✓. (With three decimals, $5.772 + 0.017 = 5.789$ differs from $5.788$ only because of rounding.)
 
 **(b)**
 
 | Source | df | SS | MS |
 |--------|----|----|-----|
 | Regression | $1$ | $5.772$ | $\text{SSR}/1 = 5.772$ |
-| Error | $n-2=4$ | $0.017$ | $\text{SSE}/(n-2) = 0.017/4 \approx 0.00419$ |
+| Error | $n-2=4$ | $0.017$ | $\text{SSE}/(n-2) = 0.017/4 \approx 0.00425$ |
 | Total | $n-1=5$ | $5.788$ | |
+
+Note: $0.00425$ is computed from the rounded SSE $= 0.017$. Using the unrounded SSE $= 0.01676$ gives the true value $\text{MSE} = 0.01676/4 \approx 0.00419$, which has less rounding error, so $0.00419$ is used below.
 
 **(c)**
 $$R^2 = \frac{\text{SSR}}{\text{SST}} = \frac{5.772}{5.788} \approx 0.997$$
@@ -2597,7 +2604,7 @@ plot(m1, which = 1)
 
 $$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{1.512}{0.316} \approx 4.79, \quad df = n - 2 = 17, \quad \text{p-value} \approx 0.00017.$$
 
-Since p-value $\approx 0.00017 < 0.05$, we reject $H_0: \beta_1 = 0$ and conclude there is strong evidence that temperature is linearly associated with vapor pressure. However, given the clear model mis-specification observed in (b), this result should be interpreted with caution — the slope estimate is unreliable when the linearity assumption is violated.
+Since p-value $\approx 0.00017 < 0.05$, we reject $H_0: \beta_1 = 0$: within the fitted straight-line model, the slope is statistically significantly different from zero. However, the strong curvature and non-constant variance found in (a) and (b) show that a linear model is inappropriate for these data, so this result should not be read as evidence that the relationship between temperature and vapor pressure is linear. The significant positive slope only reflects that pressure tends to increase with temperature; an alternative model (for example, one based on a transformation such as $\log(\text{pressure})$) should be considered.
 
 </div>
 </details>
@@ -2749,17 +2756,18 @@ $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{1496.64}{295.44} \approx 5.066$$
 $$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 30.17 - 5.066(13.25) = 30.17 - 67.12 \approx -36.94$$
 
 **(b)**
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 8106.08 - 5.066(1496.64) = 8106.08 - 7582.0 \approx 524.1$$
+To avoid rounding error, the unrounded value $\hat{\beta}_1 = 1496.64/295.44 \approx 5.065800$ is used from here on.
+$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 8106.08 - 5.065800(1496.64) = 8106.08 - 7581.68 \approx 524.40$$
 
 **(c)**
-$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{524.1}{31-2} = \frac{524.1}{29} \approx 18.07$$
-$$\hat{\sigma} = \sqrt{18.07} \approx 4.251$$
-$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{524.1}{8106.08} \approx 0.935$$
-$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{4.251}{\sqrt{295.44}} \approx \frac{4.251}{17.19} \approx 0.247$$
+$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{524.40}{31-2} = \frac{524.40}{29} \approx 18.083$$
+$$\hat{\sigma} = \sqrt{18.083} \approx 4.252$$
+$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{524.40}{8106.08} \approx 0.935$$
+$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{4.252}{\sqrt{295.44}} \approx \frac{4.252}{17.19} \approx 0.2474$$
 
 **(d)**
-$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{5.066}{0.247} \approx 20.51$$
-Since $t = 20.51 > t_{0.05,\,29} = 1.699$, reject $H_0$. There is strong evidence that tree girth is positively linearly related to volume.
+$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{5.0658}{0.2474} \approx 20.48$$
+Since $t = 20.48 > t_{0.05,\,29} = 1.699$, reject $H_0$. There is strong evidence that tree girth is positively linearly related to volume.
 
 </div>
 </details>
@@ -2859,7 +2867,12 @@ An environmental scientist records annual average temperature ($x$, °C) and the
 $\bar{x} = \dfrac{-2+(-1)+0+1+2+3+4+5}{8} = \dfrac{12}{8} = 1.5$, $\quad\bar{y} = \dfrac{18+15+13+10+8+6+4+2}{8} = \dfrac{76}{8} = 9.5$
 
 $$S_{xx} = \sum(x_i-\bar{x})^2 = (-3.5)^2+(-2.5)^2+(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2+(2.5)^2+(3.5)^2 = 42$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-3.5)(8.5)+(-2.5)(5.5)+(-1.5)(3.5)+(-0.5)(0.5)+(0.5)(-1.5)+(1.5)(-3.5)+(2.5)(-5.5)+(3.5)(-7.5) = -95$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-3.5)(8.5)+(-2.5)(5.5)+(-1.5)(3.5)+(-0.5)(0.5) \\
+&\quad +(0.5)(-1.5)+(1.5)(-3.5)+(2.5)(-5.5)+(3.5)(-7.5) \\
+&= -95
+\end{aligned}$$
 $$S_{yy} = \sum(y_i-\bar{y})^2 = 8.5^2+5.5^2+3.5^2+0.5^2+(-1.5)^2+(-3.5)^2+(-5.5)^2+(-7.5)^2 = 216$$
 
 **(a)**
@@ -2946,9 +2959,30 @@ m1 <- lm(y1~x1, data=anscombe); m2 <- lm(y2~x2, data=anscombe)
 m3 <- lm(y3~x3, data=anscombe); m4 <- lm(y4~x4, data=anscombe)
 sapply(list(m1,m2,m3,m4), function(m)
   c(b0=coef(m)[1], b1=coef(m)[2], R2=summary(m)$r.squared, sigma=summary(m)$sigma))
+
+# (b) Scatter plots with fitted lines (2x2 grid)
+par(mfrow = c(2, 2))
+for (i in 1:4) {
+  plot(anscombe[, i], anscombe[, i + 4], main = paste("Dataset", i),
+       xlab = paste0("x", i), ylab = paste0("y", i))
+  abline(list(m1, m2, m3, m4)[[i]], col = "blue")
+}
 ```
 
 **(a)** All four models give $\hat{\beta}_0 \approx 3.0$, $\hat{\beta}_1 \approx 0.5$, $R^2 \approx 0.667$, $\hat{\sigma} \approx 1.24$ — almost identical.
+
+**(b)** The four scatter plots with their fitted lines should look similar to the reference plot below. Although all four fitted lines are essentially the same line, $\hat{y} \approx 3 + 0.5x$, the point patterns are very different. In Dataset 1, the points scatter fairly evenly around the line. In Dataset 2, the points follow a smooth curve that rises and then falls, so the line misses the pattern. In Dataset 3, ten points lie almost exactly on a straight line, while one point (at $x = 13$, $y \approx 12.7$) sits well above it and pulls the fitted line upward. In Dataset 4, ten points share the same $x$-value ($x = 8$) and one point lies far to the right (at $x = 19$, $y = 12.5$); that single point determines the slope of the fitted line.
+
+```{r ch9q13anscombe, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Reference solution: scatter plots of the four Anscombe datasets with their fitted regression lines.", fig.alt="Two-by-two grid of scatter plots, one for each Anscombe dataset, each with the same fitted line of about y = 3 + 0.5x. Dataset 1: points scattered evenly around the line. Dataset 2: points follow a smooth curve that rises and then falls. Dataset 3: points lie almost exactly on a straight line except one point well above it at x = 13. Dataset 4: ten points stacked vertically at x = 8 and one point far to the right at x = 19.", fig.width=8, fig.height=6.5}
+data(anscombe)
+m_list <- lapply(1:4, function(i) lm(anscombe[, i + 4] ~ anscombe[, i]))
+par(mfrow = c(2, 2))
+for (i in 1:4) {
+  plot(anscombe[, i], anscombe[, i + 4], main = paste("Dataset", i),
+       xlab = paste0("x", i), ylab = paste0("y", i), pch = 19, col = "grey30")
+  abline(m_list[[i]], col = "blue")
+}
+```
 
 **(c)** The scatter plots reveal that only Dataset 1 is actually linear; Dataset 2 is curved, Dataset 3 has an outlier distorting an otherwise perfect fit, and Dataset 4 has a vertical cluster with one influential point at an extreme $x$-value. This illustrates that **summary statistics alone are insufficient** — scatter plots and residuals-vs-fitted plots must always be examined.
 
@@ -3176,33 +3210,37 @@ $\bar{x} = \dfrac{5+10+15+20+25+30+35}{7} = \dfrac{140}{7} = 20$, $\quad\bar{y} 
 
 $$S_{xx} = \sum(x_i-\bar{x})^2 = (-15)^2+(-10)^2+(-5)^2+0^2+5^2+10^2+15^2 = 225+100+25+0+25+100+225 = 700$$
 $$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-15)(-6.986)+(-10)(-4.286)+(-5)(-1.886)+(0)(-0.086)+(5)(2.714)+(10)(4.414)+(15)(6.114) = 306.5$$
-$$S_{yy} = \sum(y_i-\bar{y})^2 \approx 134.97$$
+$$S_{yy} = \sum(y_i-\bar{y})^2 \approx 134.968571$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{306.5}{700} \approx 0.4379$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 11.086 - 0.4379(20) = 11.086 - 8.757 \approx 2.329$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 134.97 - 0.4379(306.5) = 134.97 - 134.21 \approx 0.765$$
-$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{0.765}{134.97} \approx 0.994$$
+$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = \frac{77.6}{7} - \frac{306.5}{700}(20) = 11.085714 - 8.757143 \approx 2.329$$
+$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 134.9685714 - \frac{306.5}{700}(306.5) = 134.9685714 - 134.2032143 \approx 0.765357$$
+
+SSE is a small difference between two large numbers, so keep full precision here: rounding to $S_{yy} \approx 134.97$ and $\hat{\beta}_1 \approx 0.4379$ first would give $134.97 - 134.2164 \approx 0.754$ instead.
+$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{0.765357}{134.968571} \approx 0.994$$
 
 **(b)**
 
-| $x$ | $y$ | $\hat{y} = 2.329 + 0.4379x$ | $e_i = y_i - \hat{y}_i$ |
-|-----|-----|-----------------------------|--------------------------|
-| 5   | 4.1  | $2.329+0.4379(5)=4.519$  | $4.1-4.519=-0.419$  |
-| 10  | 6.8  | $2.329+0.4379(10)=6.708$ | $6.8-6.708=0.092$   |
-| 15  | 9.2  | $2.329+0.4379(15)=8.897$ | $9.2-8.897=0.303$   |
-| 20  | 11.0 | $2.329+0.4379(20)=11.087$| $11.0-11.087=-0.087$|
-| 25  | 13.8 | $2.329+0.4379(25)=13.277$| $13.8-13.277=0.523$ |
-| 30  | 15.5 | $2.329+0.4379(30)=15.466$| $15.5-15.466=0.034$ |
-| 35  | 17.2 | $2.329+0.4379(35)=17.656$| $17.2-17.656=-0.456$|
+To avoid rounding error in the residuals, the fitted values below use the unrounded coefficients $\hat{\beta}_0 = 2.328571$ and $\hat{\beta}_1 = 306.5/700 = 0.437857$.
 
-$\sum e_i \approx -0.419+0.092+0.303-0.087+0.523+0.034-0.456 = -0.010 \approx 0$ ✓ (small rounding discrepancy)
+| $x$ | $y$ | $\hat{y} = 2.328571 + 0.437857x$ | $e_i = y_i - \hat{y}_i$ |
+|-----|-----|-----------------------------|--------------------------|
+| 5   | 4.1  | $4.518$  | $4.1-4.518=-0.418$  |
+| 10  | 6.8  | $6.707$  | $6.8-6.707=0.093$   |
+| 15  | 9.2  | $8.896$  | $9.2-8.896=0.304$   |
+| 20  | 11.0 | $11.086$ | $11.0-11.086=-0.086$|
+| 25  | 13.8 | $13.275$ | $13.8-13.275=0.525$ |
+| 30  | 15.5 | $15.464$ | $15.5-15.464=0.036$ |
+| 35  | 17.2 | $17.654$ | $17.2-17.654=-0.454$|
+
+$\sum e_i = -0.418+0.093+0.304-0.086+0.525+0.036-0.454 = 0$ ✓
 
 **(c)**
-$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{0.765}{7-2} = \frac{0.765}{5} \approx 0.153$$
-$$\hat{\sigma} = \sqrt{0.153} \approx 0.391$$
-$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{0.391}{\sqrt{700}} \approx \frac{0.391}{26.46} \approx 0.0148$$
-$$\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) = 0.4379 \pm 2.571(0.0148) = 0.4379 \pm 0.0380 = (0.400,\ 0.476)$$
+$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{0.765357}{7-2} = \frac{0.765357}{5} \approx 0.153071$$
+$$\hat{\sigma} = \sqrt{0.153071} \approx 0.3912$$
+$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{0.3912}{\sqrt{700}} \approx \frac{0.3912}{26.458} \approx 0.014788$$
+$$\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) = 0.437857 \pm 2.571(0.014788) = 0.437857 \pm 0.038020 = (0.400,\ 0.476)$$
 
 **(d)**
 $$\hat{y} = 2.329 + 0.4379(40) = 2.329 + 17.516 \approx 19.84 \text{ cm}$$
@@ -3742,13 +3780,13 @@ The R output below is from a regression of tomato `yield` (kg/plant) on `sunligh
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
     (Intercept)   0.4800     0.3120   1.538   0.1430
-    sunlight      0.5900     0.0475  12.421  1.8e-10 ***
+    sunlight      0.5900     0.0475  12.421  1.25e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 0.321 on 16 degrees of freedom
     Multiple R-squared:  0.9061,  Adjusted R-squared:  0.9002
-    F-statistic: 154.3 on 1 and 16 DF,  p-value: 1.8e-10
+    F-statistic: 154.3 on 1 and 16 DF,  p-value: 1.25e-09
 :::
 
 (a) Write the fitted regression equation.
@@ -3783,7 +3821,7 @@ The R output below is from a regression of tomato `yield` (kg/plant) on `sunligh
 
 **(c)**
 $$H_0: \beta_1 = 0 \quad\text{vs}\quad H_a: \beta_1 \neq 0$$
-$t = 12.421$, p-value $= 1.8 \times 10^{-10} < 0.05$. We reject $H_0$. There is very strong evidence that daily sunlight hours is a significant linear predictor of yield.
+$t = 12.421$, p-value $= 1.25 \times 10^{-9} < 0.05$. We reject $H_0$. There is very strong evidence that daily sunlight hours is a significant linear predictor of yield.
 
 **(d)** Each additional hour of sunlight per day is associated with an average increase of $0.590$ kg in tomato yield per plant.
 
@@ -3838,7 +3876,7 @@ Two researchers each fit a simple linear regression model to predict student GPA
 
 **(c)** Not a reasonable conclusion. An $R^2$ less than 1 simply means the model does not explain all variability in GPA — which is expected, since GPA is influenced by many factors beyond a single predictor. Whether a model is "good" depends on context and purpose; $R^2 = 0.61$ is often considered a reasonable fit for behavioral data.
 
-**(d)** Model 1. It has higher $R^2$, lower $\hat{\sigma}$, and lower SSE, so it produces more accurate predictions of GPA.
+**(d)** Model 1. It has higher $R^2$, lower $\hat{\sigma}$, and lower SSE, indicating better fit and smaller residual error on the observed data. Based on the available information, Model 1 would be preferred for prediction, although out-of-sample validation would be needed to confirm its predictive accuracy.
 
 </div>
 </details>
@@ -4548,14 +4586,14 @@ A pharmacologist investigates the relationship between caffeine dose ($x$, mg) a
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [A]       5.18    6.68   <2e-16 ***
-    caffeine       0.45     [B]     9.00   <2e-16 ***
+    (Intercept)   [A]       4.2251  8.19   1.14e-08 ***
+    caffeine       0.45     [B]     9.00   1.81e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 7.2 on [C] degrees of freedom
-    Multiple R-squared:  0.757,   Adjusted R-squared:  0.745
-    F-statistic: 81.0 on 1 and [C] DF,  p-value: < 2e-16
+    Multiple R-squared:  0.757,   Adjusted R-squared:  0.748
+    F-statistic: 81.0 on 1 and [C] DF,  p-value: 1.81e-09
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_0$), **[B]** ($\text{SE}(\hat{\beta}_1)$), and **[C]** (residual degrees of freedom). Show all calculations.
@@ -4701,14 +4739,14 @@ A quality engineer records the age ($x$, years) and efficiency rating ($y$, %) o
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [A]        6.30    15.11   <2e-16 ***
-    age           -2.80      0.28    [B]     <2e-16 ***
+    (Intercept)   [A]        2.96    32.16   <2e-16 ***
+    age           -2.80      0.28    [B]     3.16e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 4.5 on [C] degrees of freedom
     Multiple R-squared:  0.833,   Adjusted R-squared:  0.825
-    F-statistic: 100 on 1 and [C] DF,  p-value: < 2e-16
+    F-statistic: 100 on 1 and [C] DF,  p-value: 3.16e-09
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_0$), **[B]** ($t$-statistic for `age`), and **[C]** (residual degrees of freedom). Show all calculations.
@@ -4771,14 +4809,14 @@ A utility company models the relationship between the average daily high tempera
 
     Coefficients:
                   Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   280.00     14.20   19.72   <2e-16 ***
-    temperature    -4.50      [A]    -9.00   3.1e-07 ***
+    (Intercept)   280.00     14.20   19.72   1.30e-11 ***
+    temperature    -4.50      [A]    -9.00   3.39e-07 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 3.8 on [B] degrees of freedom
-    Multiple R-squared:  0.853,   Adjusted R-squared:  0.843
-    F-statistic: 81.0 on 1 and [B] DF,  p-value: 3.1e-07
+    Multiple R-squared:  0.853,   Adjusted R-squared:  0.842
+    F-statistic: 81.0 on 1 and [B] DF,  p-value: 3.39e-07
 :::
 
 (a) Fill in **[A]** ($\text{SE}(\hat{\beta}_1)$) and **[B]** (residual degrees of freedom). Show all calculations.
@@ -4839,14 +4877,14 @@ A real estate analyst models the relationship between distance from the city cen
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [B]        0.45     8.44   <2e-16 ***
-    distance      [A]        0.020   -6.00   <2e-16 ***
+    (Intercept)   [B]        0.2148  17.69   7.90e-13 ***
+    distance      [A]        0.020   -6.00   1.13e-05 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 0.35 on 18 degrees of freedom
     Multiple R-squared:  0.667,   Adjusted R-squared:  0.648
-    F-statistic: 36.0 on 1 and 18 DF,  p-value: < 2e-16
+    F-statistic: 36.0 on 1 and 18 DF,  p-value: 1.13e-05
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_1$) and **[B]** ($\hat{\beta}_0$). Show all calculations.
@@ -5104,7 +5142,7 @@ ggplot(df47, aes(x, resid)) +
 <div class="exercise-box">
 <div class="exercise-label">Question 47</div>
 
-A manufacturing analyst fits a simple linear regression of per-unit production cost ($y$, \$) on production batch size ($x$, units) using $n=50$ batches. Figure \@ref(fig:ch9q48resid) shows the residuals-vs-fitted-values plot from the fitted model.
+A manufacturing analyst fits a simple linear regression of per-unit production cost ($y$, \$) on production batch size ($x$, units) using $n=50$ batches. Figure \@ref(fig:ch9q48resid) shows the residuals-vs-fitted-values plot from the fitted model. The fitted slope is negative (predicted per-unit cost decreases as batch size increases), so lower fitted costs correspond to larger batches and higher fitted costs to smaller batches.
 
 ```{r ch9q48resid, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Residuals-vs-fitted plot from a regression of per-unit production cost on batch size.", fig.width=5.5, fig.height=4}
 library(ggplot2)
@@ -5145,11 +5183,11 @@ ggplot(df48, aes(Fitted, Residuals)) +
 <summary>✅ Answer</summary>
 <div class="content">
 
-**(a)** The residuals are widely scattered at low fitted values (small batches) and become noticeably tighter around zero as the fitted values increase (larger batches) — the opposite of a "fan opening to the right"; here the funnel narrows as fitted values increase.
+**(a)** Reading the plot from left to right, the residuals are widely scattered at low fitted values and become noticeably tighter around zero as the fitted values increase — the opposite of a "fan opening to the right"; here the funnel narrows as fitted values increase. Because the fitted slope is negative, low fitted costs correspond to large batches and high fitted costs to small batches, so the residual spread is largest for large batches and smallest for small batches.
 
-**(b)** This calls into question the **constant variance (homoscedasticity)** assumption: $\text{Var}(\varepsilon_i) = \sigma^2$ for all $i$. Instead, the error variance appears to be larger for small batches and smaller for large batches, i.e., the variance is not constant across the range of fitted values.
+**(b)** This calls into question the **constant variance (homoscedasticity)** assumption: $\text{Var}(\varepsilon_i) = \sigma^2$ for all $i$. Instead, the error variance appears to be larger at low fitted values (large batches) and smaller at high fitted values (small batches), i.e., the variance is not constant across the range of fitted values.
 
-**(c)** For small batches, fixed setup and changeover costs are spread across only a few units, so the per-unit cost is highly sensitive to small differences in efficiency from run to run — producing high variability. For large batches, those fixed costs are averaged over many more units, and efficiencies of scale tend to stabilize the per-unit cost, producing low variability.
+**(c)** Large batches take much longer to produce, so they are more exposed to conditions that change during a run — for example, switching to a new lot of raw material, machine wear or a breakdown partway through, overtime and shift changes, or scheduling disruptions. Depending on how many of these events occur, the per-unit cost of a large batch can end up noticeably higher or lower than predicted, producing high variability. Small batches are completed quickly under more uniform conditions, so their per-unit costs stay closer to the fitted values, producing low variability.
 
 **(d)** No, linearity does not appear to be violated here: aside from the change in spread, the residuals are centred around zero across the *entire* range of fitted values, with no obvious curve (no systematic rise-then-fall or fall-then-rise pattern). To distinguish the two issues: for **linearity**, look at whether the *centre* of the point cloud drifts away from the zero line and curves as you scan left to right; for **constant variance**, look at whether the *width* of the vertical band of points changes as you scan left to right, regardless of whether its centre stays at zero.
 
@@ -5229,7 +5267,7 @@ mk <- function(df, tt) {
 - **Panel (C):** the vertical spread of the residuals visibly widens (or narrows) as the fitted values increase, rather than staying roughly constant — a "fan" or "funnel" shape indicating the error variance is not constant.
 - **Panel (D):** nearly all of the residuals fall inside a narrow, randomly-scattered band around zero, but a single point lies far outside that band, clearly separated from the rest of the cloud — an unusual observation that warrants investigation.
 
-**(c)** Panel (A) only. Its residuals scatter randomly in a horizontal band of roughly constant width around zero, with no curvature and no extreme points, so the assumptions needed for valid inference (linearity, constant variance, absence of unusual/influential points) all appear reasonably satisfied. In Panels (B)–(D), at least one assumption is questionable, so $t$-tests, confidence intervals, and predictions from those fitted lines should be treated with caution until the underlying issue (curvature, non-constant variance, or the unusual point) is addressed.
+**(c)** Panel (A) only. Its residuals scatter randomly in a horizontal band of roughly constant width around zero, with no curvature and no extreme points, so the assumptions that this plot can check (linearity, constant variance, absence of unusual/influential points) all appear reasonably satisfied. However, a residuals-vs-fitted plot cannot establish that the errors are Normal or independent: formal inference for Panel (A) is reasonable only if those assumptions also hold. Normality can be checked with a Normal Q–Q plot of the residuals, and independence must be judged from the study design (e.g., random sampling, no repeated measurements on the same unit, no time ordering). In Panels (B)–(D), at least one assumption is questionable, so $t$-tests, confidence intervals, and predictions from those fitted lines should be treated with caution until the underlying issue (curvature, non-constant variance, or the unusual point) is addressed.
 
 </div>
 </details>
