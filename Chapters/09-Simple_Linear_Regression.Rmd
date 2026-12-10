@@ -388,6 +388,7 @@ b\) R-code
 
     abline(linear.reg, col = "red", lty = 2)
 :::
+:::::
 
 
 
@@ -2218,18 +2219,39 @@ An agronomist records the amount of rainfall ($x$, in mm) and the corresponding 
 <div class="content">
 
 **(a)**
-$$\bar{x} = \frac{\sum x_i}{n} = \frac{200+250+300+350+400+450}{6} = \frac{1950}{6} = 325$$
-$$\bar{y} = \frac{\sum y_i}{n} = \frac{2.1+2.8+3.4+3.9+4.5+5.0}{6} = \frac{21.7}{6} \approx 3.617$$
-$$S_{xx} = \sum x_i^2 - n\bar{x}^2 = (200^2+250^2+300^2+350^2+400^2+450^2) - 6(325)^2 = 677{,}500 - 633{,}750 = 43{,}750$$
-$$S_{xy} = \sum x_i y_i - n\bar{x}\bar{y} = (420+700+1020+1365+1800+2250) - 6(325)(3.617) = 7{,}555 - 7{,}052.5 = 502.5$$
+$$\begin{aligned}
+\bar{x} &= \frac{\sum x_i}{n} = \frac{200+250+300+350+400+450}{6} \\
+&= \frac{1950}{6} = 325 \\[4pt]
+\bar{y} &= \frac{\sum y_i}{n} = \frac{2.1+2.8+3.4+3.9+4.5+5.0}{6} \\
+&= \frac{21.7}{6} \approx 3.617
+\end{aligned}$$
+$$\begin{aligned}
+S_{xx} &= \sum x_i^2 - n\bar{x}^2 \\
+&= (200^2+250^2+300^2 \\
+&\qquad +350^2+400^2+450^2) - 6(325)^2 \\
+&= 677{,}500 - 633{,}750 \\
+&= 43{,}750
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum x_i y_i - n\bar{x}\bar{y} \\
+&= (420+700+1020+1365+1800+2250) \\
+&\quad - 6(325)\left(\frac{21.7}{6}\right) \\
+&= 7{,}555 - 7{,}052.5 = 502.5
+\end{aligned}$$
 
 **(b)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{502.5}{43{,}750} \approx 0.01149$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 3.617 - 0.01149(325) = 3.617 - 3.734 \approx -0.116$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 3.617 - 0.01149(325) \\
+&= 3.617 - 3.734 \approx -0.116
+\end{aligned}$$
 $$\hat{y} = -0.116 + 0.01149\,x$$
 
 **(c)**
-$$\hat{y} = -0.116 + 0.01149(320) = -0.116 + 3.677 \approx 3.56 \text{ tonnes/ha}$$
+$$\begin{aligned}
+\hat{y} &= -0.116 + 0.01149(320) \\
+&= -0.116 + 3.677 \approx 3.56 \text{ tonnes/ha}
+\end{aligned}$$
 
 **(d)** For each additional mm of rainfall, the predicted wheat yield increases by approximately 0.0115 tonnes per hectare.
 
@@ -2267,20 +2289,35 @@ A physiologist studying cardiovascular fitness measures resting heart rate ($y$,
 <summary>✅ Answer</summary>
 <div class="content">
 
-$\bar{x} = \dfrac{1+3+5+7+9}{5} = 5$, $\quad\bar{y} = \dfrac{80+74+70+65+62}{5} = 70.2$
-
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-4)^2+(-2)^2+0^2+2^2+4^2 = 16+4+0+4+16 = 40$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-4)(9.8)+(-2)(3.8)+(0)(-0.2)+(2)(-5.2)+(4)(-8.2) = -39.2-7.6+0-10.4-32.8 = -90$$
+$$\begin{aligned}
+\bar{x} &= \frac{1+3+5+7+9}{5} = 5 \\[4pt]
+\bar{y} &= \frac{80+74+70+65+62}{5} = 70.2
+\end{aligned}$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-4)^2+(-2)^2+0^2+2^2+4^2 \\
+&= 16+4+0+4+16 = 40
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-4)(9.8)+(-2)(3.8)+(0)(-0.2) \\
+&\quad +(2)(-5.2)+(4)(-8.2) \\
+&= -39.2-7.6+0-10.4-32.8 \\
+&= -90
+\end{aligned}$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-90}{40} = -2.25$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 70.2 - (-2.25)(5) = 70.2 + 11.25 = 81.45$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 70.2 - (-2.25)(5) \\
+&= 70.2 + 11.25 = 81.45
+\end{aligned}$$
 Fitted line: $\hat{y} = 81.45 - 2.25x$
 
 **(b)**
 
-| $x$ | $y$ | $\hat{y} = 81.45 - 2.25x$ | $e_i = y_i - \hat{y}_i$ |
-|-----|-----|---------------------------|--------------------------|
+| $x$ | $y$ | $\hat{y}_i$ | $e_i = y_i - \hat{y}_i$ |
+|-----|-----|-------------------------------|-------------------------|
 | 1 | 80 | $81.45-2.25(1)=79.20$ | $80-79.20=0.80$ |
 | 3 | 74 | $81.45-2.25(3)=74.70$ | $74-74.70=-0.70$ |
 | 5 | 70 | $81.45-2.25(5)=70.20$ | $70-70.20=-0.20$ |
@@ -2329,7 +2366,10 @@ The R dataset `women` contains the average height (inches) and weight (pounds) o
 
 **(b)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{966}{280} = 3.45$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 136.73 - 3.45(65) = 136.73 - 224.25 \approx -87.52$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 136.73 - 3.45(65) \\
+&= 136.73 - 224.25 \approx -87.52
+\end{aligned}$$
 
 **(c)**
 $$R^2 = 1 - \frac{\text{SSE}}{\text{SST}} = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{30.23}{3362.93} \approx 0.991$$
@@ -2443,7 +2483,10 @@ $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{2000}{400} = 5$$
 $$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 150 - 5(8) = 150 - 40 = 110$$
 
 **(b)**
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 12{,}500 - 5(2000) = 12{,}500 - 10{,}000 = 2500$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} = 12{,}500 - 5(2000) \\
+&= 12{,}500 - 10{,}000 = 2500
+\end{aligned}$$
 $$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{2500}{20-2} = \frac{2500}{18} \approx 138.9$$
 $$\hat{\sigma} = \sqrt{138.9} \approx 11.79$$
 
@@ -2453,7 +2496,11 @@ $$|r| = \sqrt{R^2} = \sqrt{0.80} \approx 0.894$$
 
 **(d)**
 $$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{11.79}{\sqrt{400}} = \frac{11.79}{20} \approx 0.589$$
-$$\hat{\beta}_1 \pm t_{0.025,\,18}\cdot\text{SE}(\hat{\beta}_1) = 5 \pm 2.101(0.589) = 5 \pm 1.238 = (3.762,\ 6.238)$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18}\cdot\text{SE}(\hat{\beta}_1) &= 5 \pm 2.101(0.589) \\
+&= 5 \pm 1.238 \\
+&= (3.762,\ 6.238)
+\end{aligned}$$
 
 </div>
 </details>
@@ -2493,21 +2540,29 @@ For the data in Question 1 (rainfall and wheat yield):
 <summary>✅ Answer</summary>
 <div class="content">
 
-From Q1: $\hat{\beta}_1 \approx 0.01149$, $S_{xy} = 502.5$, $S_{yy} \approx 5.788$
+From Q1: $\hat{\beta}_1 = S_{xy}/S_{xx} = 502.5/43{,}750 \approx 0.01149$, $S_{xy} = 502.5$, $S_{yy} \approx 5.78833$
 
 **(a)**
-$$\text{SSR} = \hat{\beta}_1 S_{xy} = 0.01149 \times 502.5 \approx 5.772$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 5.788 - 5.772 \approx 0.017$$
-$$\text{SST} = S_{yy} = 5.788$$
-Verify: $\text{SSR} + \text{SSE} = 5.772 + 0.017 = 5.788 = \text{SST}$ ✓
+$$\begin{aligned}
+\text{SSR} &= \hat{\beta}_1 S_{xy} = \frac{502.5}{43{,}750} \times 502.5 \\
+&= \frac{502.5^2}{43{,}750} \approx 5.77157 \approx 5.772
+\end{aligned}$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} = 5.78833 - 5.77157 \\
+&\approx 0.01676 \approx 0.017
+\end{aligned}$$
+$$\text{SST} = S_{yy} \approx 5.78833 \approx 5.788$$
+Verify (using more decimal places): $\text{SSR} + \text{SSE} = 5.77157 + 0.01676 = 5.78833 = \text{SST}$ ✓. (With three decimals, $5.772 + 0.017 = 5.789$ differs from $5.788$ only because of rounding.)
 
 **(b)**
 
 | Source | df | SS | MS |
 |--------|----|----|-----|
-| Regression | $1$ | $5.772$ | $\text{SSR}/1 = 5.772$ |
-| Error | $n-2=4$ | $0.017$ | $\text{SSE}/(n-2) = 0.017/4 \approx 0.00419$ |
+| Regression | $1$ | $5.772$ | $5.772/1 = 5.772$ |
+| Error | $n-2=4$ | $0.017$ | $0.017/4 \approx 0.00425$ |
 | Total | $n-1=5$ | $5.788$ | |
+
+Note: $0.00425$ is computed from the rounded SSE $= 0.017$. Using the unrounded SSE $= 0.01676$ gives the true value $\text{MSE} = 0.01676/4 \approx 0.00419$, which has less rounding error, so $0.00419$ is used below.
 
 **(c)**
 $$R^2 = \frac{\text{SSR}}{\text{SST}} = \frac{5.772}{5.788} \approx 0.997$$
@@ -2595,9 +2650,13 @@ plot(m1, which = 1)
 
 **(c)** From the `summary()` output: $\hat{\sigma}^2 = 150.8^2 \approx 22{,}745$; $\text{SE}(\hat{\beta}_1) \approx 0.316$.
 
-$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{1.512}{0.316} \approx 4.79, \quad df = n - 2 = 17, \quad \text{p-value} \approx 0.00017.$$
+$$\begin{aligned}
+t &= \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{1.512}{0.316} \approx 4.79 \\
+df &= n - 2 = 17 \\
+\text{p-value} &\approx 0.00017
+\end{aligned}$$
 
-Since p-value $\approx 0.00017 < 0.05$, we reject $H_0: \beta_1 = 0$ and conclude there is strong evidence that temperature is linearly associated with vapor pressure. However, given the clear model mis-specification observed in (b), this result should be interpreted with caution — the slope estimate is unreliable when the linearity assumption is violated.
+Since p-value $\approx 0.00017 < 0.05$, we reject $H_0: \beta_1 = 0$: within the fitted straight-line model, the slope is statistically significantly different from zero. However, the strong curvature and non-constant variance found in (a) and (b) show that a linear model is inappropriate for these data, so this result should not be read as evidence that the relationship between temperature and vapor pressure is linear. The significant positive slope only reflects that pressure tends to increase with temperature; an alternative model (for example, one based on a transformation such as $\log(\text{pressure})$) should be considered.
 
 </div>
 </details>
@@ -2637,8 +2696,14 @@ A regression with $n = 25$ observations produces the following partial ANOVA tab
 
 **(a)**
 $$\text{SSE} = \text{SST} - \text{SSR} = 800 - 640 = 160$$
-$$df(\text{Error}) = n - 2 = 25 - 2 = 23, \qquad df(\text{Total}) = n - 1 = 25 - 1 = 24$$
-$$\text{MSR} = \frac{\text{SSR}}{1} = \frac{640}{1} = 640, \qquad \text{MSE} = \frac{\text{SSE}}{n-2} = \frac{160}{23} \approx 6.96$$
+$$\begin{aligned}
+df(\text{Error}) &= n - 2 = 25 - 2 = 23 \\
+df(\text{Total}) &= n - 1 = 25 - 1 = 24
+\end{aligned}$$
+$$\begin{aligned}
+\text{MSR} &= \frac{\text{SSR}}{1} = \frac{640}{1} = 640 \\
+\text{MSE} &= \frac{\text{SSE}}{n-2} = \frac{160}{23} \approx 6.96
+\end{aligned}$$
 
 | Source | df | SS | MS |
 |--------|----|----|-----|
@@ -2708,7 +2773,11 @@ summary(model)
 **(a)** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$
 
 **(b)** From the `summary()` output: $\hat{\beta}_1 \approx 2.429$ and $\text{SE}(\hat{\beta}_1) \approx 0.233$.
-$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{2.429}{0.233} \approx 10.42, \quad df = n - 2 = 114, \quad \text{p-value} < 2 \times 10^{-16}$$
+$$\begin{aligned}
+t &= \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{2.429}{0.233} \approx 10.42 \\
+df &= n - 2 = 114 \\
+\text{p-value} &< 2 \times 10^{-16}
+\end{aligned}$$
 
 **(c)** Reject $H_0$ at $\alpha = 0.01$. There is very strong evidence that temperature is a significant predictor of ozone. Each 1°F increase in temperature is associated with an average increase of about 2.43 ppb in ozone concentration.
 
@@ -2746,20 +2815,30 @@ A forestry researcher records the girth ($x$, inches) and volume ($y$, cubic fee
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{1496.64}{295.44} \approx 5.066$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 30.17 - 5.066(13.25) = 30.17 - 67.12 \approx -36.94$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 30.17 - 5.066(13.25) \\
+&= 30.17 - 67.12 \approx -36.95
+\end{aligned}$$
+
+(Using the unrounded means $\bar{x} = 13.2484$ and $\bar{y} = 30.1710$ gives $\hat{\beta}_0 \approx -36.94$, the value R reports in Question 11.)
 
 **(b)**
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 8106.08 - 5.066(1496.64) = 8106.08 - 7582.0 \approx 524.1$$
+To avoid rounding error, the unrounded value $\hat{\beta}_1 = 1496.64/295.44 \approx 5.065800$ is used from here on.
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} \\
+&= 8106.08 - 5.065800(1496.64) \\
+&= 8106.08 - 7581.68 \approx 524.40
+\end{aligned}$$
 
 **(c)**
-$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{524.1}{31-2} = \frac{524.1}{29} \approx 18.07$$
-$$\hat{\sigma} = \sqrt{18.07} \approx 4.251$$
-$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{524.1}{8106.08} \approx 0.935$$
-$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{4.251}{\sqrt{295.44}} \approx \frac{4.251}{17.19} \approx 0.247$$
+$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{524.40}{31-2} = \frac{524.40}{29} \approx 18.083$$
+$$\hat{\sigma} = \sqrt{18.083} \approx 4.252$$
+$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{524.40}{8106.08} \approx 0.935$$
+$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{4.252}{\sqrt{295.44}} \approx \frac{4.252}{17.19} \approx 0.2474$$
 
 **(d)**
-$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{5.066}{0.247} \approx 20.51$$
-Since $t = 20.51 > t_{0.05,\,29} = 1.699$, reject $H_0$. There is strong evidence that tree girth is positively linearly related to volume.
+$$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{5.0658}{0.2474} \approx 20.48$$
+Since $t = 20.48 > t_{0.05,\,29} = 1.699$, reject $H_0$. There is strong evidence that tree girth is positively linearly related to volume.
 
 </div>
 </details>
@@ -2856,16 +2935,42 @@ An environmental scientist records annual average temperature ($x$, °C) and the
 <summary>✅ Answer</summary>
 <div class="content">
 
-$\bar{x} = \dfrac{-2+(-1)+0+1+2+3+4+5}{8} = \dfrac{12}{8} = 1.5$, $\quad\bar{y} = \dfrac{18+15+13+10+8+6+4+2}{8} = \dfrac{76}{8} = 9.5$
+$$\begin{aligned}
+\bar{x} &= \frac{-2+(-1)+0+1+2+3+4+5}{8} = \frac{12}{8} = 1.5 \\[4pt]
+\bar{y} &= \frac{18+15+13+10+8+6+4+2}{8} = \frac{76}{8} = 9.5
+\end{aligned}$$
 
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-3.5)^2+(-2.5)^2+(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2+(2.5)^2+(3.5)^2 = 42$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-3.5)(8.5)+(-2.5)(5.5)+(-1.5)(3.5)+(-0.5)(0.5)+(0.5)(-1.5)+(1.5)(-3.5)+(2.5)(-5.5)+(3.5)(-7.5) = -95$$
-$$S_{yy} = \sum(y_i-\bar{y})^2 = 8.5^2+5.5^2+3.5^2+0.5^2+(-1.5)^2+(-3.5)^2+(-5.5)^2+(-7.5)^2 = 216$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-3.5)^2+(-2.5)^2+(-1.5)^2+(-0.5)^2 \\
+&\quad +(0.5)^2+(1.5)^2+(2.5)^2+(3.5)^2 \\
+&= 42
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-3.5)(8.5)+(-2.5)(5.5) \\
+&\quad +(-1.5)(3.5)+(-0.5)(0.5) \\
+&\quad +(0.5)(-1.5)+(1.5)(-3.5) \\
+&\quad +(2.5)(-5.5)+(3.5)(-7.5) \\
+&= -95
+\end{aligned}$$
+$$\begin{aligned}
+S_{yy} &= \sum(y_i-\bar{y})^2 \\
+&= 8.5^2+5.5^2+3.5^2+0.5^2 \\
+&\quad +(-1.5)^2+(-3.5)^2+(-5.5)^2+(-7.5)^2 \\
+&= 216
+\end{aligned}$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-95}{42} \approx -2.262$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 9.5 - (-2.262)(1.5) = 9.5 + 3.393 \approx 12.893$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 216 - (-2.262)(-95) = 216 - 214.881 \approx 1.119$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 9.5 - (-2.262)(1.5) \\
+&= 9.5 + 3.393 \approx 12.893
+\end{aligned}$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} = 216 - \left(\frac{-95}{42}\right)(-95) \\
+&= 216 - 214.881 \approx 1.119
+\end{aligned}$$
 $$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{1.119}{216} \approx 0.995$$
 
 **(b)**
@@ -2876,7 +2981,11 @@ $$t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{-2.262}{0.0666}
 Since $t = -33.94 < -t_{0.01,\,6} = -3.143$, reject $H_0$. Very strong evidence that warmer temperatures are associated with fewer glacier advance events.
 
 **(c)**
-$$\hat{\beta}_1 \pm t_{0.005,\,6}\cdot\text{SE}(\hat{\beta}_1) = -2.262 \pm 3.707(0.0666) = -2.262 \pm 0.247 = (-2.509,\ -2.015)$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.005,\,6}\cdot\text{SE}(\hat{\beta}_1) &= -2.262 \pm 3.707(0.0666) \\
+&= -2.262 \pm 0.247 \\
+&= (-2.509,\ -2.015)
+\end{aligned}$$
 
 **(d)** We are 99% confident that each 1°C increase in average temperature is associated with between 2.01 and 2.51 fewer glacier advance events per year, consistent with the effects of warming on glacier retreat.
 
@@ -2946,9 +3055,30 @@ m1 <- lm(y1~x1, data=anscombe); m2 <- lm(y2~x2, data=anscombe)
 m3 <- lm(y3~x3, data=anscombe); m4 <- lm(y4~x4, data=anscombe)
 sapply(list(m1,m2,m3,m4), function(m)
   c(b0=coef(m)[1], b1=coef(m)[2], R2=summary(m)$r.squared, sigma=summary(m)$sigma))
+
+# (b) Scatter plots with fitted lines (2x2 grid)
+par(mfrow = c(2, 2))
+for (i in 1:4) {
+  plot(anscombe[, i], anscombe[, i + 4], main = paste("Dataset", i),
+       xlab = paste0("x", i), ylab = paste0("y", i))
+  abline(list(m1, m2, m3, m4)[[i]], col = "blue")
+}
 ```
 
 **(a)** All four models give $\hat{\beta}_0 \approx 3.0$, $\hat{\beta}_1 \approx 0.5$, $R^2 \approx 0.667$, $\hat{\sigma} \approx 1.24$ — almost identical.
+
+**(b)** The four scatter plots with their fitted lines should look similar to the reference plot below. Although all four fitted lines are essentially the same line, $\hat{y} \approx 3 + 0.5x$, the point patterns are very different. In Dataset 1, the points scatter fairly evenly around the line. In Dataset 2, the points follow a smooth curve that rises and then falls, so the line misses the pattern. In Dataset 3, ten points lie almost exactly on a straight line, while one point (at $x = 13$, $y \approx 12.7$) sits well above it and pulls the fitted line upward. In Dataset 4, ten points share the same $x$-value ($x = 8$) and one point lies far to the right (at $x = 19$, $y = 12.5$); that single point determines the slope of the fitted line.
+
+```{r ch9q13anscombe, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Reference solution: scatter plots of the four Anscombe datasets with their fitted regression lines.", fig.alt="Two-by-two grid of scatter plots, one for each Anscombe dataset, each with the same fitted line of about y = 3 + 0.5x. Dataset 1: points scattered evenly around the line. Dataset 2: points follow a smooth curve that rises and then falls. Dataset 3: points lie almost exactly on a straight line except one point well above it at x = 13. Dataset 4: ten points stacked vertically at x = 8 and one point far to the right at x = 19.", fig.width=8, fig.height=6.5}
+data(anscombe)
+m_list <- lapply(1:4, function(i) lm(anscombe[, i + 4] ~ anscombe[, i]))
+par(mfrow = c(2, 2))
+for (i in 1:4) {
+  plot(anscombe[, i], anscombe[, i + 4], main = paste("Dataset", i),
+       xlab = paste0("x", i), ylab = paste0("y", i), pch = 19, col = "grey30")
+  abline(m_list[[i]], col = "blue")
+}
+```
 
 **(c)** The scatter plots reveal that only Dataset 1 is actually linear; Dataset 2 is curved, Dataset 3 has an outlier distorting an otherwise perfect fit, and Dataset 4 has a vertical cluster with one influential point at an extreme $x$-value. This illustrates that **summary statistics alone are insufficient** — scatter plots and residuals-vs-fitted plots must always be examined.
 
@@ -3111,16 +3241,46 @@ A city records the average daily temperature ($x$, °C) and the number of ice cr
 <summary>✅ Answer</summary>
 <div class="content">
 
-$\bar{x} = \dfrac{18+20+22+24+26+28+30+32}{8} = \dfrac{200}{8} = 25$, $\quad\bar{y} = \dfrac{12+14+15+16+18+20+22+25}{8} = \dfrac{142}{8} = 17.75$
+$$\begin{aligned}
+\bar{x} &= \frac{18+20+22+24+26+28+30+32}{8} \\
+&= \frac{200}{8} = 25 \\[4pt]
+\bar{y} &= \frac{12+14+15+16+18+20+22+25}{8} \\
+&= \frac{142}{8} = 17.75
+\end{aligned}$$
 
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-7)^2+(-5)^2+(-3)^2+(-1)^2+1^2+3^2+5^2+7^2 = 49+25+9+1+1+9+25+49 = 168$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-7)(-5.75)+(-5)(-3.75)+(-3)(-2.75)+(-1)(-1.75)+(1)(0.25)+(3)(2.25)+(5)(4.25)+(7)(7.25) = 148$$
-$$S_{yy} = \sum(y_i-\bar{y})^2 = (-5.75)^2+(-3.75)^2+(-2.75)^2+(-1.75)^2+(0.25)^2+(2.25)^2+(4.25)^2+(7.25)^2 = 133.5$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-7)^2+(-5)^2+(-3)^2+(-1)^2 \\
+&\quad +1^2+3^2+5^2+7^2 \\
+&= 49+25+9+1+1+9+25+49 \\
+&= 168
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-7)(-5.75)+(-5)(-3.75) \\
+&\quad +(-3)(-2.75)+(-1)(-1.75) \\
+&\quad +(1)(0.25)+(3)(2.25) \\
+&\quad +(5)(4.25)+(7)(7.25) \\
+&= 148
+\end{aligned}$$
+$$\begin{aligned}
+S_{yy} &= \sum(y_i-\bar{y})^2 \\
+&= (-5.75)^2+(-3.75)^2+(-2.75)^2 \\
+&\quad +(-1.75)^2+(0.25)^2+(2.25)^2 \\
+&\quad +(4.25)^2+(7.25)^2 \\
+&= 133.5
+\end{aligned}$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{148}{168} \approx 0.881$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 17.75 - 0.881(25) = 17.75 - 22.025 \approx -4.274$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 133.5 - 0.881(148) = 133.5 - 130.381 \approx 3.119$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 17.75 - \frac{148}{168}(25) \\
+&= 17.75 - 22.024 \approx -4.274
+\end{aligned}$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} = 133.5 - \frac{148}{168}(148) \\
+&= 133.5 - 130.381 \approx 3.119
+\end{aligned}$$
 $$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{3.119}{133.5} \approx 0.977$$
 
 **(b)**
@@ -3172,37 +3332,73 @@ A horticulturalist measures the age ($x$, years) and trunk diameter ($y$, cm) of
 <summary>✅ Answer</summary>
 <div class="content">
 
-$\bar{x} = \dfrac{5+10+15+20+25+30+35}{7} = \dfrac{140}{7} = 20$, $\quad\bar{y} = \dfrac{4.1+6.8+9.2+11.0+13.8+15.5+17.2}{7} = \dfrac{77.6}{7} \approx 11.086$
+$$\begin{aligned}
+\bar{x} &= \frac{5+10+15+20+25+30+35}{7} = \frac{140}{7} = 20 \\[4pt]
+\bar{y} &= \frac{4.1+6.8+9.2+11.0+13.8+15.5+17.2}{7} \\
+&= \frac{77.6}{7} \approx 11.086
+\end{aligned}$$
 
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-15)^2+(-10)^2+(-5)^2+0^2+5^2+10^2+15^2 = 225+100+25+0+25+100+225 = 700$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-15)(-6.986)+(-10)(-4.286)+(-5)(-1.886)+(0)(-0.086)+(5)(2.714)+(10)(4.414)+(15)(6.114) = 306.5$$
-$$S_{yy} = \sum(y_i-\bar{y})^2 \approx 134.97$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-15)^2+(-10)^2+(-5)^2+0^2 \\
+&\quad +5^2+10^2+15^2 \\
+&= 225+100+25+0+25+100+225 \\
+&= 700
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-15)(-6.986)+(-10)(-4.286) \\
+&\quad +(-5)(-1.886)+(0)(-0.086) \\
+&\quad +(5)(2.714)+(10)(4.414) \\
+&\quad +(15)(6.114) \\
+&= 306.5
+\end{aligned}$$
+$$S_{yy} = \sum(y_i-\bar{y})^2 \approx 134.968571$$
 
 **(a)**
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{306.5}{700} \approx 0.4379$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 11.086 - 0.4379(20) = 11.086 - 8.757 \approx 2.329$$
-$$\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 134.97 - 0.4379(306.5) = 134.97 - 134.21 \approx 0.765$$
-$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{0.765}{134.97} \approx 0.994$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = \frac{77.6}{7} - \frac{306.5}{700}(20) \\
+&= 11.085714 - 8.757143 \approx 2.329
+\end{aligned}$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy} - \hat{\beta}_1 S_{xy} \\
+&= 134.9685714 - \frac{306.5}{700}(306.5) \\
+&= 134.9685714 - 134.2032143 \\
+&\approx 0.765357
+\end{aligned}$$
+
+SSE is a small difference between two large numbers, so keep full precision here: rounding to $S_{yy} \approx 134.97$ and $\hat{\beta}_1 \approx 0.4379$ first would give $134.97 - 134.2164 \approx 0.754$ instead.
+$$R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{0.765357}{134.968571} \approx 0.994$$
 
 **(b)**
 
-| $x$ | $y$ | $\hat{y} = 2.329 + 0.4379x$ | $e_i = y_i - \hat{y}_i$ |
-|-----|-----|-----------------------------|--------------------------|
-| 5   | 4.1  | $2.329+0.4379(5)=4.519$  | $4.1-4.519=-0.419$  |
-| 10  | 6.8  | $2.329+0.4379(10)=6.708$ | $6.8-6.708=0.092$   |
-| 15  | 9.2  | $2.329+0.4379(15)=8.897$ | $9.2-8.897=0.303$   |
-| 20  | 11.0 | $2.329+0.4379(20)=11.087$| $11.0-11.087=-0.087$|
-| 25  | 13.8 | $2.329+0.4379(25)=13.277$| $13.8-13.277=0.523$ |
-| 30  | 15.5 | $2.329+0.4379(30)=15.466$| $15.5-15.466=0.034$ |
-| 35  | 17.2 | $2.329+0.4379(35)=17.656$| $17.2-17.656=-0.456$|
+To avoid rounding error in the residuals, the fitted values below use the unrounded coefficients $\hat{\beta}_0 = 2.328571$ and $\hat{\beta}_1 = 306.5/700 = 0.437857$, so $\hat{y}_i = 2.328571 + 0.437857x_i$.
 
-$\sum e_i \approx -0.419+0.092+0.303-0.087+0.523+0.034-0.456 = -0.010 \approx 0$ ✓ (small rounding discrepancy)
+| $x$ | $y$ | $\hat{y}_i$ | $e_i = y_i - \hat{y}_i$ |
+|-----|------|-------------|--------------------------|
+| 5   | 4.1  | $4.518$  | $4.1-4.518=-0.418$  |
+| 10  | 6.8  | $6.707$  | $6.8-6.707=0.093$   |
+| 15  | 9.2  | $8.896$  | $9.2-8.896=0.304$   |
+| 20  | 11.0 | $11.086$ | $11.0-11.086=-0.086$|
+| 25  | 13.8 | $13.275$ | $13.8-13.275=0.525$ |
+| 30  | 15.5 | $15.464$ | $15.5-15.464=0.036$ |
+| 35  | 17.2 | $17.654$ | $17.2-17.654=-0.454$|
+
+$$\begin{aligned}
+\sum e_i &= -0.418+0.093+0.304-0.086 \\
+&\quad +0.525+0.036-0.454 = 0 \ \checkmark
+\end{aligned}$$
 
 **(c)**
-$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{0.765}{7-2} = \frac{0.765}{5} \approx 0.153$$
-$$\hat{\sigma} = \sqrt{0.153} \approx 0.391$$
-$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{0.391}{\sqrt{700}} \approx \frac{0.391}{26.46} \approx 0.0148$$
-$$\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) = 0.4379 \pm 2.571(0.0148) = 0.4379 \pm 0.0380 = (0.400,\ 0.476)$$
+$$\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{0.765357}{7-2} = \frac{0.765357}{5} \approx 0.153071$$
+$$\hat{\sigma} = \sqrt{0.153071} \approx 0.3912$$
+$$\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{0.3912}{\sqrt{700}} \approx \frac{0.3912}{26.458} \approx 0.014788$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) &= 0.437857 \pm 2.571(0.014788) \\
+&= 0.437857 \pm 0.038020 \\
+&= (0.400,\ 0.476)
+\end{aligned}$$
 
 **(d)**
 $$\hat{y} = 2.329 + 0.4379(40) = 2.329 + 17.516 \approx 19.84 \text{ cm}$$
@@ -3341,12 +3537,29 @@ predict(___, newdata = data.frame(year_code = 12))
 <div class="content">
 
 **(a)**
-$$\bar{x} = \frac{0+1+2+\cdots+9}{10} = \frac{45}{10} = 4.5$$
-$$\bar{y} = \frac{369.5+371.1+373.2+375.8+377.5+379.8+381.9+383.8+385.6+387.4}{10} = \frac{3785.6}{10} = 378.56$$
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-4.5)^2+(-3.5)^2+\cdots+(4.5)^2 = 2(20.25+12.25+6.25+2.25+0.25) = 82.5$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-4.5)(-9.06)+(-3.5)(-7.46)+\cdots+(4.5)(8.84) = 168.1$$
+$$\begin{aligned}
+\bar{x} &= \frac{0+1+2+\cdots+9}{10} = \frac{45}{10} = 4.5 \\[4pt]
+\bar{y} &= \tfrac{1}{10}(369.5+371.1+373.2+375.8+377.5 \\
+&\qquad +379.8+381.9+383.8+385.6+387.4) \\
+&= \frac{3785.6}{10} = 378.56
+\end{aligned}$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-4.5)^2+(-3.5)^2+\cdots+(4.5)^2 \\
+&= 2(20.25+12.25+6.25+2.25+0.25) \\
+&= 82.5
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-4.5)(-9.06)+(-3.5)(-7.46) \\
+&\quad +\cdots+(4.5)(8.84) \\
+&= 168.1
+\end{aligned}$$
 $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{168.1}{82.5} \approx 2.038$$
-$$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 378.56 - 2.038(4.5) = 378.56 - 9.171 \approx 369.39$$
+$$\begin{aligned}
+\hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 378.56 - 2.038(4.5) \\
+&= 378.56 - 9.171 \approx 369.39
+\end{aligned}$$
 
 $\hat{\beta}_0 \approx 369.39$ ppm: the estimated CO$_2$ concentration in year 2000. $\hat{\beta}_1 \approx 2.04$ ppm/year: the estimated annual increase in CO$_2$.
 
@@ -3499,7 +3712,11 @@ Four candidate regression equations are listed below. Which one is the least-squ
 
 **Verification.** From the five points: $\bar{x} = 3$ and $\bar{y} = 7$.
 
-$$S_{xx} = 10, \quad S_{xy} = (-2)(-3)+(-1)(0)+(0)(-2)+(1)(2)+(2)(3) = 14$$
+$$\begin{aligned}
+S_{xx} &= 10 \\
+S_{xy} &= (-2)(-3)+(-1)(0)+(0)(-2) \\
+&\quad +(1)(2)+(2)(3) = 14
+\end{aligned}$$
 
 $$\hat{\beta}_1 = 14/10 = 1.4, \qquad \hat{\beta}_0 = 7 - 1.4(3) = 2.8$$
 
@@ -3548,11 +3765,21 @@ Five observations on two variables are recorded:
 
 **(a)** $\bar{x} = 5$, $\bar{y} = 9$.
 
-$$s_x^2 = \frac{(-4)^2+(-2)^2+0^2+2^2+4^2}{4} = \frac{40}{4} = 10 \quad\Rightarrow\quad s_x = \sqrt{10} \approx 3.162$$
+$$\begin{aligned}
+s_x^2 &= \frac{(-4)^2+(-2)^2+0^2+2^2+4^2}{4} = \frac{40}{4} = 10 \\
+s_x &= \sqrt{10} \approx 3.162
+\end{aligned}$$
 
-$$s_y^2 = \frac{(-6)^2+(-2)^2+(-1)^2+2^2+7^2}{4} = \frac{94}{4} = 23.5 \quad\Rightarrow\quad s_y = \sqrt{23.5} \approx 4.848$$
+$$\begin{aligned}
+s_y^2 &= \frac{(-6)^2+(-2)^2+(-1)^2+2^2+7^2}{4} = \frac{94}{4} = 23.5 \\
+s_y &= \sqrt{23.5} \approx 4.848
+\end{aligned}$$
 
-$$s_{xy} = \frac{(-4)(-6)+(-2)(-2)+(0)(-1)+(2)(2)+(4)(7)}{4} = \frac{60}{4} = 15$$
+$$\begin{aligned}
+s_{xy} &= \tfrac{1}{4}\big[(-4)(-6)+(-2)(-2)+(0)(-1) \\
+&\qquad +(2)(2)+(4)(7)\big] \\
+&= \frac{60}{4} = 15
+\end{aligned}$$
 
 **(b)** $r_{xy} = 15/(\sqrt{10}\cdot\sqrt{23.5}) = 15/\sqrt{235} \approx 0.978$.
 
@@ -3658,7 +3885,10 @@ $$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-80}{100} = -0.80$$
 
 Verification using $\hat{\beta}_1 = r\,(s_y/s_x)$:
 
-$$s_x = \sqrt{\frac{S_{xx}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}, \qquad s_y = \sqrt{\frac{S_{yy}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}$$
+$$\begin{aligned}
+s_x &= \sqrt{\frac{S_{xx}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10} \\
+s_y &= \sqrt{\frac{S_{yy}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}
+\end{aligned}$$
 
 $$\hat{\beta}_1 = (-0.80) \times \frac{\sqrt{10}}{\sqrt{10}} = -0.80 \checkmark$$
 
@@ -3741,14 +3971,14 @@ The R output below is from a regression of tomato `yield` (kg/plant) on `sunligh
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   0.4800     0.3120   1.538   0.1430
-    sunlight      0.5900     0.0475  12.421  1.8e-10 ***
+    (Intercept)   0.4800     0.3120   1.538   0.1436
+    sunlight      0.5900     0.0475  12.421  1.25e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 0.321 on 16 degrees of freedom
     Multiple R-squared:  0.9061,  Adjusted R-squared:  0.9002
-    F-statistic: 154.3 on 1 and 16 DF,  p-value: 1.8e-10
+    F-statistic: 154.3 on 1 and 16 DF,  p-value: 1.25e-09
 :::
 
 (a) Write the fitted regression equation.
@@ -3783,7 +4013,7 @@ The R output below is from a regression of tomato `yield` (kg/plant) on `sunligh
 
 **(c)**
 $$H_0: \beta_1 = 0 \quad\text{vs}\quad H_a: \beta_1 \neq 0$$
-$t = 12.421$, p-value $= 1.8 \times 10^{-10} < 0.05$. We reject $H_0$. There is very strong evidence that daily sunlight hours is a significant linear predictor of yield.
+$t = 12.421$, p-value $= 1.25 \times 10^{-9} < 0.05$. We reject $H_0$. There is very strong evidence that daily sunlight hours is a significant linear predictor of yield.
 
 **(d)** Each additional hour of sunlight per day is associated with an average increase of $0.590$ kg in tomato yield per plant.
 
@@ -3838,7 +4068,7 @@ Two researchers each fit a simple linear regression model to predict student GPA
 
 **(c)** Not a reasonable conclusion. An $R^2$ less than 1 simply means the model does not explain all variability in GPA — which is expected, since GPA is influenced by many factors beyond a single predictor. Whether a model is "good" depends on context and purpose; $R^2 = 0.61$ is often considered a reasonable fit for behavioral data.
 
-**(d)** Model 1. It has higher $R^2$, lower $\hat{\sigma}$, and lower SSE, so it produces more accurate predictions of GPA.
+**(d)** Model 1. It has higher $R^2$, lower $\hat{\sigma}$, and lower SSE, indicating better fit and smaller residual error on the observed data. Based on the available information, Model 1 would be preferred for prediction, although out-of-sample validation would be needed to confirm its predictive accuracy.
 
 </div>
 </details>
@@ -4230,7 +4460,10 @@ There is statistically significant evidence that weekly running distance is line
 
 **(c)** 95% CI for $\beta_1$:
 
-$$\hat{\beta}_1 \pm t_{0.025,\,16} \cdot \text{SE}(\hat{\beta}_1) = -0.80 \pm 2.120 \times 0.20 = -0.80 \pm 0.424$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,16} \cdot \text{SE}(\hat{\beta}_1) &= -0.80 \pm 2.120 \times 0.20 \\
+&= -0.80 \pm 0.424
+\end{aligned}$$
 
 $$\Rightarrow (-1.224,\; -0.376)$$
 
@@ -4286,7 +4519,10 @@ A home energy analyst records the outdoor temperature ($x$, °C) and daily gas c
 **(a)** $\bar{x} = 3$, $\bar{y} = 13$
 
 $$S_{xx} = (-2)^2+(-1)^2+0^2+1^2+2^2 = 10$$
-$$S_{xy} = (-2)(7)+(-1)(3)+(0)(0)+(1)(-4)+(2)(-6) = -14-3+0-4-12 = -33$$
+$$\begin{aligned}
+S_{xy} &= (-2)(7)+(-1)(3)+(0)(0)+(1)(-4)+(2)(-6) \\
+&= -14-3+0-4-12 = -33
+\end{aligned}$$
 $$\hat{\beta}_1 = -33/10 = -3.3, \qquad \hat{\beta}_0 = 13-(-3.3)(3) = 22.9$$
 
 Fitted equation: $\hat{y} = 22.9 - 3.3x$
@@ -4466,7 +4702,10 @@ $$[\mathbf{B}]\ \text{df} = n - 2 = 20 - 2 = 18$$
 **(c)** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$. The $t$-statistic is $-6.00$, with p-value $= 1.05 \times 10^{-5} < 0.01$. We **reject** $H_0$ at $\alpha = 0.01$. There is very strong evidence that nightly sleep duration is a significant linear predictor of reaction time.
 
 **(d)**
-$$\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) = -18.00 \pm 2.101 \times 3.00 = -18.00 \pm 6.30$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) &= -18.00 \pm 2.101 \times 3.00 \\
+&= -18.00 \pm 6.30
+\end{aligned}$$
 $$95\%\ \text{CI for}\ \beta_1:\ (-24.30,\ -11.70)$$
 We are 95% confident that each additional hour of sleep is associated with a decrease of between 11.70 and 24.30 ms in mean reaction time.
 
@@ -4548,14 +4787,14 @@ A pharmacologist investigates the relationship between caffeine dose ($x$, mg) a
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [A]       5.18    6.68   <2e-16 ***
-    caffeine       0.45     [B]     9.00   <2e-16 ***
+    (Intercept)   [A]       4.2251  8.19   1.14e-08 ***
+    caffeine       0.45     [B]     9.00   1.81e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 7.2 on [C] degrees of freedom
-    Multiple R-squared:  0.757,   Adjusted R-squared:  0.745
-    F-statistic: 81.0 on 1 and [C] DF,  p-value: < 2e-16
+    Multiple R-squared:  0.757,   Adjusted R-squared:  0.748
+    F-statistic: 81.0 on 1 and [C] DF,  p-value: 1.81e-09
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_0$), **[B]** ($\text{SE}(\hat{\beta}_1)$), and **[C]** (residual degrees of freedom). Show all calculations.
@@ -4585,7 +4824,10 @@ A pharmacologist investigates the relationship between caffeine dose ($x$, mg) a
 <div class="content">
 
 **(a)**
-$$[\mathbf{A}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 70.60 - 0.45 \times 80 = 70.60 - 36.00 = 34.60$$
+$$\begin{aligned}
+[\mathbf{A}]\ \hat{\beta}_0 &= \bar{y} - \hat{\beta}_1\bar{x} = 70.60 - 0.45 \times 80 \\
+&= 70.60 - 36.00 = 34.60
+\end{aligned}$$
 $$[\mathbf{B}]\ \text{SE}(\hat{\beta}_1) = \frac{\hat{\beta}_1}{t} = \frac{0.45}{9.00} = 0.050$$
 $$[\mathbf{C}]\ \text{df} = n - 2 = 28 - 2 = 26$$
 
@@ -4701,14 +4943,14 @@ A quality engineer records the age ($x$, years) and efficiency rating ($y$, %) o
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [A]        6.30    15.11   <2e-16 ***
-    age           -2.80      0.28    [B]     <2e-16 ***
+    (Intercept)   [A]        2.96    32.16   <2e-16 ***
+    age           -2.80      0.28    [B]     3.16e-09 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 4.5 on [C] degrees of freedom
     Multiple R-squared:  0.833,   Adjusted R-squared:  0.825
-    F-statistic: 100 on 1 and [C] DF,  p-value: < 2e-16
+    F-statistic: 100 on 1 and [C] DF,  p-value: 3.16e-09
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_0$), **[B]** ($t$-statistic for `age`), and **[C]** (residual degrees of freedom). Show all calculations.
@@ -4738,7 +4980,10 @@ A quality engineer records the age ($x$, years) and efficiency rating ($y$, %) o
 <div class="content">
 
 **(a)**
-$$[\mathbf{A}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 67.20 - (-2.80)(10) = 67.20 + 28.00 = 95.20$$
+$$\begin{aligned}
+[\mathbf{A}]\ \hat{\beta}_0 &= \bar{y} - \hat{\beta}_1 \bar{x} = 67.20 - (-2.80)(10) \\
+&= 67.20 + 28.00 = 95.20
+\end{aligned}$$
 $$[\mathbf{B}]\ t = \frac{\hat{\beta}_1}{\text{SE}(\hat{\beta}_1)} = \frac{-2.80}{0.28} = -10.0$$
 $$[\mathbf{C}]\ \text{df} = n - 2 = 22 - 2 = 20$$
 
@@ -4749,7 +4994,10 @@ $$[\mathbf{C}]\ \text{df} = n - 2 = 22 - 2 = 20$$
 **(c)** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$. The $t$-statistic $[\mathbf{B}] = -10.0$, with $p < 0.001 < 0.01$. We **reject** $H_0$ at $\alpha = 0.01$. There is very strong evidence that machine age is a significant linear predictor of efficiency.
 
 **(d)**
-$$\hat{\beta}_1 \pm t_{0.025,\,20} \times \text{SE}(\hat{\beta}_1) = -2.80 \pm 2.086 \times 0.28 = -2.80 \pm 0.584$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,20} \times \text{SE}(\hat{\beta}_1) &= -2.80 \pm 2.086 \times 0.28 \\
+&= -2.80 \pm 0.584
+\end{aligned}$$
 $$95\%\ \text{CI for}\ \beta_1:\ (-3.384,\ -2.216)$$
 
 **(e)** $\hat{y} = 95.20 - 2.80(12) = 95.20 - 33.60 = 61.60\%$.
@@ -4771,14 +5019,14 @@ A utility company models the relationship between the average daily high tempera
 
     Coefficients:
                   Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   280.00     14.20   19.72   <2e-16 ***
-    temperature    -4.50      [A]    -9.00   3.1e-07 ***
+    (Intercept)   280.00     14.20   19.72   1.30e-11 ***
+    temperature    -4.50      [A]    -9.00   3.39e-07 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 3.8 on [B] degrees of freedom
-    Multiple R-squared:  0.853,   Adjusted R-squared:  0.843
-    F-statistic: 81.0 on 1 and [B] DF,  p-value: 3.1e-07
+    Multiple R-squared:  0.853,   Adjusted R-squared:  0.842
+    F-statistic: 81.0 on 1 and [B] DF,  p-value: 3.39e-07
 :::
 
 (a) Fill in **[A]** ($\text{SE}(\hat{\beta}_1)$) and **[B]** (residual degrees of freedom). Show all calculations.
@@ -4815,7 +5063,10 @@ $$[\mathbf{B}]\ \text{df} = n - 2 = 16 - 2 = 14$$
 **(b)** $\widehat{\text{heating\_bill}} = 280.00 - 4.50 \times \text{temperature}$. Each additional degree Celsius in average daily high temperature is associated with an average decrease of \$4.50 in the monthly heating bill. The negative sign makes sense — warmer weather reduces the need for home heating.
 
 **(c)** Using $\text{SE}(\hat{\beta}_1) = [\mathbf{A}] = 0.50$ from part (a), with $t_{0.025,\,14} = 2.145$:
-$$\hat{\beta}_1 \pm t_{0.025,\,14} \times \text{SE}(\hat{\beta}_1) = -4.50 \pm 2.145 \times 0.50 = -4.50 \pm 1.073$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,14} \times \text{SE}(\hat{\beta}_1) &= -4.50 \pm 2.145 \times 0.50 \\
+&= -4.50 \pm 1.073
+\end{aligned}$$
 $$95\%\ \text{CI for}\ \beta_1:\ (-5.573,\ -3.427)$$
 
 **(d)** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$. The $F$-statistic from the output is $81.0 > F_{0.01,\,1,\,14} = 8.86$, so we **reject** $H_0$ at $\alpha = 0.01$. There is very strong evidence that temperature is a significant linear predictor of monthly heating costs.
@@ -4839,14 +5090,14 @@ A real estate analyst models the relationship between distance from the city cen
 
     Coefficients:
                 Estimate Std. Error t value Pr(>|t|)
-    (Intercept)   [B]        0.45     8.44   <2e-16 ***
-    distance      [A]        0.020   -6.00   <2e-16 ***
+    (Intercept)   [B]        0.2148  17.69   7.90e-13 ***
+    distance      [A]        0.020   -6.00   1.13e-05 ***
     ---
     Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
     Residual standard error: 0.35 on 18 degrees of freedom
     Multiple R-squared:  0.667,   Adjusted R-squared:  0.648
-    F-statistic: 36.0 on 1 and 18 DF,  p-value: < 2e-16
+    F-statistic: 36.0 on 1 and 18 DF,  p-value: 1.13e-05
 :::
 
 (a) Fill in **[A]** ($\hat{\beta}_1$) and **[B]** ($\hat{\beta}_0$). Show all calculations.
@@ -4876,14 +5127,20 @@ A real estate analyst models the relationship between distance from the city cen
 
 **(a)**
 $$[\mathbf{A}]\ \hat{\beta}_1 = t \times \text{SE}(\hat{\beta}_1) = -6.00 \times 0.020 = -0.12$$
-$$[\mathbf{B}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 2.60 - (-0.12)(10) = 2.60 + 1.20 = 3.80$$
+$$\begin{aligned}
+[\mathbf{B}]\ \hat{\beta}_0 &= \bar{y} - \hat{\beta}_1 \bar{x} = 2.60 - (-0.12)(10) \\
+&= 2.60 + 1.20 = 3.80
+\end{aligned}$$
 
 **[A]** $= -0.12$; **[B]** $= 3.80$.
 
 **(b)** $\widehat{\text{rent}} = 3.80 - 0.12 \times \text{distance}$. Each additional km from the city centre is associated with an average decrease of \$120 in monthly rent. The negative sign makes sense — apartments farther from the city centre are generally less expensive due to reduced convenience and longer commute times.
 
 **(c)**
-$$\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) = -0.12 \pm 2.101 \times 0.020 = -0.12 \pm 0.042$$
+$$\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) &= -0.12 \pm 2.101 \times 0.020 \\
+&= -0.12 \pm 0.042
+\end{aligned}$$
 $$95\%\ \text{CI for}\ \beta_1:\ (-0.162,\ -0.078)$$
 
 **(d)** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \neq 0$. The $t$-statistic is $-6.00$ with $p < 0.001 < 0.05$. We **reject** $H_0$ at $\alpha = 0.05$. There is strong evidence that distance from the city centre is a significant linear predictor of monthly rent.
@@ -4929,10 +5186,23 @@ A researcher lights an identical candle and records its height ($y$, cm) at five
 
 **(a)** $\bar{x} = \dfrac{10+20+30+40+50}{5} = 30$, $\quad\bar{y} = \dfrac{25+20+17+12+11}{5} = \dfrac{85}{5} = 17$
 
-$$S_{xx} = \sum(x_i-\bar{x})^2 = (-20)^2+(-10)^2+0^2+10^2+20^2 = 400+100+0+100+400 = 1000$$
-$$S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-20)(8)+(-10)(3)+(0)(0)+(10)(-5)+(20)(-6) = -160-30+0-50-120 = -360$$
+$$\begin{aligned}
+S_{xx} &= \sum(x_i-\bar{x})^2 \\
+&= (-20)^2+(-10)^2+0^2+10^2+20^2 \\
+&= 400+100+0+100+400 = 1000
+\end{aligned}$$
+$$\begin{aligned}
+S_{xy} &= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&= (-20)(8)+(-10)(3)+(0)(0) \\
+&\quad +(10)(-5)+(20)(-6) \\
+&= -160-30+0-50-120 = -360
+\end{aligned}$$
 
-$$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-360}{1000} = -0.36, \qquad \hat{\beta}_0 = \bar{y}-\hat{\beta}_1\bar{x} = 17-(-0.36)(30) = 17+10.8 = 27.8$$
+$$\begin{aligned}
+\hat{\beta}_1 &= \frac{S_{xy}}{S_{xx}} = \frac{-360}{1000} = -0.36 \\
+\hat{\beta}_0 &= \bar{y}-\hat{\beta}_1\bar{x} = 17-(-0.36)(30) \\
+&= 17+10.8 = 27.8
+\end{aligned}$$
 
 Fitted equation: $\hat{y} = 27.8 - 0.36x$
 
@@ -5000,9 +5270,17 @@ A used-car dealer records the age ($x$, years) and resale value ($y$, \$1000s) o
 **(a)** $\bar{x} = \dfrac{1+2+3+4+5}{5} = 3$, $\quad\bar{y} = \dfrac{20+17+15+11+10}{5} = \dfrac{73}{5} = 14.6$
 
 $$S_{xx} = (-2)^2+(-1)^2+0^2+1^2+2^2 = 10$$
-$$S_{xy} = (-2)(5.4)+(-1)(2.4)+(0)(0.4)+(1)(-3.6)+(2)(-4.6) = -10.8-2.4+0-3.6-9.2 = -26$$
+$$\begin{aligned}
+S_{xy} &= (-2)(5.4)+(-1)(2.4)+(0)(0.4) \\
+&\quad +(1)(-3.6)+(2)(-4.6) \\
+&= -10.8-2.4+0-3.6-9.2 = -26
+\end{aligned}$$
 
-$$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-26}{10} = -2.6, \qquad \hat{\beta}_0 = \bar{y}-\hat{\beta}_1\bar{x} = 14.6-(-2.6)(3) = 14.6+7.8 = 22.4$$
+$$\begin{aligned}
+\hat{\beta}_1 &= \frac{S_{xy}}{S_{xx}} = \frac{-26}{10} = -2.6 \\
+\hat{\beta}_0 &= \bar{y}-\hat{\beta}_1\bar{x} = 14.6-(-2.6)(3) \\
+&= 14.6+7.8 = 22.4
+\end{aligned}$$
 
 Fitted equation: $\hat{y} = 22.4 - 2.6x$
 
@@ -5013,7 +5291,10 @@ Fitted equation: $\hat{y} = 22.4 - 2.6x$
 Since $x=7$ lies **outside** the observed range $[1,5]$, this is **extrapolation** — the prediction assumes the linear decline continues at the same rate, which may not hold once a car is old enough to have negligible resale value.
 
 **(d)**
-$$\text{SSE} = S_{yy}-\hat{\beta}_1 S_{xy} = 69.2-(-2.6)(-26) = 69.2-67.6 = 1.6$$
+$$\begin{aligned}
+\text{SSE} &= S_{yy}-\hat{\beta}_1 S_{xy} = 69.2-(-2.6)(-26) \\
+&= 69.2-67.6 = 1.6
+\end{aligned}$$
 $$R^2 = 1-\frac{\text{SSE}}{S_{yy}} = 1-\frac{1.6}{69.2} \approx 0.977$$
 
 About 97.7% of the variability in resale value is explained by the linear relationship with age. This indicates a very strong, **negative** linear relationship: resale value declines consistently and predictably as a car gets older.
@@ -5060,9 +5341,16 @@ A chemical engineer studies the effect of catalyst amount ($x$, grams) on the pe
 **(a)** $\bar{x} = 3$, $\quad\bar{y} = \dfrac{23+29+45+35+41}{5} = \dfrac{173}{5} = 34.6$
 
 $$S_{xx} = 10$$
-$$S_{xy} = (-2)(-11.6)+(-1)(-5.6)+(0)(10.4)+(1)(0.4)+(2)(6.4) = 23.2+5.6+0+0.4+12.8 = 42$$
+$$\begin{aligned}
+S_{xy} &= (-2)(-11.6)+(-1)(-5.6)+(0)(10.4) \\
+&\quad +(1)(0.4)+(2)(6.4) \\
+&= 23.2+5.6+0+0.4+12.8 = 42
+\end{aligned}$$
 
-$$\hat{\beta}_1 = \frac{42}{10} = 4.2, \qquad \hat{\beta}_0 = 34.6-4.2(3) = 34.6-12.6 = 22.0$$
+$$\begin{aligned}
+\hat{\beta}_1 &= \frac{42}{10} = 4.2 \\
+\hat{\beta}_0 &= 34.6-4.2(3) = 34.6-12.6 = 22.0
+\end{aligned}$$
 
 Fitted equation: $\hat{y} = 22.0+4.2x$
 
@@ -5104,7 +5392,7 @@ ggplot(df47, aes(x, resid)) +
 <div class="exercise-box">
 <div class="exercise-label">Question 47</div>
 
-A manufacturing analyst fits a simple linear regression of per-unit production cost ($y$, \$) on production batch size ($x$, units) using $n=50$ batches. Figure \@ref(fig:ch9q48resid) shows the residuals-vs-fitted-values plot from the fitted model.
+A manufacturing analyst fits a simple linear regression of per-unit production cost ($y$, \$) on production batch size ($x$, units) using $n=50$ batches. Figure \@ref(fig:ch9q48resid) shows the residuals-vs-fitted-values plot from the fitted model. The fitted slope is negative (predicted per-unit cost decreases as batch size increases), so lower fitted costs correspond to larger batches and higher fitted costs to smaller batches.
 
 ```{r ch9q48resid, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Residuals-vs-fitted plot from a regression of per-unit production cost on batch size.", fig.width=5.5, fig.height=4}
 library(ggplot2)
@@ -5145,11 +5433,11 @@ ggplot(df48, aes(Fitted, Residuals)) +
 <summary>✅ Answer</summary>
 <div class="content">
 
-**(a)** The residuals are widely scattered at low fitted values (small batches) and become noticeably tighter around zero as the fitted values increase (larger batches) — the opposite of a "fan opening to the right"; here the funnel narrows as fitted values increase.
+**(a)** Reading the plot from left to right, the residuals are widely scattered at low fitted values and become noticeably tighter around zero as the fitted values increase — the opposite of a "fan opening to the right"; here the funnel narrows as fitted values increase. Because the fitted slope is negative, low fitted costs correspond to large batches and high fitted costs to small batches, so the residual spread is largest for large batches and smallest for small batches.
 
-**(b)** This calls into question the **constant variance (homoscedasticity)** assumption: $\text{Var}(\varepsilon_i) = \sigma^2$ for all $i$. Instead, the error variance appears to be larger for small batches and smaller for large batches, i.e., the variance is not constant across the range of fitted values.
+**(b)** This calls into question the **constant variance (homoscedasticity)** assumption: $\text{Var}(\varepsilon_i) = \sigma^2$ for all $i$. Instead, the error variance appears to be larger at low fitted values (large batches) and smaller at high fitted values (small batches), i.e., the variance is not constant across the range of fitted values.
 
-**(c)** For small batches, fixed setup and changeover costs are spread across only a few units, so the per-unit cost is highly sensitive to small differences in efficiency from run to run — producing high variability. For large batches, those fixed costs are averaged over many more units, and efficiencies of scale tend to stabilize the per-unit cost, producing low variability.
+**(c)** Large batches take much longer to produce, so they are more exposed to conditions that change during a run — for example, switching to a new lot of raw material, machine wear or a breakdown partway through, overtime and shift changes, or scheduling disruptions. Depending on how many of these events occur, the per-unit cost of a large batch can end up noticeably higher or lower than predicted, producing high variability. Small batches are completed quickly under more uniform conditions, so their per-unit costs stay closer to the fitted values, producing low variability.
 
 **(d)** No, linearity does not appear to be violated here: aside from the change in spread, the residuals are centred around zero across the *entire* range of fitted values, with no obvious curve (no systematic rise-then-fall or fall-then-rise pattern). To distinguish the two issues: for **linearity**, look at whether the *centre* of the point cloud drifts away from the zero line and curves as you scan left to right; for **constant variance**, look at whether the *width* of the vertical band of points changes as you scan left to right, regardless of whether its centre stays at zero.
 
@@ -5229,7 +5517,7 @@ mk <- function(df, tt) {
 - **Panel (C):** the vertical spread of the residuals visibly widens (or narrows) as the fitted values increase, rather than staying roughly constant — a "fan" or "funnel" shape indicating the error variance is not constant.
 - **Panel (D):** nearly all of the residuals fall inside a narrow, randomly-scattered band around zero, but a single point lies far outside that band, clearly separated from the rest of the cloud — an unusual observation that warrants investigation.
 
-**(c)** Panel (A) only. Its residuals scatter randomly in a horizontal band of roughly constant width around zero, with no curvature and no extreme points, so the assumptions needed for valid inference (linearity, constant variance, absence of unusual/influential points) all appear reasonably satisfied. In Panels (B)–(D), at least one assumption is questionable, so $t$-tests, confidence intervals, and predictions from those fitted lines should be treated with caution until the underlying issue (curvature, non-constant variance, or the unusual point) is addressed.
+**(c)** Panel (A) only. Its residuals scatter randomly in a horizontal band of roughly constant width around zero, with no curvature and no extreme points, so the assumptions that this plot can check (linearity, constant variance, absence of unusual/influential points) all appear reasonably satisfied. However, a residuals-vs-fitted plot cannot establish that the errors are Normal or independent: formal inference for Panel (A) is reasonable only if those assumptions also hold. Normality can be checked with a Normal Q–Q plot of the residuals, and independence must be judged from the study design (e.g., random sampling, no repeated measurements on the same unit, no time ordering). In Panels (B)–(D), at least one assumption is questionable, so $t$-tests, confidence intervals, and predictions from those fitted lines should be treated with caution until the underlying issue (curvature, non-constant variance, or the unusual point) is addressed.
 
 </div>
 </details>

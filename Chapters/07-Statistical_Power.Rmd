@@ -958,6 +958,24 @@ points(161, 1 - pnorm((xbar_crit - 161) / (sigma / sqrt(n))), pch = 19, col = "r
 # Power at mu = 161: 0.9287
 ```
 
+Running this code should produce a plot similar to the reference plot below. The dashed blue power curve starts at power $= 0.05$ (the significance level $\alpha$) when $\mu_a = 150$, rises steeply between about 152 and 162, and levels off close to 1 by about $\mu_a = 165$. The two red points mark the power at $\mu_a = 157$ (about 0.63) and at $\mu_a = 161$ (about 0.93).
+
+```{r ch7-q4-power, echo=FALSE, fig.align='center', fig.cap="Reference solution: power curve for testing $H_0: \\mu = 150$ vs. $H_a: \\mu > 150$ ($\\sigma = 25$, $n = 50$, $\\alpha = 0.05$), with the power at $\\mu_a = 157$ and $\\mu_a = 161$ highlighted.", fig.alt="Dashed blue power curve plotted against the true mean from 150 to 180. Power starts at 0.05 at a true mean of 150, rises steeply between about 152 and 162, and approaches 1 by about 165. Two red points mark the power at a true mean of 157 (about 0.63) and at 161 (about 0.93).", fig.width=6, fig.height=4}
+mu0   <- 150
+sigma <- 25
+n     <- 50
+alpha <- 0.05
+z_crit <- qnorm(1 - alpha)
+xbar_crit <- mu0 + z_crit * sigma / sqrt(n)
+mu_vals <- seq(150, 180, length.out = 100)
+power_curve <- 1 - pnorm((xbar_crit - mu_vals) / (sigma / sqrt(n)))
+plot(mu_vals, power_curve, type = "l", lty = 2, col = "blue",
+     xlab = expression(mu), ylab = "power")
+pow_pts <- 1 - pnorm((xbar_crit - c(157, 161)) / (sigma / sqrt(n)))
+points(c(157, 161), pow_pts, pch = 19, col = "red")
+text(c(157, 161), pow_pts, labels = sprintf("%.3f", pow_pts), pos = 4, col = "red")
+```
+
 **Interpretation:** The rejection cutoff is $\bar{x}_{\text{crit}} \approx 155.815$ bushels/acre. At $\mu_a = 157$, only slightly above the cutoff, the power is about 0.6312 — the test correctly detects this modest true increase about 63% of the time. At $\mu_a = 161$, further from $\mu_0$, power rises to about 0.9287. The power curve is increasing in $\mu_a$ because larger true increases push more of the alternative sampling distribution of $\bar{x}$ past the fixed cutoff $\bar{x}_{\text{crit}}$, leaving less area in the "fail to reject" region.
 </div>
 </details>
@@ -1574,7 +1592,7 @@ A regional environmental agency is testing whether a new emissions regulation ha
 <div class="content">
 **(a)** As $\mu_a$ moves further below $\mu_0 = 42$ (from 41, to 39, to 37), power increases — from about 17.3%, to about 67.8%, to about 96.9%.
 
-**(b)** The rejection cutoff $\bar{x}_{\text{crit}} = 39.659$ stays fixed regardless of the true mean. As $\mu_a$ moves further below this fixed cutoff, more of the sampling distribution of $\bar{x}$ under that alternative (centered at $\mu_a$, with standard error $\sigma/\sqrt{n}$) falls below $\bar{x}_{\text{crit}}$, which is exactly the rejection region for this lower-tailed test. A small true decrease (like $\mu_a = 41$) leaves the alternative distribution mostly straddling the cutoff, so only a small fraction falls in the rejection region; a large true decrease (like $\mu_a = 37$) shifts nearly the entire distribution below the cutoff.
+**(b)** The rejection cutoff $\bar{x}_{\text{crit}} = 39.659$ stays fixed regardless of the true mean. As $\mu_a$ moves further below this fixed cutoff, more of the sampling distribution of $\bar{x}$ under that alternative (centered at $\mu_a$, with standard error $\sigma/\sqrt{n}$) falls below $\bar{x}_{\text{crit}}$, which is exactly the rejection region for this lower-tailed test. A small true decrease such as $\mu_a = 41$ leaves most of the alternative sampling distribution above the cutoff, with only a small fraction (about 17.3%) falling in the rejection region; a large true decrease (like $\mu_a = 37$) shifts nearly the entire distribution below the cutoff.
 
 **(c)** No — with power only about 0.1731 against $\mu_a = 41$, this design would correctly detect a true decrease to 41 only about 17% of the time; roughly 83% of the time it would fail to detect this real (but small) improvement. A much larger sample size would be needed to reliably detect an effect this modest.
 </div>

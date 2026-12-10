@@ -3284,7 +3284,7 @@ p_value</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - The $z$ statistic for a known-$\sigma$ test is $z^* = (\bar{x} - \mu_0) / (\sigma / \sqrt{n})$.
-- For a lower-tailed alternative $H_a: \mu < \mu_0$, the p-value is $P(Z < z^*) = $ `pnorm(z_star)`.
+- For a lower-tailed alternative $H_a: \mu < \mu_0$, the p-value is $P(Z < z^*)$, computed as `pnorm(z_star)`.
 - `pnorm(q)` returns $P(Z \leq q)$ for $Z \sim N(0,1)$.
 </div>
 </details>
@@ -3349,9 +3349,9 @@ p_value_c <- ___</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- Upper-tailed: p-value $= P(Z > z^*) = $ `1 - pnorm(z_star)`
-- Lower-tailed: p-value $= P(Z < z^*) = $ `pnorm(z_star)`
-- Two-tailed: p-value $= 2 \times P(Z > |z^*|) = $ `2 * (1 - pnorm(abs(z_star)))`
+- Upper-tailed: p-value $= P(Z > z^*)$, computed as `1 - pnorm(z_star)`
+- Lower-tailed: p-value $= P(Z < z^*)$, computed as `pnorm(z_star)`
+- Two-tailed: p-value $= 2 \times P(Z > |z^*|)$, computed as `2 * (1 - pnorm(abs(z_star)))`
 </div>
 </details>
 
@@ -3384,7 +3384,7 @@ p_value_c
 
 **(c)** $2 \times P(Z > 1.75) \approx 0.0801$
 
-Note that for a fixed $z^*$, the two-tailed p-value is always twice the upper-tailed p-value, and the upper-tailed and lower-tailed p-values always sum to 1.
+Note that because $z^* = 1.75$ is positive here, the two-tailed p-value equals twice the upper-tailed p-value. In general, the two-tailed p-value is twice the *smaller* one-sided p-value: $2 \times \min\{P(Z \le z^*),\ P(Z \ge z^*)\} = 2P(Z \ge |z^*|)$, which is what the code `2 * (1 - pnorm(abs(z_star)))` computes. For a negative $z^*$, this is twice the lower-tailed p-value. The upper-tailed and lower-tailed p-values always sum to 1.
 </div>
 </details>
 
@@ -3436,10 +3436,10 @@ result
 #   One Sample t-test
 #
 # data:  calories
-# t = -5.3077, df = 9, p-value = 0.0002386
+# t = -5.3077, df = 9, p-value = 0.0002444
 # alternative hypothesis: true mean is less than 2000
 # 95 percent confidence interval:
-#      -Inf 1921.699
+#      -Inf 1924.717
 # sample estimates:
 # mean of x
 #      1885
@@ -3486,7 +3486,7 @@ p_value</textarea>
 <div class="content">
 - $\hat{p} = x / n$ where $x$ is the number of successes and $n$ is the sample size.
 - The standard error under $H_0$ is $\sqrt{p_0(1-p_0)/n}$ — use $p_0$, not $\hat{p}$, here.
-- For an upper-tailed test ($H_a: p > p_0$), the p-value is $P(Z > z^*) = $ `1 - pnorm(z_star)`.
+- For an upper-tailed test ($H_a: p > p_0$), the p-value is $P(Z > z^*)$, computed as `1 - pnorm(z_star)`.
 </div>
 </details>
 
@@ -3708,7 +3708,7 @@ A nutritionist administers a sleep supplement to a random sample of $n = 16$ vol
 
 The histogram below shows the distribution of nightly sleep durations for the 16 volunteers. The dashed line marks the hypothesized population mean $\mu_0 = 7.0$ hours.
 
-```{r ch6-q9-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q9-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Histogram of nightly sleep duration for 16 volunteers in half-hour bins from 6 to 10 hours, with a dashed vertical line at the hypothesized mean of 7.0 hours. Bin counts: 6.0 to 6.5 hours, 1; 6.5 to 7.0, 2; 7.0 to 7.5, 4; 7.5 to 8.0, 2; 8.0 to 8.5, 3; 8.5 to 9.0, 2; 9.0 to 9.5, 1; 9.5 to 10.0, 1. Thirteen of the 16 values are above 7.0 hours."}
 library(ggplot2)
 sleep_hrs <- c(6.4, 7.2, 7.7, 9.0, 8.5, 7.3, 6.6, 8.3, 9.2, 7.8, 8.8, 6.9, 8.1, 7.4, 9.6, 7.1)
 df_sleep <- data.frame(hours = sleep_hrs)
@@ -3724,6 +3724,8 @@ ggplot(df_sleep, aes(x = hours)) +
   theme_minimal(base_size = 12) +
   theme(plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Histogram of nightly sleep duration (hours) for the $n = 16$ volunteers, in half-hour bins from 6 to 10 hours. The bin counts are 1 (6.0–6.5), 2 (6.5–7.0), 4 (7.0–7.5), 2 (7.5–8.0), 3 (8.0–8.5), 2 (8.5–9.0), 1 (9.0–9.5) and 1 (9.5–10.0). A dashed vertical line marks $\mu_0 = 7.0$ hours; 13 of the 16 values lie above it. The 16 data values are listed in the code below.
 
 Use the data provided to test $H_0: \mu = 7.0$ vs. $H_a: \mu > 7.0$ at $\alpha = 0.05$ using a one-sample $t$-test. Fill in the blanks and run the code.
 
@@ -3771,13 +3773,13 @@ result
 #   One Sample t-test
 #
 # data:  sleep_hrs
-# t = 3.6131, df = 15, p-value = 0.001274
+# t = 3.6132, df = 15, p-value = 0.001278
 # alternative hypothesis: true mean is greater than 7
 # 95 percent confidence interval:
-#  7.456 Inf
+#  7.447252      Inf
 # sample estimates:
 # mean of x
-#   7.8688
+#   7.86875
 ```
 
 **1. Level of significance.** $\alpha = 0.05$
@@ -3930,7 +3932,7 @@ $$\text{p-value} = P(Z < -2.165) \approx 0.0152$$
 <div class="exercise-label">Question 13</div>
 A national survey reports that 60% of households own at least one pet ($p_0 = 0.60$). A researcher randomly selects $n = 150$ households in one city and records whether each household owns at least one pet. The bar chart below summarises the results.
 
-```{r ch6-q13-bar, echo=FALSE, fig.height=3.5, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q13-bar, echo=FALSE, fig.height=3.5, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Bar chart of pet ownership for 150 households: 102 households own at least one pet and 48 do not. A dashed horizontal line at 90 households marks the national benchmark of 0.60 times 150."}
 library(ggplot2)
 df_pets <- data.frame(
   outcome = factor(c("Own pets", "No pets"), levels = c("Own pets", "No pets")),
@@ -3950,6 +3952,8 @@ ggplot(df_pets, aes(x = outcome, y = count, fill = outcome)) +
   theme(legend.position = "none",
         plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Bar chart of the $n = 150$ households: 102 own at least one pet and 48 do not. A dashed horizontal line at 90 households marks the national benchmark $p_0 \times n = 0.60 \times 150$.
 
 Is the local pet-ownership rate higher than the national rate of 60%?
 
@@ -4103,7 +4107,7 @@ $$\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(21 - 1)(13^2)}{10^2} = \frac{
 **(c)** Degrees of freedom: $df = n - 1 = 20$.
 
 For $H_a: \sigma^2 > 100$ (right-tailed):
-$$\text{p-value} = P(\chi^2_{20} > 33.8) \approx 0.0278$$
+$$\text{p-value} = P(\chi^2_{20} > 33.8) \approx 0.0275$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the $\chi^2$-table: $\chi^2_{20,\,0.05} = 31.41 < 33.8 < 34.17 = \chi^2_{20,\,0.025}$, so $0.025 < \text{p-value} < 0.05$.
 
@@ -4147,11 +4151,11 @@ $$\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(16 - 1)(3.2^2)}{5^2} = \frac{
 **(c)** Degrees of freedom: $df = n - 1 = 15$.
 
 For $H_a: \sigma^2 < 25$ (left-tailed):
-$$\text{p-value} = P(\chi^2_{15} < 6.144) \approx 0.0204$$
+$$\text{p-value} = P(\chi^2_{15} < 6.144) \approx 0.0228$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the $\chi^2$-table: the lower 5th percentile of $\chi^2_{15}$ is $7.26$. Since $6.144 < 7.26$, the p-value $< 0.05$.
 
-**(d)** Since p-value $\approx 0.020 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence at the 5% level to conclude that the variance of fill weights has decreased below $\sigma_0^2 = 25$ g$^2$ (i.e., $\sigma < 5$ g).
+**(d)** Since p-value $\approx 0.023 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence at the 5% level to conclude that the variance of fill weights has decreased below $\sigma_0^2 = 25$ g$^2$ (i.e., $\sigma < 5$ g).
 </div>
 </details>
 
@@ -4161,7 +4165,7 @@ From the $\chi^2$-table: the lower 5th percentile of $\chi^2_{15}$ is $7.26$. Si
 <div class="exercise-label">Question 17</div>
 A university study reports that the standard deviation of weekly study hours among undergraduates is $\sigma_0 = 4$ hours ($\sigma_0^2 = 16$ hr$^2$). A researcher surveys a random sample of $n = 25$ engineering students and records their weekly study hours. The histogram below shows the distribution of study hours in this sample.
 
-```{r ch6-q17-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q17-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Histogram of weekly study hours for 25 engineering students in 3-hour bins from 6 to 33 hours. Bin counts: 6 to 9 hours, 1; 9 to 12, 2; 12 to 15, 3; 15 to 18, 5; 18 to 21, 5; 21 to 24, 3; 24 to 27, 3; 27 to 30, 2; 30 to 33, 1. Dashed vertical lines at 15.8 and 23.8 hours mark the sample mean of 19.8 plus or minus sigma-zero of 4 hours; 13 of the 25 values fall outside these lines."}
 library(ggplot2)
 study_hrs <- c(8, 10, 12, 13, 14, 15, 16, 17, 17, 18, 18,
                19, 19, 20, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 33)
@@ -4178,6 +4182,8 @@ ggplot(df_study, aes(x = hours)) +
   theme_minimal(base_size = 12) +
   theme(plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Histogram of weekly study hours for the $n = 25$ engineering students, in 3-hour bins from 6 to 33 hours. The bin counts are 1 (6–9), 2 (9–12), 3 (12–15), 5 (15–18), 5 (18–21), 3 (21–24), 3 (24–27), 2 (27–30) and 1 (30–33). Dashed vertical lines at 15.8 and 23.8 hours mark the sample mean (19.8 hours) $\pm\,\sigma_0 = 4$ hours; 13 of the 25 values fall outside these lines. The 25 data values are listed in the code below.
 
 Test whether the variance of study hours for engineering students differs from the university-wide value. Use $\alpha = 0.05$. Assume study hours are approximately normally distributed.
 
@@ -4235,7 +4241,7 @@ chi2_star
 
 p_value <- 2 * pchisq(chi2_star, df = n - 1, lower.tail = FALSE)
 p_value
-# [1] 0.0001958
+# [1] 0.000215869
 ```
 
 **1. Level of significance.** $\alpha = 0.05$
@@ -4300,11 +4306,11 @@ $$\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(31 - 1)(10^2)}{8^2} = \frac{(
 **(c)** Degrees of freedom: $df = n - 1 = 30$.
 
 For $H_a: \sigma^2 > 64$ (right-tailed):
-$$\text{p-value} = P(\chi^2_{30} > 46.875) \approx 0.0248$$
+$$\text{p-value} = P(\chi^2_{30} > 46.875) \approx 0.0256$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the $\chi^2$-table: $\chi^2_{30,\,0.05} = 43.77 < 46.875 < 50.89 = \chi^2_{30,\,0.01}$, so $0.01 < \text{p-value} < 0.05$.
 
-**(d)** Since p-value $\approx 0.025 > \alpha = 0.01$, we **fail to reject $H_0$**. There is not sufficient evidence at the 1% level to conclude that commute time variability has increased. *(Note: the result would be significant at $\alpha = 0.05$, but not at the stricter $\alpha = 0.01$.)*
+**(d)** Since p-value $\approx 0.026 > \alpha = 0.01$, we **fail to reject $H_0$**. There is not sufficient evidence at the 1% level to conclude that commute time variability has increased. *(Note: the result would be significant at $\alpha = 0.05$, but not at the stricter $\alpha = 0.01$.)*
 </div>
 </details>
 
@@ -4388,11 +4394,11 @@ $$\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(26 - 1)(20^2)}{15^2} = \frac{
 **(c)** Degrees of freedom: $df = n - 1 = 25$.
 
 Since $s > \sigma_0$, the statistic lies in the upper tail. For $H_a: \sigma^2 \ne 225$ (two-tailed):
-$$\text{p-value} = 2 \times P(\chi^2_{25} > 44.44) \approx 2(0.0082) = 0.0164$$
+$$\text{p-value} = 2 \times P(\chi^2_{25} > 44.44) \approx 2(0.00967) \approx 0.0193$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
-From the $\chi^2$-table: $\chi^2_{25,\,0.025} = 40.65 < 44.44 < 46.93 = \chi^2_{25,\,0.01}$, so $P(\chi^2_{25} > 44.44)$ is between 0.01 and 0.025, giving a two-tailed p-value between 0.02 and 0.05.
+From the $\chi^2$-table: $\chi^2_{25,\,0.01} = 44.31 < 44.44 < 46.93 = \chi^2_{25,\,0.005}$, so $P(\chi^2_{25} > 44.44)$ is between 0.005 and 0.01, giving a two-tailed p-value between 0.01 and 0.02.
 
-**(d)** Since p-value $\approx 0.016 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence at the 5% level to conclude that the variance of daily visits at the fitness centre has changed from the claimed value of $\sigma_0^2 = 225$ visits$^2$.
+**(d)** Since p-value $\approx 0.019 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence at the 5% level to conclude that the variance of daily visits at the fitness centre has changed from the claimed value of $\sigma_0^2 = 225$ visits$^2$.
 </div>
 </details>
 
@@ -4453,7 +4459,7 @@ result <- t.test(city_a, city_b,
                  var.equal   = FALSE)
 result
 # Welch Two Sample t-test
-# t = 4.5359, df = 9.6278, p-value = 0.0006
+# t = 4.5366, df = 9.627, p-value = 0.000595
 # alternative hypothesis: true difference in means is greater than 0
 # sample estimates:
 # mean of x  mean of y
@@ -4540,7 +4546,7 @@ An instructor teaches two sections of the same course and suspects that Section 
 
 **Section B ($n_2 = 10$):** 82, 84, 79, 85, 81, 83, 80, 86, 82, 84
 
-Test whether Section A has greater score variance than Section B at $\alpha = 0.05$.
+Assume test scores in both sections are approximately normally distributed. Test whether Section A has greater score variance than Section B at $\alpha = 0.05$.
 
 (a) Fill in the blank to run an $F$-test using `var.test()`.
 (b) Read the output: state $F^*$, the degrees of freedom, and the p-value.
@@ -4585,14 +4591,14 @@ result <- var.test(sec_a, sec_b,
                    alternative = "greater")
 result
 # F test to compare two variances
-# F = 14.726, num df = 11, denom df = 9, p-value = 0.0002
+# F = 14.722, num df = 11, denom df = 9, p-value = 0.0001916
 # alternative hypothesis: true ratio of variances is greater than 1
 # sample estimates:
 # ratio of variances
-#          14.7263
+#           14.72205
 ```
 
-**(b)** $F^* \approx 14.73$, $df = (11,\,9)$, p-value $\approx 0.0002$.
+**(b)** $F^* \approx 14.72$, $df = (11,\,9)$, p-value $\approx 0.0002$.
 
 **(c)** Since p-value $\approx 0.0002 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence that Section A has significantly greater score variability than Section B.
 </div>
@@ -4615,7 +4621,7 @@ A cardiologist measures the systolic blood pressure (mmHg) of 8 patients **befor
 | 7       | 145    | 141   |
 | 8       | 152    | 143   |
 
-Test whether the medication significantly reduces systolic blood pressure at $\alpha = 0.05$.
+Assume the paired differences in systolic blood pressure are approximately normally distributed. Test whether the medication significantly reduces systolic blood pressure at $\alpha = 0.05$.
 
 (a) Fill in the blanks to run a paired $t$-test. Define $d_i = \text{Before}_i - \text{After}_i$.
 (b) Read the output and state the test statistic, degrees of freedom, and p-value.
@@ -4666,14 +4672,14 @@ d <- before - after
 result <- t.test(d, mu = 0, alternative = "greater")
 result
 # One Sample t-test
-# t = 7.9946, df = 7, p-value = 0.00003
+# t = 8.0026, df = 7, p-value = 4.548e-05
 # alternative hypothesis: true mean is greater than 0
 # sample estimates:
 # mean of x
 #    8.875
 ```
 
-**(b)** $t^* \approx 7.99$, $df = 7$, p-value $< 0.0001$.
+**(b)** $t^* \approx 8.00$, $df = 7$, p-value $\approx 0.00005 < 0.0001$.
 
 **(c)** Since p-value $< 0.0001 < \alpha = 0.05$, we **reject $H_0$**. There is very strong evidence that the medication significantly reduces systolic blood pressure.
 </div>
@@ -4683,7 +4689,7 @@ result
 
 <div class="exercise-box">
 <div class="exercise-label">Question 25</div>
-An agronomist divides 10 farm plots in half. One half of each plot receives a new fertilizer (Treated); the other half receives standard fertilizer (Control). Yield (kg per half-plot) is recorded.
+An agronomist divides 10 farm plots in half. One half of each plot receives a new fertilizer (Treated); the other half receives standard fertilizer (Control). Yield (kg per half-plot) is recorded. Assume the paired differences in yield are approximately normally distributed.
 
 | Plot | Treated | Control |
 |------|---------|---------|
@@ -4744,7 +4750,7 @@ result <- t.test(treated, control,
                  alternative = "greater")
 result
 # Paired t-test
-# t = 7.6215, df = 9, p-value = 0.00002
+# t = 7.6217, df = 9, p-value = 1.626e-05
 # alternative hypothesis: true mean difference is greater than 0
 # sample estimates:
 # mean difference
@@ -4799,7 +4805,7 @@ $$\text{p-value} = P(Z > 3.71) \approx 0.0001$$
 
 <div class="exercise-box">
 <div class="exercise-label">Question 27</div>
-A school district compares two teaching methods for a mathematics unit. Method A is used with $n_1 = 12$ students ($\bar{x}_1 = 82.5$, $s_1 = 6.2$); Method B is used with $n_2 = 10$ students ($\bar{x}_2 = 79.3$, $s_2 = 5.8$). Assume equal population variances. Is there a significant difference in mean scores between the two methods?
+A school district compares two teaching methods for a mathematics unit. Method A is used with $n_1 = 12$ students ($\bar{x}_1 = 82.5$, $s_1 = 6.2$); Method B is used with $n_2 = 10$ students ($\bar{x}_2 = 79.3$, $s_2 = 5.8$). Assume the score distributions in both populations are approximately normal, with equal population variances. Is there a significant difference in mean scores between the two methods?
 
 You may use the Distribution Calculator in Section 4.1.5 to find the required tail probability.
 
@@ -4972,7 +4978,7 @@ $$\text{p-value} = 2 \times P(Z > 2.729) \approx 2(0.00318) = 0.00636$$
 <div class="exercise-label">Question 31</div>
 A college tracks course completion across two delivery formats. The bar chart below shows the number of students who completed and did not complete the course for the online section ($n_1 = 150$) and the in-person section ($n_2 = 120$).
 
-```{r ch6-q31-bar, echo=FALSE, fig.height=3.5, fig.width=6.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q31-bar, echo=FALSE, fig.height=3.5, fig.width=6.5, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Grouped bar chart of course completion by section. Online section, 150 students: 111 completed and 39 did not complete. In-person section, 120 students: 96 completed and 24 did not complete."}
 library(ggplot2)
 df_complete <- data.frame(
   section  = factor(rep(c("Online", "In-person"), each = 2),
@@ -4991,6 +4997,8 @@ ggplot(df_complete, aes(x = section, y = count, fill = outcome)) +
   theme(legend.position = "top",
         plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Grouped bar chart of course completion. Online section ($n_1 = 150$): 111 completed and 39 did not complete. In-person section ($n_2 = 120$): 96 completed and 24 did not complete.
 
 Is the online completion rate significantly lower than the in-person rate? Use $\alpha = 0.05$.
 
@@ -5118,12 +5126,12 @@ $$F^* = \frac{s_1^2}{s_2^2} = \frac{8.4^2}{4.1^2} = \frac{70.56}{16.81} \approx 
 **(c)** $df_1 = 15-1 = 14$, $df_2 = 12-1 = 11$.
 
 For $H_a: \sigma_1^2 > \sigma_2^2$ (right-tailed):
-$$\text{p-value} = P(F_{14,11} > 4.198) \approx 0.014$$
+$$\text{p-value} = P(F_{14,11} > 4.198) \approx 0.011$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
 The critical value $F_{0.05}(14,11) \approx 2.739$. Since $F^* = 4.198 > 2.739$, we confirm rejection.
 
-**(d)** Since p-value $\approx 0.014 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence to conclude that Laboratory 1 produces significantly more variable blood-glucose readings than Laboratory 2.
+**(d)** Since p-value $\approx 0.011 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence to conclude that Laboratory 1 produces significantly more variable blood-glucose readings than Laboratory 2.
 </div>
 </details>
 
@@ -5131,11 +5139,11 @@ The critical value $F_{0.05}(14,11) \approx 2.739$. Since $F^* = 4.198 > 2.739$,
 
 <div class="exercise-box">
 <div class="exercise-label">Question 34</div>
-Two quality inspectors each rate the same set of parts on a scale from 1 to 10. The boxplots below show the distribution of ratings given by each inspector.
+Two quality inspectors each rate a separate, independent random sample of parts from the same production line on a scale from 1 to 10: Inspector A rates 20 parts and Inspector B rates 18 different parts. Assume the ratings given by each inspector are approximately normally distributed. The boxplots below show the distribution of ratings given by each inspector.
 
-```{r ch6-q34-box, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q34-box, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Side-by-side boxplots of ratings on a 1 to 10 scale. Inspector A, 20 ratings: median 7, quartiles about 5.75 and 8.25, ratings from 2 to 10. Inspector B, 18 ratings: median 7, quartiles 6 and 8, ratings from 3 to 10. Inspector A's box and whiskers are somewhat longer. No outliers are shown."}
 library(ggplot2)
-inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 11)
+inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10)
 inspector_b <- c(3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9,  9, 10)
 df_insp <- data.frame(
   rating    = c(inspector_a, inspector_b),
@@ -5145,13 +5153,15 @@ df_insp <- data.frame(
 ggplot(df_insp, aes(x = inspector, y = rating, fill = inspector)) +
   geom_boxplot(color = "#636e72", width = 0.45, outlier.shape = 19, outlier.size = 2) +
   scale_fill_manual(values = c("Inspector A" = "#fd79a8", "Inspector B" = "#a29bfe")) +
-  scale_y_continuous(breaks = 1:11) +
+  scale_y_continuous(breaks = 1:10) +
   labs(x = NULL, y = "Rating (1–10)",
        caption = "Inspector A: n = 20  |  Inspector B: n = 18") +
   theme_minimal(base_size = 12) +
   theme(legend.position = "none",
         plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Side-by-side boxplots of ratings (1–10). Inspector A ($n = 20$): median 7, quartiles about 5.75 and 8.25, ratings from 2 to 10. Inspector B ($n = 18$): median 7, quartiles 6 and 8, ratings from 3 to 10. Inspector A's box and whiskers are somewhat longer than Inspector B's; no outliers are shown. The ratings are listed in the code below.
 
 Is there a significant difference in the variability of their ratings? Use $\alpha = 0.10$.
 
@@ -5162,7 +5172,7 @@ Is there a significant difference in the variability of their ratings? Use $\alp
 
 <div class="webr-exercise">
 <div class="webr-exercise-header">Exercise</div>
-<textarea class="webr-editor" rows="10">inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 11)
+<textarea class="webr-editor" rows="10">inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10)
 inspector_b <- c(3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8,  9,  9, 10)
 
 # (b) F-test for equality of variances (two-sided)
@@ -5197,16 +5207,16 @@ result$p.value     # p-value</textarea>
 <div class="content">
 
 ```r
-inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 11)
+inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10)
 inspector_b <- c(3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8,  9,  9, 10)
 
 result <- var.test(inspector_a, inspector_b, alternative = "two.sided")
 result
-# F = 1.6752, num df = 19, denom df = 17, p-value = 0.2899
+# F = 1.5606, num df = 19, denom df = 17, p-value = 0.361
 
-result$statistic   # 1.6752
+result$statistic   # 1.5606
 result$parameter   # num df = 19, denom df = 17
-result$p.value     # 0.2899
+result$p.value     # 0.361
 ```
 
 **1. Level of significance.** $\alpha = 0.10$
@@ -5216,19 +5226,19 @@ $$H_0: \sigma_A^2 = \sigma_B^2 \qquad H_a: \sigma_A^2 \ne \sigma_B^2$$
 
 **3. Test statistic.**
 
-From the data: $s_A^2 \approx 5.568$ ($n_A = 20$), $s_B^2 \approx 3.324$ ($n_B = 18$).
+From the data: $s_A^2 \approx 5.187$ ($n_A = 20$), $s_B^2 \approx 3.324$ ($n_B = 18$).
 
 Since $s_A^2 > s_B^2$, place $s_A^2$ in the numerator:
-$$F^* = \frac{s_A^2}{s_B^2} = \frac{5.568}{3.324} \approx 1.675$$
+$$F^* = \frac{s_A^2}{s_B^2} = \frac{5.187}{3.324} \approx 1.561$$
 
 Reference distribution: $F_{19,\,17}$.
 
 **4. P-value.** For $H_a: \sigma_A^2 \ne \sigma_B^2$ (two-tailed):
-$$\text{p-value} = 2 \times P(F_{19,17} > 1.675) \approx 0.290$$
+$$\text{p-value} = 2 \times P(F_{19,17} > 1.561) \approx 0.361$$
 
 **5. Conclusion.**
 
-Since p-value $\approx 0.290 > \alpha = 0.10$, we **fail to reject $H_0$**. There is insufficient evidence to conclude that the two inspectors differ in the variability of their ratings.
+Since p-value $\approx 0.361 > \alpha = 0.10$, we **fail to reject $H_0$**. There is insufficient evidence to conclude that the two inspectors differ in the variability of their ratings.
 </div>
 </details>
 
@@ -5265,11 +5275,11 @@ $$H_0: \sigma_A^2 = \sigma_B^2 \qquad H_a: \sigma_A^2 < \sigma_B^2$$
 $$F^* = \frac{s_A^2}{s_B^2} = \frac{0.12^2}{0.31^2} = \frac{0.0144}{0.0961} \approx 0.1498$$
 
 By symmetry of the $F$ distribution:
-$$\text{p-value} = P(F_{9,12} < 0.1498) = P\!\left(F_{12,9} > \frac{1}{0.1498}\right) = P(F_{12,9} > 6.676)$$
+$$\text{p-value} = P(F_{9,12} < 0.1498) = P\!\left(F_{12,9} > \frac{1}{F^*}\right) = P\!\left(F_{12,9} > \frac{0.31^2}{0.12^2}\right) = P(F_{12,9} > 6.674)$$
 
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
-Since $F_{0.01}(12,9) \approx 4.39$ and $6.676 > 4.39$, the p-value $< 0.01$.
+Since $F_{0.01}(12,9) \approx 5.11$ (`qf(0.99, 12, 9)`) and $6.674 > 5.11$, the p-value $< 0.01$. Computed directly, p-value $= P(F_{9,12} < 0.1498) \approx 0.0039$ (`pf(0.12^2 / 0.31^2, 9, 12)`).
 
 **(c)** Since p-value $< 0.01 < \alpha = 0.05$, we **reject $H_0$**. There is sufficient evidence to conclude that Machine A produces components with significantly smaller dimensional variability than Machine B.
 </div>
@@ -5342,7 +5352,7 @@ Since p-value $\approx 0.010 < \alpha = 0.05$, we **reject $H_0$**. There is suf
 <div class="exercise-label">Question 37</div>
 Seven university students complete a self-reported anxiety questionnaire (scored 0–50; higher = more anxious) before and after a six-week mindfulness course. The plot below shows each student's anxiety score before and after the program.
 
-```{r ch6-q37-line, echo=FALSE, fig.height=3.6, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch6-q37-line, echo=FALSE, fig.height=3.6, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Paired line plot of anxiety scores before and after the course for 7 students, one line per student. Before to after: S1 34 to 26, S2 41 to 29, S3 28 to 23, S4 37 to 28, S5 22 to 19, S6 45 to 34, S7 31 to 24. Every line slopes downward."}
 library(ggplot2)
 df_anxiety <- data.frame(
   student = rep(paste("S", 1:7, sep = ""), each = 2),
@@ -5360,6 +5370,8 @@ ggplot(df_anxiety, aes(x = time, y = score, group = student)) +
   theme(legend.position = "top",
         plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Paired line plot of anxiety scores (0–50) for $n = 7$ students, with one line joining each student's Before and After scores. Before → After: S1 34 → 26, S2 41 → 29, S3 28 → 23, S4 37 → 28, S5 22 → 19, S6 45 → 34, S7 31 → 24. Every student's score is lower after the course.
 
 Test whether anxiety scores decreased after the course, at $\alpha = 0.05$. Define $d_i = \text{After}_i - \text{Before}_i$.
 
@@ -5585,10 +5597,10 @@ The Fold Rule suggests the population variances may be approximately equal.
 **(b)** $H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_a: \sigma_1^2 \ne \sigma_2^2$. Place $s_2^2$ (larger) in the numerator:
 $$F^* = \frac{s_2^2}{s_1^2} = \frac{7.2^2}{5.8^2} = \frac{51.84}{33.64} \approx 1.541, \quad df_1 = 17,\ df_2 = 19$$
 
-$$\text{p-value} = 2 \times P(F_{17,19} > 1.541) \approx 2(0.204) = 0.408$$
+$$\text{p-value} = 2 \times P(F_{17,19} > 1.541) \approx 2(0.181) = 0.362$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
-Since p-value $\approx 0.408 > \alpha = 0.10$, we **fail to reject $H_0$**. Equal variances are supported; proceed with the pooled $t$-test.
+Since p-value $\approx 0.362 > \alpha = 0.10$, we **fail to reject $H_0$**. There is insufficient evidence to conclude that the population variances differ. This does not prove that the variances are equal; under the exercise's procedure, we proceed with the pooled $t$-test, which assumes equal population variances. (If that assumption is doubtful, Welch's $t$-test is the alternative.)
 
 **Part 2 — Pooled t-test**
 
@@ -5625,7 +5637,7 @@ qqnorm(repair)
 qqline(repair)
 ```
 
-```{r ch6-q41-qq, echo=FALSE, fig.height=4, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plot of the 8 repair times."}
+```{r ch6-q41-qq, echo=FALSE, fig.height=4, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plot of the 8 repair times.", fig.alt="Normal Q-Q plot of 8 repair times in hours (1.2, 1.5, 1.8, 2.0, 2.2, 2.5, 3.8 and 6.5) against theoretical normal quantiles, with a straight reference line. The six smallest values lie close to the line. The value 3.8 lies somewhat above the line, and the largest value, 6.5, lies far above it, about 3 hours above the line."}
 library(ggplot2)
 repair <- c(1.2, 1.5, 1.8, 2.0, 2.2, 2.5, 3.8, 6.5)
 df41 <- data.frame(x = repair)
@@ -5635,6 +5647,8 @@ ggplot(df41, aes(sample = x)) +
   labs(x = "Theoretical Quantiles", y = "Sample Quantiles (hours)") +
   theme_minimal(base_size = 14)
 ```
+
+*Figure description:* Normal Q-Q plot of the 8 repair times, sorted 1.2, 1.5, 1.8, 2.0, 2.2, 2.5, 3.8 and 6.5 hours, plotted against theoretical normal quantiles with a straight reference line. The six smallest values lie close to the line. The value 3.8 lies somewhat above the line, and the largest value, 6.5, lies far above it (about 3 hours above the line).
 
 (a) Based on the Q-Q plot above, does the normality assumption appear reasonable for this sample? Describe any skewness, heavy tails, or outliers you observe.
 (b) Given the small sample size ($n = 8$) and the pattern in (a), is a one-sample $t$-procedure appropriate for testing $H_0: \mu = 2.0$ vs. $H_a: \mu > 2.0$? Justify your answer using **both** the sample size and the Q-Q plot.
@@ -5677,7 +5691,7 @@ qqnorm(ws1); qqline(ws1)
 qqnorm(ws2); qqline(ws2)
 ```
 
-```{r ch6-q42-qq, echo=FALSE, fig.height=4, fig.width=8.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plots for Workstation 1 (left) and Workstation 2 (right)."}
+```{r ch6-q42-qq, echo=FALSE, fig.height=4, fig.width=8.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plots for Workstation 1 (left) and Workstation 2 (right).", fig.alt="Two normal Q-Q plots side by side, each with a straight reference line. Left, Workstation 1, 7 times from 11.8 to 12.5 minutes: all seven points lie on or very close to the line. Right, Workstation 2, 6 times: the five values from 12.7 to 13.5 minutes lie close to the line, and the largest value, 21.4 minutes, lies far above the line and far from the other points."}
 library(ggplot2)
 library(patchwork)
 ws1 <- c(12.1, 11.8, 12.5, 12.0, 11.9, 12.3, 12.2)
@@ -5695,6 +5709,8 @@ p2 <- ggplot(data.frame(x = ws2), aes(sample = x)) +
 
 p1 + p2
 ```
+
+*Figure description:* Two normal Q-Q plots, each with a straight reference line. Left, Workstation 1 (7 times, 11.8 to 12.5 minutes): all seven points lie on or very close to the line. Right, Workstation 2 (6 times): the five values from 12.7 to 13.5 minutes lie close to the line, and the largest value, 21.4 minutes, lies far above the line (about 7.8 minutes above it) and far from the other points.
 
 (a) Assess normality separately for each workstation using its Q-Q plot. Does either sample show a clear departure from normality? If so, what kind?
 (b) Compare the shapes of the two Q-Q plots. What is different about them?
@@ -5739,7 +5755,7 @@ qqnorm(sectionA); qqline(sectionA)
 qqnorm(sectionB); qqline(sectionB)
 ```
 
-```{r ch6-q43-qq, echo=FALSE, fig.height=4, fig.width=8.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plots for Section A (left) and Section B (right)."}
+```{r ch6-q43-qq, echo=FALSE, fig.height=4, fig.width=8.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plots for Section A (left) and Section B (right).", fig.alt="Two normal Q-Q plots side by side, each with a straight reference line. Left, Section A, 8 scores sorted 61, 74, 82, 88, 90, 91, 92 and 94: the two lowest scores lie below the line, 61 far below; 82 is on the line; 88, 90 and 91 lie above it; 92 is close to the line and 94 lies below it. Right, Section B, 7 scores from 75 to 83: all points lie close to the line."}
 library(ggplot2)
 library(patchwork)
 sectionA <- c(94, 92, 91, 90, 88, 82, 74, 61)
@@ -5757,6 +5773,8 @@ p2 <- ggplot(data.frame(x = sectionB), aes(sample = x)) +
 
 p1 + p2
 ```
+
+*Figure description:* Two normal Q-Q plots, each with a straight reference line. Left, Section A (8 scores, sorted 61, 74, 82, 88, 90, 91, 92, 94): the two lowest scores lie below the line, 61 far below it (about 13 points); 82 is on the line; 88, 90 and 91 lie above it; 92 is close to the line and 94 lies below it. Right, Section B (7 scores, 75 to 83): all points lie close to the line.
 
 (a) Identify which section's Q-Q plot shows evidence of negative skew, and describe the specific evidence visible in the plot.
 (b) Explain why the pattern you identified in (a) represents gradual left skew rather than a single isolated outlier.
@@ -5798,7 +5816,7 @@ p1 + p2
 
 <div class="exercise-box">
 <div class="exercise-label">Question 44</div>
-A researcher studies whether a new low-sodium diet lowers LDL cholesterol (mg/dL). Eight sets of identical twins are recruited; within each pair, one twin is randomly assigned to follow the new diet for 8 weeks while the other twin (the matched control) continues their usual diet. This matched-twin design controls for genetic and household differences between pairs, so each **twin pair** — not each individual twin — is the observational unit. LDL cholesterol is measured for both twins at the end of the study:
+A researcher studies whether a new low-sodium diet lowers LDL cholesterol (mg/dL). Eight sets of identical twins are recruited; within each pair, one twin is randomly assigned to follow the new diet for 8 weeks while the other twin (the matched control) continues their usual diet. This matched-twin design controls for genetic and household differences between pairs. The diet is assigned to, and LDL is measured on, **individual twins**, so each twin is an experimental unit; each **twin pair** is a matched pair (block), and the paired analysis uses one Diet − Control difference per pair. LDL cholesterol is measured for both twins at the end of the study:
 
 | Twin pair | Control twin | Diet twin |
 |-----------|--------------|-----------|
@@ -5811,7 +5829,7 @@ A researcher studies whether a new low-sodium diet lowers LDL cholesterol (mg/dL
 | 7         | 148          | 128       |
 | 8         | 136          | 108       |
 
-(a) Explain why this is a **paired** study, and identify the observational unit.
+(a) Explain why this is a **paired** study. Identify the experimental unit, the role of the twin pair, and what the paired analysis is based on.
 (b) Define the paired differences as $d_i = \text{Diet twin}_i - \text{Control twin}_i$, and calculate all eight differences.
 
 The normal Q-Q plot of these eight differences is shown below.
@@ -5822,7 +5840,7 @@ qqnorm(d)
 qqline(d)
 ```
 
-```{r ch6-q44-qq, echo=FALSE, fig.height=4, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plot of the paired differences (Diet twin minus Control twin, mg/dL)."}
+```{r ch6-q44-qq, echo=FALSE, fig.height=4, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE, fig.cap="Normal Q-Q plot of the paired differences (Diet twin minus Control twin, mg/dL).", fig.alt="Normal Q-Q plot of the 8 paired differences in mg/dL, sorted -28, -20, -14, -9, -8, -7, -7 and -6, with a straight reference line. The lowest value, -28, lies well below the line and -20 lies below it; -14 is on the line; -9, -8 and the first -7 lie above the line; the second -7 lies slightly below it and the highest value, -6, lies below it."}
 library(ggplot2)
 control <- c(140, 135, 150, 145, 138, 142, 148, 136)
 diet    <- c(134, 128, 143, 137, 129, 128, 128, 108)
@@ -5834,8 +5852,10 @@ ggplot(data.frame(x = d), aes(sample = x)) +
   theme_minimal(base_size = 14)
 ```
 
+*Figure description:* Normal Q-Q plot of the 8 paired differences, sorted $-28, -20, -14, -9, -8, -7, -7, -6$ mg/dL, with a straight reference line. The lowest value, $-28$, lies well below the line (about 8 mg/dL) and $-20$ lies below it; $-14$ is on the line; $-9$, $-8$ and the first $-7$ lie above the line; the second $-7$ lies slightly below it and the highest value, $-6$, lies below it (about 4 mg/dL).
+
 (c) Examine the Q-Q plot of the differences above and describe the pattern. Does it show evidence of negative (left) skew?
-(d) Explain why the pattern you described in (c) represents systematic negative skew rather than a single isolated outlier.
+(d) Explain what features of the Q-Q plot support your interpretation in (c), and discuss whether the departure appears more consistent with skewness, with one or two unusually negative observations, or both.
 (e) Does the normality condition needed for a paired $t$-procedure appear reasonable here?
 (f) Evaluate whether a paired $t$-procedure would be trustworthy given the small sample size and the observed Q-Q plot.
 (g) Explain why normality must be checked for the differences $d_i$, rather than by examining separate Q-Q plots of the Control-twin and Diet-twin measurements.
@@ -5856,7 +5876,7 @@ ggplot(data.frame(x = d), aes(sample = x)) +
 <summary>✅ Answer</summary>
 <div class="content">
 
-**(a)** This is a paired study because each twin pair shares genetic background and upbringing, so the diet-twin and control-twin measurements within a pair are linked rather than independent — differences between the twins are more likely attributable to the diet itself rather than to unrelated genetic or environmental variation. The observational unit is the **twin pair**, not the individual twin.
+**(a)** This is a paired study because each twin pair shares genetic background and upbringing, so the diet-twin and control-twin measurements within a pair are linked rather than independent — differences between the twins are more likely attributable to the diet itself rather than to unrelated genetic or environmental variation. Each **individual twin** is an experimental unit: the diet is randomly assigned to one twin, and LDL is measured on each twin. Each **twin pair** is a matched pair (block). The paired analysis is based on the eight within-pair differences — one Diet − Control difference per pair.
 
 **(b)** With $d_i = \text{Diet twin}_i - \text{Control twin}_i$:
 
@@ -5865,9 +5885,9 @@ $$129-138=-9,\ \ 128-142=-14,\ \ 128-148=-20,\ \ 108-136=-28$$
 
 So the eight differences are $-6,\ -7,\ -7,\ -8,\ -9,\ -14,\ -20,\ -28$ (mg/dL).
 
-**(c)** The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, $-28$ and $-20$, sit below the reference line ($-28$ strongly so), while $-14$ lies approximately near the line rather than clearly below it. The middle differences ($-9$, $-8$, $-7$) sit above the line, and the two least negative differences ($-7$ and $-6$) curve back down toward the line at the top. This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only $n=8$ pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.
+**(c)** The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, $-28$ and $-20$, sit below the reference line ($-28$ strongly so), while $-14$ lies approximately near the line rather than clearly below it. The middle differences ($-9$, $-8$, $-7$) sit above the line, and the two least negative differences ($-7$ and $-6$) bend back down and fall below the line at the top ($-6$ lies about 4 mg/dL below it). This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only $n=8$ pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.
 
-**(d)** The lower-tail departure involves more than a single value. Looking at the three most negative differences in order — $-14$, $-20$, and $-28$ — the gaps between them widen steadily ($-14$ to $-20$ is a gap of 6; $-20$ to $-28$ is a gap of 8), with $-20$ and $-28$ both sitting below the reference line and $-28$ considerably more so. A single isolated outlier would instead look like one value breaking sharply away while an otherwise tightly linear set of points remained close to the line. Here, the departure builds up gradually across multiple pairs and is reinforced by the compressed upper tail ($-7$ and $-6$ curving back toward the line rather than continuing to track it). This combination — long lower tail, short upper tail — is the signature of systematic negative skew, not one unusual pair.
+**(d)** Several features point towards skewness. The lower-tail departure involves more than a single value: among the three most negative differences — $-14$, $-20$, and $-28$ — the gaps widen ($-14$ to $-20$ is a gap of 6; $-20$ to $-28$ is a gap of 8), with $-20$ and $-28$ both below the reference line and $-28$ considerably more so. The upper tail is also compressed ($-7$ and $-6$ bend back below the line rather than continuing to track it). A single isolated outlier would instead look like one value breaking sharply away while the other points stayed close to a straight line. On the other hand, most of the lower-tail departure comes from just two pairs (pairs 7 and 8, $d = -20$ and $-28$), so the same plot could also be read as one or two unusually negative observations. With only $n = 8$ pairs, the plot cannot clearly separate these explanations: the pattern is more consistent with negative skew, possibly together with unusually negative values, than with random scatter, but neither reading is certain.
 
 **(e)** The normality condition does **not** appear reasonable here: the systematic curvature described in (c) and (d) — long lower tail, compressed upper tail — is a structured pattern rather than random scatter around the line, though with only 8 pairs this diagnostic evidence is limited and should be interpreted cautiously.
 

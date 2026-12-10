@@ -1542,7 +1542,7 @@ D. Large sample size
 <div class="content">
 - **Normality**: addressed by checking the distribution of residuals, not by random assignment.
 - **Equal variances**: assessed by comparing within-group spreads, not by design.
-- **Independence**: observations are independent when each unit is assigned to exactly one group at random, with no repeated measurements.
+- **Independence**: random assignment of separate experimental units, each measured only once (no repeated measurements), is a design feature that *supports* the assumption that observations are independent; it makes independence plausible rather than guaranteeing it.
 - **Large sample size**: this is not a formal ANOVA assumption.
 </div>
 </details>
@@ -1552,7 +1552,7 @@ D. Large sample size
 <div class="content">
 **C. Independence.**
 
-Random assignment ensures that each car is independently assigned to one bumper type, with no car influencing another car's result. This directly supports the independence assumption: $\epsilon_{ij} \overset{iid}{\sim} N(0, \sigma^2)$. Normality and equal variances must be assessed separately (e.g., residual plots, Levene's test).
+Random assignment, together with separate experimental units (each car is tested once) and no repeated measurements, supports the independence assumption: no car's result influences another car's result. Random assignment does not establish the rest of the error model $\epsilon_{ij} \overset{iid}{\sim} N(0, \sigma^2)$: normality and a common variance are separate model assumptions that must be assessed separately (e.g., residual plots, Levene's test).
 </div>
 </details>
 
@@ -1632,7 +1632,7 @@ There is sufficient evidence at $\alpha = 0.05$ to conclude that not all adverti
 
 <div class="exercise-box">
 <div class="exercise-label">Question 6</div>
-A one-way ANOVA comparing four tax return forms gives:
+A one-way ANOVA comparing the average completion times for four tax return forms gives:
 
 $$F^* = 2.94, \quad \text{p-value} = 0.036$$
 
@@ -1737,7 +1737,7 @@ Using the sales data from Question 8:
 <summary>💡 Hint</summary>
 <div class="content">
 - Without group information, the best single predictor is the **grand mean** $\bar{x}$.
-- Once ANOVA rejects $H_0$ (groups differ) and the group is known, the **group mean** $\bar{x}_i$ is a better predictor than $\bar{x}$.
+- Once the group is known, the fitted one-way ANOVA model uses that group's sample mean $\bar{x}_i$ as the group-specific fitted (predicted) value.
 </div>
 </details>
 
@@ -1750,7 +1750,7 @@ Without knowing which country, the best predictor is the overall average. This i
 
 **(b)** Use Country C's sample mean $\bar{x}_C = \mathbf{12}$.
 
-When ANOVA rejects $H_0$, the group means are significantly different. Knowing the observation comes from Country C, the group-specific mean gives a more accurate prediction than the grand mean.
+When the country is known, the fitted one-way ANOVA model uses the corresponding group sample mean as the group-specific fitted (predicted) value, so we use $\bar{x}_C = 12$. Rejecting $H_0$ indicates only that not all population means are equal; it does not by itself show that Country C differs from the other countries or guarantee a more accurate prediction for a single future observation.
 </div>
 </details>
 
@@ -1914,7 +1914,7 @@ When group means are very different (large $MS_{\text{Treatment}}$) relative to 
 <div class="exercise-label">Question 14</div>
 The boxplot below compares completion times (minutes) for four tax return forms, based on samples of $n = 10$ per form.
 
-```{r ch8-q14-box, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch8-q14-box, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Side-by-side boxplots of completion time in minutes for tax return Forms 1 to 4, with 10 returns per form. The medians are about 57, 92, 120 and 92 minutes. Forms 1, 2 and 4 have similar spreads (ranges of about 38 to 79, 74 to 110 and 70 to 117 minutes), while Form 3 is much more spread out, ranging from about 62 to 162 minutes."}
 library(ggplot2)
 set.seed(258)
 times <- c(
@@ -1936,6 +1936,8 @@ ggplot(df_forms, aes(x = form, y = time, fill = form)) +
         plot.caption = element_text(color = "#555", size = 9))
 ```
 
+*Figure description:* Side-by-side boxplots of completion time (minutes) for Forms 1–4, with $n = 10$ returns per form. The medians are about 57, 92, 120 and 92 minutes. Forms 1, 2 and 4 have boxes and whiskers of similar length (ranges of about 38–79, 74–110 and 70–117 minutes), while Form 3's box is much taller and its whiskers much longer, with times ranging from about 62 to 162 minutes.
+
 **(a)** Before running the ANOVA, examine the boxplot above. Which ANOVA assumption looks questionable here? Base your answer on the spreads (box heights and whisker lengths) of the four groups.
 
 **(b)** What could be done to address this issue before carrying out the analysis?
@@ -1952,13 +1954,13 @@ ggplot(df_forms, aes(x = form, y = time, fill = form)) +
 <details data-type="answer">
 <summary>✅ Answer</summary>
 <div class="content">
-**(a)** The **equal-variance (homogeneity of variance) assumption** looks questionable. Form 3's box is much taller and its whiskers extend much further than those of Forms 1, 2, and 4 — its completion times are far more spread out. Numerically, the sample standard deviations are approximately $12.6$, $12.4$, $34.4$, and $15.1$ minutes for Forms 1–4, so Form 3's variance is roughly **7–8 times larger** than the smallest group variance — well beyond what sampling variability alone would explain. This suggests $\sigma_3^2 \ne \sigma_1^2 = \sigma_2^2 = \sigma_4^2$, which violates the assumption that all groups share a common population variance $\sigma^2$ required by the standard (equal-variance) one-way ANOVA model.
+**(a)** The **equal-variance (homogeneity of variance) assumption** looks questionable. Form 3's box is much taller and its whiskers extend much further than those of Forms 1, 2, and 4 — its completion times are far more spread out. Numerically, the sample standard deviations are approximately $12.6$, $12.4$, $34.4$, and $15.1$ minutes for Forms 1–4, so Form 3's variance is roughly **7–8 times larger** than the smallest group variance. The boxplot and sample standard deviations suggest that the equal-variance assumption may be violated: Form 3 may have a larger population variance than the other forms, whereas the standard (equal-variance) one-way ANOVA model requires all groups to share a common population variance $\sigma^2$.
 
 **(b)** Before proceeding, one could:
 
 - Apply a **variance-stabilizing transformation** to completion time (e.g., a log or square-root transform) and re-examine the boxplot to see if the spreads become more comparable.
-- Use **Welch's ANOVA** (`oneway.test(time ~ form, var.equal = FALSE)`), which does not require the equal-variance assumption.
-- Use a **non-parametric alternative**, such as the Kruskal–Wallis test, which does not assume equal variances or normality.
+- Use **Welch's ANOVA** (`oneway.test(time ~ form, var.equal = FALSE)`), which directly accommodates unequal variances and is the recommended way to compare the four means here.
+- A **non-parametric alternative** such as the Kruskal–Wallis test does not require normality, but it tests a different hypothesis: it compares the group distributions rather than the means, so differences in spread (like Form 3's) can affect its result. Interpreting it as a comparison of medians requires the groups to have similarly shaped distributions.
 - Formally check the assumption with a test such as **Levene's test** before deciding which approach to use.
 </div>
 </details>
@@ -2062,7 +2064,7 @@ If the $m$ tests were independent, the familywise Type I error rate would be $1-
 
 <div class="exercise-box">
 <div class="exercise-label">Question 18</div>
-For the bumper repair cost study, the pairwise absolute difference between Bumper 1 and Bumper 2 is $|\bar{x}_1 - \bar{x}_2| = 105.9$.
+For the bumper repair cost study, the sample mean repair costs for Bumper 1 and Bumper 2 are $\bar{x}_1 = 380.0$ and $\bar{x}_2 = 485.9$, so $\bar{x}_1 - \bar{x}_2 = -105.9$ and the pairwise absolute difference is $|\bar{x}_1 - \bar{x}_2| = 105.9$.
 
 Using Fisher's LSD method with $MSE = 12{,}399$, $n_i = 10$, and $t_{0.025,\,36} \approx 2.028$:
 
@@ -2097,7 +2099,7 @@ Since the entire interval is **negative**, there is evidence that $\mu_2 > \mu_1
 
 <div class="exercise-box">
 <div class="exercise-label">Question 19</div>
-For the same Bumper 1 vs. Bumper 2 comparison ($|\bar{x}_1 - \bar{x}_2| = 105.9$), now apply the **Bonferroni adjustment**.
+For the same Bumper 1 vs. Bumper 2 comparison ($\bar{x}_1 = 380.0$, $\bar{x}_2 = 485.9$, so $\bar{x}_1 - \bar{x}_2 = -105.9$ and $|\bar{x}_1 - \bar{x}_2| = 105.9$), now apply the **Bonferroni adjustment**.
 
 With $k = 4$ groups, $m = 6$ pairwise comparisons, $\alpha' = 0.05/6 \approx 0.0083$, and $t_{0.00415,\,36} \approx 2.792$:
 
@@ -2452,7 +2454,8 @@ oneway.test(sales ~ country, var.equal = ___)</textarea>
 <div class="content">
 - Set `var.equal = TRUE` to assume equal variances (classical one-way ANOVA).
 - Setting `var.equal = FALSE` gives Welch's ANOVA, which does not assume equal variances.
-- Both approaches give the same result when group variances are identical (as here).
+- When group variances are similar, classical ANOVA and Welch's ANOVA tend to give similar results. Here the sample variances (3.33, 2.67, 3.33) are similar but not identical, so the two need not agree exactly.
+- `oneway.test(..., var.equal = TRUE)` gives exactly the same result as `aov()`, because both run the same classical one-way ANOVA.
 </div>
 </details>
 
@@ -2561,7 +2564,7 @@ boxplot(sales ~ country,
         xlab = "Country",
         ylab = "Sales")
 ```
-The boxplot shows three increasing medians: $\tilde{x}_A = 8$ (sorted: 6, 7, **7+9**/2 = 8), $\tilde{x}_B = 10$ (sorted: 8, 10, **10+10**/2 = 10), $\tilde{x}_C = 12$ (sorted: 10, 11, **11+13**/2 = 12). Country C has the highest median and Country A the lowest, consistent with the ANOVA result that group means differ.
+The boxplot shows three increasing medians: $\tilde{x}_A = 8$ (sorted: 6, 7, 9, 10; median **(7+9)/2** = 8), $\tilde{x}_B = 10$ (sorted: 8, 10, 10, 12; median **(10+10)/2** = 10), $\tilde{x}_C = 12$ (sorted: 10, 11, 13, 14; median **(11+13)/2** = 12). Country C has the highest median and Country A the lowest, consistent with the ANOVA result that group means differ.
 </div>
 </details>
 
@@ -2851,7 +2854,7 @@ $$LSD_B = 2.9521\sqrt{40.7489 \times 0.1742} = 2.9521 \times 2.6641 = \mathbf{7.
 <div class="exercise-label">Question 34</div>
 The boxplot below compares final exam scores for five study methods. The group sizes are not all equal.
 
-```{r ch8-p4-box, echo=FALSE, fig.height=3.8, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch8-p4-box, echo=FALSE, fig.height=3.8, fig.width=7, fig.align='center', message=FALSE, warning=FALSE, fig.alt="Side-by-side boxplots of final exam scores for five study methods: Lecture (n = 8, median 72), Online (n = 10, median 77), SelfStudy (n = 11, median 74), Group (n = 12, median 82) and Tutor (n = 9, median 87). All five groups have similar, fairly narrow spreads, with ranges of about 8 to 10 points."}
 library(ggplot2)
 study_method <- data.frame(
   method = factor(c(
@@ -2876,6 +2879,8 @@ ggplot(study_method, aes(x = method, y = score, fill = method)) +
   theme(legend.position = "none",
         plot.caption = element_text(color = "#555", size = 9))
 ```
+
+*Figure description:* Side-by-side boxplots of final exam scores for five study methods: Lecture ($n = 8$, median 72, range 68–77), Online ($n = 10$, median 77, range 72–81), SelfStudy ($n = 11$, median 74, range 70–78), Group ($n = 12$, median 82, range 77–86) and Tutor ($n = 9$, median 87, range 81–91). The five boxes have similar heights and whisker lengths.
 
 **(a)** Which group appears to have the highest centre (median)?
 
@@ -3067,11 +3072,16 @@ anova(model)
 # (g)
 pairwise.t.test(study$score, study$method,
                 p.adjust.method = "bonferroni")
+#           Group   Lecture Online  SelfStudy
+# Lecture   3.7e-08 -       -       -
+# Online    0.0033  0.0102  -       -
+# SelfStudy 9.9e-07 1.0000  0.2979  -
+# Tutor     0.0027  1.3e-12 2.4e-08 1.1e-11
 ```
 
 **(f) Interpretation:** p-value $= 4.13 \times 10^{-14} \ll 0.05$ → **reject $H_0$**. There is overwhelming evidence that at least two study methods have different mean exam scores.
 
-**(g) Bonferroni result:** The Tutor group differs significantly from all other groups (all adjusted p $< 0.05$). Lecture and SelfStudy do not differ from each other ($p = 1.00$), but both differ from Group and Tutor. Online differs from Group ($p = 0.0033$) and Tutor, but not from SelfStudy.
+**(g) Bonferroni result:** The Tutor group differs significantly from all other groups (all adjusted p $< 0.05$). Lecture and SelfStudy do not differ from each other ($p = 1.00$), but both differ from Group and Tutor. Online differs from Group ($p = 0.0033$), Lecture ($p = 0.0102$), and Tutor, but not from SelfStudy ($p = 0.298$). In total, 8 of the 10 pairs differ significantly at the 5% level; only Lecture–SelfStudy and Online–SelfStudy do not.
 
 > **Note:** The CSV dataset and Question 31's summary table use different underlying data (different group means and sizes), so their ANOVA results are not expected to match.
 </div>
@@ -3274,7 +3284,7 @@ Bonferroni pairwise results:
 - F1 vs F4: $p = 0.049$ — borderline significant at the 5% level after Bonferroni adjustment.
 - F2 vs F4: $p = 0.054$ — not significant after Bonferroni adjustment.
 
-**(f)** Bonferroni is more conservative because it divides $\alpha$ by the number of comparisons $m = \binom{4}{2} = 6$, using $\alpha^* = 0.05/6 \approx 0.0083$ per comparison. This requires a larger $t$ critical value and wider confidence intervals, making it harder to declare a pair significantly different. Fisher's LSD uses the full $\alpha = 0.05$ per test, which has higher power but increases the experiment-wise Type I error rate.
+**(f)** Bonferroni is more conservative because it controls the family-wise Type I error rate across all $m = \binom{4}{2} = 6$ comparisons. Equivalently, unadjusted p-values can be compared with $\alpha/6 = 0.05/6 \approx 0.0083$, or Bonferroni-adjusted p-values (as reported by `pairwise.t.test()` above) can be compared directly with $\alpha = 0.05$. This requires a larger $t$ critical value and wider confidence intervals, making it harder to declare a pair significantly different. Fisher's LSD uses the full $\alpha = 0.05$ per test, which has higher power but increases the experiment-wise Type I error rate.
 </div>
 </details>
 
