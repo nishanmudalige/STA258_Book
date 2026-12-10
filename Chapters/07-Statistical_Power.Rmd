@@ -42,6 +42,8 @@ Power is affected by:
 
 
 
+**Model assumptions for mean-test power.** The normal-model calculations below assume independent observations from the same normal population, with known population standard deviation $\sigma$. Under these assumptions, $\bar{X}\sim N(\mu,\sigma^2/n)$ exactly. If population normality is only approximate, the quoted powers are approximations whose accuracy depends on the distribution and sample size. A known $\sigma$ alone does not justify normality of $\bar{X}$, particularly for small samples.
+
 ## Type I and Type II Errors 
 
 It is possible to make an incorrect conclusion on a hypothesis test.\
@@ -74,6 +76,8 @@ significance test detect this?
 H_0\!:&\ \mu = 0 \\
 H_A\!:&\ \mu > 0
 \end{aligned}$$
+
+Assume independent observations from a normal population with the stated mean and known standard deviation. The power calculations are conditional on this model.
 
 Assume: $$n = 10, \quad \sigma = 1, \quad \alpha = 0.05$$
 
@@ -274,12 +278,13 @@ H_a\!:&\ p > 0.50
 
 **$P\text{-value} > \alpha = 0.05$**; we Fail to Reject $H_0$.
 
-**This means we could be making a Type II error.**We indicated that
-there is no evidence to conclude that the true proportion of adult
-Canadians who worked at a job or business at anytime (between July 2007
+**This means we could be making a Type II error.** There is
+insufficient evidence to conclude that the true proportion of adult
+Canadians who worked at a job or business at any time (between July 2007
 and June 2008), regardless of the number of hours per week, was more
-than 0.50 --- this conclusion implies that $H_0: p = 0.50$ is plausible,
-but we could be wrong.
+than 0.50. However, failing to reject $H_0$ does not provide evidence
+that $p = 0.50$. The large p-value reflects the direction of the
+alternative hypothesis rather than agreement with the null hypothesis.
 ::::
 
 ::: example
@@ -287,7 +292,7 @@ Bottles of a popular cola are supposed to contain 300 milliliters (ml)
 of cola. There is some variation from bottle to bottle because the
 filling machinery is not perfectly precise. The distribution of contents
 is Normal with standard deviation $\sigma = 3$ ml. Will inspecting 6
-bottles discover underfilling?
+bottles discover underfilling? Assume the six bottle contents are independent observations from this normal population. The calculated power depends on these assumptions.
 
 The hypotheses are: $$\begin{aligned}
 H_0\!:&\ \mu = 300 \\
@@ -340,7 +345,7 @@ H_a\!:&\ \mu > 100
 \end{aligned}$$ at the $\alpha = 0.05$ level of significance and wants
 $1 - \beta$ to equal 0.60 when $\mu = 103$. What is the smallest (i.e.,
 cheapest) sample size that will achieve that objective? Assume that the
-variable being measured is Normally distributed with $\sigma = 14$.\
+variable being measured is Normally distributed with $\sigma = 14$, and that observations are independent. The calculated power is conditional on this model.\
 **Step 1. Write the rule for rejecting $H_0$ in terms of $\bar{x}_*$.**
 
 By definition, $$\alpha = P(\text{we reject } H_0 \mid \mu = 100)
@@ -382,7 +387,7 @@ the hypothesis test will have the desired power of at least 0.60.
 A vending machine advertises that it dispenses 225 ml cups of coffee
 ($\sigma = 7$ ml). You believe the mean volume of coffee per cup is
 something less than 225 ml. You plan to sample 40 cups of coffee from
-this machine to test your hypothesis.
+this machine to test your hypothesis. Assume independent volumes from a normal population with known standard deviation $\sigma=7$ ml. The power and sample-size calculations depend on these assumptions.
 
 1.  If the true mean volume of coffee per cup is 223 ml, what is the
     power of your test at $\alpha = 0.05$? *(Homework)*
@@ -430,18 +435,20 @@ Therefore, a minimum of 76 observations must be taken to guarantee that
 the hypothesis test will have the desired precision.
 :::
 
+**Normal approximation for proportion-test power.** The milk examples below assume independent Bernoulli observations with a common success probability. Their calculations use a normal approximation to $\hat{p}$ and yield approximate powers and approximate planning sample sizes. Check both $np\geq10$ and $n(1-p)\geq10$ under the null and the stated alternative. At $n=50$, the expected failure counts are $50(0.10)=5$ under $p_0=0.90$ and $50(0.15)=7.5$ under $p_a=0.85$, below the course threshold of 10. At $n=100$, the null failure count is 10. Even when these checks pass, discrete binomial probabilities can differ from the normal approximation. An approximate planning result requires an exact check if a minimum power is to be assured.
+
 ::: example
 A newsletter reports that 90% of adults drink milk. The researchers are
 interested in investigating if fewer than 90% of adults drink milk (at
 $\alpha = 0.05$). They collect a random sample of 200 adults in a
 certain region.
 
-1.  Calculate power of the test if the percentage of adults who drink
+1.  Calculate the approximate power of the test if the percentage of adults who drink
     milk is really 85%.
 
     $$\begin{aligned}
     \text{Under } H_0 &: \hat{p}^* = 0.90 - 1.645 \sqrt{\frac{0.90(1 - 0.90)}{200}} = 0.8651 \\
-    \text{Power} &= P(\text{Reject } H_0 \mid p = 0.85) \\
+    \text{Approximate power} &= P(\text{Reject } H_0 \mid p = 0.85) \\
     &= P(\hat{p} < 0.8651 \mid p = 0.85) \\
     &= P\left(Z < \frac{0.8651 - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{200}}} \right) \\
     &= P(Z < 0.5980) \approx 0.7250
@@ -454,11 +461,11 @@ certain region.
         # [1] 0.72508
     ```
 
-2.  Calculate beta if the percentage of adults who drink milk is really
+2.  Calculate the approximate Type II error probability if the percentage of adults who drink milk is really
     85%.
 
     $$\begin{aligned}
-    \beta &= 1 - \text{Power} = 1 - 0.725 = 0.275
+    \beta &= 1 - \text{Approximate power} = 1 - 0.725 = 0.275
     \end{aligned}$$
 
 3.  How many adults should you sample if you want to raise the power in
@@ -469,7 +476,7 @@ certain region.
     \hat{p}^* = 0.90 - 1.645 \sqrt{\frac{0.90(1 - 0.90)}{n}}
     \end{aligned}$$
 
-    **Step 2: Set power to 0.80 under** $p = 0.85$ $$\begin{aligned}
+    **Step 2: Set approximate power to 0.80 under** $p = 0.85$ $$\begin{aligned}
     P\left( \frac{\hat{p} - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{n}}} < \frac{\hat{p}^* - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{n}}} \right) &= 0.80 \\
     \frac{\hat{p}^* - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{n}}} &= 0.8416 \\
     \hat{p}^* &= 0.85 + 0.8416 \sqrt{\frac{0.85(1 - 0.85)}{n}}
@@ -485,9 +492,38 @@ certain region.
     **Step 3: Equating expressions for** $\hat{p}^*$ $$\begin{aligned}
     0.90 - 1.645 \sqrt{\frac{0.90(1 - 0.90)}{n}} &= 0.85 + 0.8416 \sqrt{\frac{0.85(1 - 0.85)}{n}} \\
     0.05 &= \left(1.645 \sqrt{0.90(0.10)} + 0.8416 \sqrt{0.85(0.15)}\right) \cdot \frac{1}{\sqrt{n}} \\
-    \sqrt{n} &= \frac{0.4935 + 0.3005}{0.05} = 15.87 \Rightarrow n \approx 253
+    n_{\mathrm{plan}} &= \left(\frac{1.645\sqrt{0.90(0.10)}+0.8416\sqrt{0.85(0.15)}}{0.05}\right)^2 \approx 252.2 \Rightarrow n_{\mathrm{plan}}=253
     \end{aligned}$$
 :::
+
+
+**Exact binomial verification of the planning result.** Let $X$ count adults who drink milk. At $n=253$, the normal-test cutoff is approximately $0.86898$, so rejecting when $\hat{p}$ is below that cutoff is equivalent to rejecting when $X\leq219$. Its exact null rejection probability is approximately $0.04725$, and its power at $p=0.85$ is approximately $0.78100$. The normal approximation gives approximately $0.8010$, so 253 is an approximate planning sample size and does not attain 80% exact power for this rule.
+
+For a nonrandomized lower-tail exact binomial test, define $c_n$ to be the largest integer satisfying $P_{0.90}(X\leq c_n)\leq0.05$, and reject when $X\leq c_n$. Searching integer sample sizes in increasing order gives the first design with power at least 0.80 at $p=0.85$ as $n=270$, $c_n=234$. Its exact size is approximately $0.04660$, and its exact power is approximately $0.80147$. These statements assume independent Bernoulli observations with the specified probabilities. Discreteness means that power need not increase at every successive integer sample size.
+
+```r
+# Exact size and power for the n=253 normal-test rejection event.
+pbinom(219, size = 253, prob = 0.90)  # approximately 0.04725048
+pbinom(219, size = 253, prob = 0.85)  # approximately 0.78100336
+
+# Find the first qualifying nonrandomized lower-tail exact test.
+alpha <- 0.05
+p0 <- 0.90
+pa <- 0.85
+for (n in seq_len(10000L)) {
+  cutoff <- qbinom(alpha, size = n, prob = p0)
+  if (pbinom(cutoff, size = n, prob = p0) > alpha) {
+    cutoff <- cutoff - 1L
+  }
+  size <- pbinom(cutoff, size = n, prob = p0)
+  power <- pbinom(cutoff, size = n, prob = pa)
+  if (power >= 0.80) {
+    print(c(n = n, cutoff = cutoff, size = size, power = power))
+    break
+  }
+}
+# n = 270, cutoff = 234, size ≈ 0.04659564, power ≈ 0.80147183
+```
 
 
 :::: example
@@ -495,7 +531,7 @@ A newsletter reports that 90% of adults drink milk. The researchers are
 interested in investigating if less than 90% of adults drink milk (at
 $\alpha = 0.05$). They collect a **random sample of 100 adults** in a
 certain region.\
-Calculate power of the test if the percentage of adults who drink milk
+Calculate the approximate power of the test if the percentage of adults who drink milk
 is really 85%.
 
 We test: $$\begin{aligned}
@@ -508,10 +544,10 @@ The rejection region is determined by: $$\begin{aligned}
 P(Z < -1.645) &= 0.05 \quad \text{(Z critical value is -1.645)}
 \end{aligned}$$
 
-Now calculate power under the alternative $p = 0.85$:
+Now calculate approximate power under the alternative $p = 0.85$:
 
 $$\begin{aligned}
-\text{Power} &= P(\text{reject } H_0 \mid H_0 \text{ is false}) \\
+\text{Approximate power} &= P(\text{reject } H_0 \mid H_0 \text{ is false}) \\
 &= P\left( \frac{\hat{p} - 0.90}{\sqrt{\frac{0.90(1 - 0.90)}{100}}} < -1.645 \,\middle|\, p = 0.85 \right) \\
 &= P(\hat{p} < 0.85065 \mid p = 0.85) \\
 &= P\left( Z < \frac{0.85065 - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{100}}} \right) \\
@@ -531,7 +567,7 @@ A newsletter reports that 90% of adults drink milk. The researchers are
 interested in investigating if less than 90% of adults drink milk (at
 $\alpha = 0.05$). They collect a **random sample of 50 adults** in a
 certain region.\
-Calculate power of the test if the percentage of adults who drink milk
+Calculate the approximate power of the test if the percentage of adults who drink milk
 is really 85%.
 
 $$\begin{aligned}
@@ -544,11 +580,11 @@ The rejection region is determined by: $$\begin{aligned}
 P(Z < -1.645) &= 0.05 \quad \text{(Z critical value is -1.645)}
 \end{aligned}$$
 
-**Power:** $$\begin{aligned}
-\text{Power} &= P(\text{reject } H_0 \mid H_0 \text{ is false}) \\
+**Approximate power:** $$\begin{aligned}
+\text{Approximate power} &= P(\text{reject } H_0 \mid H_0 \text{ is false}) \\
 &= P\left( \frac{\hat{p} - 0.90}{\sqrt{\frac{0.90(1-0.90)}{50}}} < -1.645 \;\middle|\; p = 0.85 \right) \\
-&= P(\hat{p} < 0.85065 \mid p = 0.85) \\
-&= P\left( Z < \frac{0.85065 - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{50}}} \right) \\
+&= P(\hat{p} < 0.83021 \mid p = 0.85) \\
+&= P\left( Z < \frac{0.83021 - 0.85}{\sqrt{\frac{0.85(1 - 0.85)}{50}}} \right) \\
 &= P(Z < -0.3921) \\
 &\approx 0.3475
 \end{aligned}$$
@@ -602,6 +638,8 @@ based on that evidence up to each individual. Different people may
 require different strengths of evidence.
 
 ## Exercises {#sec:ch7exercises}
+
+For the mean-test exercises, use the independent normal-observation model stated above unless a justified large-sample approximation is specified. For proportion-test exercises using `pnorm()` or normal quantiles, interpret the calculated powers and planning sample sizes as approximate. Check expected successes and failures under both the null and alternative. A claimed exact minimum-power design requires a stated integer binomial rejection rule and verification of both its size and power.
 
 ---
 
@@ -956,24 +994,6 @@ points(157, 1 - pnorm((xbar_crit - 157) / (sigma / sqrt(n))), pch = 19, col = "r
 points(161, 1 - pnorm((xbar_crit - 161) / (sigma / sqrt(n))), pch = 19, col = "red")
 # Power at mu = 157: 0.6312
 # Power at mu = 161: 0.9287
-```
-
-Running this code should produce a plot similar to the reference plot below. The dashed blue power curve starts at power $= 0.05$ (the significance level $\alpha$) when $\mu_a = 150$, rises steeply between about 152 and 162, and levels off close to 1 by about $\mu_a = 165$. The two red points mark the power at $\mu_a = 157$ (about 0.63) and at $\mu_a = 161$ (about 0.93).
-
-```{r ch7-q4-power, echo=FALSE, fig.align='center', fig.cap="Reference solution: power curve for testing $H_0: \\mu = 150$ vs. $H_a: \\mu > 150$ ($\\sigma = 25$, $n = 50$, $\\alpha = 0.05$), with the power at $\\mu_a = 157$ and $\\mu_a = 161$ highlighted.", fig.alt="Dashed blue power curve plotted against the true mean from 150 to 180. Power starts at 0.05 at a true mean of 150, rises steeply between about 152 and 162, and approaches 1 by about 165. Two red points mark the power at a true mean of 157 (about 0.63) and at 161 (about 0.93).", fig.width=6, fig.height=4}
-mu0   <- 150
-sigma <- 25
-n     <- 50
-alpha <- 0.05
-z_crit <- qnorm(1 - alpha)
-xbar_crit <- mu0 + z_crit * sigma / sqrt(n)
-mu_vals <- seq(150, 180, length.out = 100)
-power_curve <- 1 - pnorm((xbar_crit - mu_vals) / (sigma / sqrt(n)))
-plot(mu_vals, power_curve, type = "l", lty = 2, col = "blue",
-     xlab = expression(mu), ylab = "power")
-pow_pts <- 1 - pnorm((xbar_crit - c(157, 161)) / (sigma / sqrt(n)))
-points(c(157, 161), pow_pts, pch = 19, col = "red")
-text(c(157, 161), pow_pts, labels = sprintf("%.3f", pow_pts), pos = 4, col = "red")
 ```
 
 **Interpretation:** The rejection cutoff is $\bar{x}_{\text{crit}} \approx 155.815$ bushels/acre. At $\mu_a = 157$, only slightly above the cutoff, the power is about 0.6312 — the test correctly detects this modest true increase about 63% of the time. At $\mu_a = 161$, further from $\mu_0$, power rises to about 0.9287. The power curve is increasing in $\mu_a$ because larger true increases push more of the alternative sampling distribution of $\bar{x}$ past the fixed cutoff $\bar{x}_{\text{crit}}$, leaving less area in the "fail to reject" region.
@@ -1592,7 +1612,7 @@ A regional environmental agency is testing whether a new emissions regulation ha
 <div class="content">
 **(a)** As $\mu_a$ moves further below $\mu_0 = 42$ (from 41, to 39, to 37), power increases — from about 17.3%, to about 67.8%, to about 96.9%.
 
-**(b)** The rejection cutoff $\bar{x}_{\text{crit}} = 39.659$ stays fixed regardless of the true mean. As $\mu_a$ moves further below this fixed cutoff, more of the sampling distribution of $\bar{x}$ under that alternative (centered at $\mu_a$, with standard error $\sigma/\sqrt{n}$) falls below $\bar{x}_{\text{crit}}$, which is exactly the rejection region for this lower-tailed test. A small true decrease such as $\mu_a = 41$ leaves most of the alternative sampling distribution above the cutoff, with only a small fraction (about 17.3%) falling in the rejection region; a large true decrease (like $\mu_a = 37$) shifts nearly the entire distribution below the cutoff.
+**(b)** The rejection cutoff $\bar{x}_{\text{crit}} = 39.659$ stays fixed regardless of the true mean. As $\mu_a$ moves further below this fixed cutoff, more of the sampling distribution of $\bar{x}$ under that alternative (centered at $\mu_a$, with standard error $\sigma/\sqrt{n}$) falls below $\bar{x}_{\text{crit}}$, which is exactly the rejection region for this lower-tailed test. A small true decrease (like $\mu_a = 41$) leaves the alternative distribution mostly straddling the cutoff, so only a small fraction falls in the rejection region; a large true decrease (like $\mu_a = 37$) shifts nearly the entire distribution below the cutoff.
 
 **(c)** No — with power only about 0.1731 against $\mu_a = 41$, this design would correctly detect a true decrease to 41 only about 17% of the time; roughly 83% of the time it would fail to detect this real (but small) improvement. A much larger sample size would be needed to reliably detect an effect this modest.
 </div>
