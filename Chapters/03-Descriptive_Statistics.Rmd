@@ -677,7 +677,7 @@ The bin widths selected can change the appearance of histograms The interactive 
 knitr::include_app("https://nishan-mudalige.shinyapps.io/Histogram-Shiny-App/", height = "810")
 ```
 
-</center>
+
 
 ### Boxplots
 
@@ -1059,7 +1059,7 @@ Question 1
 
 The dot plot below shows the number of steps (in thousands) walked by 10 UTM students on a randomly selected day. **Each dot represents one student.**
 
-```{r ch3-new-q1-dot, fig.alt="Dot plot of steps per day in thousands for 10 students, x-axis marked from 1 to 13, one dot per student. Number of dots at each value: 3 has 1 dot, 4 has 2, 5 has 3, 6 has 2, 8 has 1 and 12 has 1.", echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-new-q1-dot, echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 steps1 <- c(3, 4, 4, 5, 5, 5, 6, 6, 8, 12)
 df_steps1 <- data.frame(steps = steps1)
 ggplot(df_steps1, aes(x = steps)) +
@@ -1115,15 +1115,9 @@ ggplot(df_steps1, aes(x = steps)) +
 Question 2
 :::
 
-<<<<<<< Updated upstream
-<div class="exercise-box">
-<div class="exercise-label">Question 2</div>
-The histogram below shows the distribution of **weekly exercise hours** for 50 UTM students. **Each bar covers a 2-hour interval and includes its right endpoint (for example, a student who exercises exactly 10 hours is counted in the 8–10 bar); bar height = frequency.**
-=======
 The histogram below shows the distribution of **weekly exercise hours** for 50 UTM students. **Each bar covers a 2-hour interval; bar height = frequency.**
->>>>>>> Stashed changes
 
-```{r ch3-new-q2-hist, fig.alt="Histogram of weekly exercise hours for 50 students, with 2-hour bars from 0 to 24 hours; each bar includes its right endpoint. Bar heights: 0-2 hours 11, 2-4 hours 15, 4-6 hours 7, 6-8 hours 4, 8-10 hours 3, 10-12 hours 3, 12-14 hours 1, 14-16 hours 3, 16-18 hours 1, 18-20 hours 0, 20-22 hours 1, 22-24 hours 1.", echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-new-q2-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(21)
 exercise2 <- c(round(rlnorm(44, log(4), 0.65)), round(rlnorm(6, log(14), 0.25)))
 exercise2 <- pmin(pmax(exercise2, 0), 25)
@@ -1161,16 +1155,10 @@ ggplot(df_ex2, aes(x = hours)) +
 ::: content
 **(a)** The distribution is **right-skewed** — most students exercise between 0 and 8 hours per week (the tall bars on the left), while a few students exercise much more, creating a long tail extending to the right toward 20+ hours.
 
-<<<<<<< Updated upstream
-**(b)** Add bar heights for intervals 10–12, 12–14, 14–16, and beyond. Reading from the histogram, $3 + 1 + 3 + 1 + 0 + 1 + 1 = 10$ students exercise more than 10 hours per week.
-$$\text{Proportion} \approx \frac{10}{50} = 0.20 \quad (20\%)$$
-All reasonable estimates will be marked correct.
-=======
 **(b)** Add bar heights for intervals 10–12, 12–14, 14–16, and beyond. Reading from the histogram, approximately 5–8 students exercise more than 10 hours per week. $$\text{Proportion} \approx \frac{6}{50} \approx 0.12 \quad (12\%)$$ All reasonable estimates will be marked correct.
 
 **(c)** **Mean \> median** — in a right-skewed distribution, the long right tail pulls the mean toward larger values while the median (middle observation) is less affected by extreme values.
 :::
->>>>>>> Stashed changes
 
 </details>
 
@@ -1183,7 +1171,7 @@ Question 3
 
 The boxplot below shows the **weekly grocery spending** (in dollars) for 23 households near UTM. **The box spans** $Q_1$ to $Q_3$; the line inside the box is the median; whiskers extend to the most extreme non-outlier values; dots beyond the whiskers are outliers.
 
-```{r ch3-new-q3-box, fig.alt="Vertical boxplot of weekly grocery spending in dollars for 23 households, y-axis marked from 60 to 160. The box runs from about 79 to about 101.5 with the median line at about 90. The lower whisker reaches about 52 and the upper whisker about 115. Three separate dots lie above the upper whisker, at about 145, 158 and 170.", echo=FALSE, fig.height=3.8, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-new-q3-box, echo=FALSE, fig.height=3.8, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE}
 grocery3 <- c(52, 61, 68, 72, 75, 78, 80, 82, 85, 87, 88, 90,
               91, 93, 95, 97, 100, 103, 108, 115, 145, 158, 170)
 df_groc <- data.frame(spend = grocery3)
@@ -1206,15 +1194,9 @@ ggplot(df_groc, aes(x = "", y = spend)) +
 <details data-type="hint">
 
 <summary>💡 Hint</summary>
-<<<<<<< Updated upstream
-<div class="content">
-- Bottom of box = $Q_1$; top of box = $Q_3$; line inside = Median.
-- Check the lower and upper sides separately. Each whisker tip is the most extreme value on its side that is **not** an outlier. If a side has outlier dots, the most extreme dot on that side (not the whisker tip) is the minimum or maximum; if a side has no outlier dots, the whisker tip on that side is the minimum or maximum.
-=======
 
 ::: content
 - Bottom whisker tip = Min; top whisker tip = Max within the cutoffs; bottom of box = $Q_1$; top of box = $Q_3$; line inside = Median.
->>>>>>> Stashed changes
 - Dots appearing beyond a whisker are observations flagged by the $1.5 \times \text{IQR}$ outlier rule.
 - The lower cutoff is $Q_1 - 1.5 \times \text{IQR}$ and the upper cutoff is $Q_3 + 1.5 \times \text{IQR}$. Values below the lower cutoff or above the upper cutoff are considered outliers.
 :::
@@ -1224,14 +1206,9 @@ ggplot(df_groc, aes(x = "", y = spend)) +
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** From the plot: $Q_1 = 79$, Median $= 90$, $Q_3 = 101.5$. The lower whisker extends to Min $= 52$ (the smallest value, which is within the cutoffs). The **upper whisker** extends to $\mathbf{115}$ — the largest non-outlier value. There are three **outlier dots** above the upper whisker, at approximately **\$145, \$158, and \$170**. The actual data maximum is therefore **170** (the topmost outlier dot), not the whisker tip. All reasonable estimates will be marked correct.
-=======
 
 ::: content
 **(a)** From the plot: $Q_1 = 79$, Median $= 90$, $Q_3 = 101.5$. The lower whisker extends to Min $= 52$ (the smallest value, which is within the cutoffs). The **upper whisker** extends to $\mathbf{115}$ — the largest non-outlier value. The actual data maximum is **170**, visible as the topmost outlier dot (not the whisker tip). All reasonable estimates will be marked correct.
->>>>>>> Stashed changes
 
 **(b)** $\text{IQR} = Q_3 - Q_1 = 101.5 - 79 = \mathbf{22.5}$
 
@@ -1249,7 +1226,7 @@ Question 4
 
 The dot plot below shows the quiz scores (out of 10) for 8 students. **Each dot represents one student.**
 
-```{r ch3-new-q4-dot, fig.alt="Dot plot of quiz scores out of 10 for 8 students, x-axis from 3 to 9, one dot per student. Number of dots at each score: 4 has 1 dot, 5 has 2, 6 has 2, 7 has 2 and 8 has 1.", echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-new-q4-dot, echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 quiz4 <- c(4, 5, 5, 6, 6, 7, 7, 8)
 df_quiz4 <- data.frame(score = quiz4)
 ggplot(df_quiz4, aes(x = score)) +
@@ -1320,7 +1297,7 @@ Question 5
 
 Two sections of STA258 wrote the same midterm exam (out of 100). The histograms below show the score distribution for each section. **Each bar covers a 10-point interval; bar height = frequency.**
 
-```{r ch3-new-q5-hist, fig.alt="Two histograms of midterm scores out of 100 with 10-point bars on a shared x-axis from 30 to 100. Evening Section, 33 students: 30-40 has 3, 40-50 has 9, 50-60 has 6, 60-70 has 3, 70-80 has 5, 80-90 has 3, 90-100 has 4. Morning Section, 35 students: 50-60 has 5, 60-70 has 18, 70-80 has 10, 80-90 has 2, with no bars below 50 or above 90.", echo=FALSE, fig.height=4.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-new-q5-hist, echo=FALSE, fig.height=4.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(23)
 morning_sc <- pmax(pmin(round(rnorm(35, 68, 9)), 100), 35)
 set.seed(24)
@@ -1365,24 +1342,13 @@ ggplot(df_sections, aes(x = score, fill = section)) +
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** The **Morning Section** distribution is unimodal and compact, with its peak at 60–70 (bar heights of about 5, 18, 10 and 2 from 50 to 90). It is **close to symmetric but slightly right-skewed**: the bars extend two intervals above the peak (to 90) but only one interval below it (to 50). Describing it as roughly symmetric with a slight right tail is acceptable. The **Evening Section** distribution is **right-skewed** — most students score in the 40–70 range, but a long right tail extends toward 90+.
-=======
 
 ::: content
 **(a)** The **Morning Section** distribution is roughly **symmetric** — bars are spread in a bell shape centred around 65–70. The **Evening Section** distribution is **right-skewed** — most students score in the 40–70 range, but a long right tail extends toward 90+.
->>>>>>> Stashed changes
 
-**(b)** The **Evening Section** — its strong right skew means the long tail of high scores pulls the mean above the median. The Morning Section is only slightly skewed, so its mean and median should be close to each other (mean $\approx$ median, perhaps with the mean a little higher).
+**(b)** The **Evening Section** — its right skew means the long tail of high scores pulls the mean above the median. The Morning Section's symmetric shape means mean $\approx$ median.
 
-<<<<<<< Updated upstream
-**(c)** Add bar heights for 60–70, 70–80, 80–90, and 90–100 in the Morning Section. Reading from the histogram, $18 + 10 + 2 = 30$ students score 60 or above.
-$$\text{Proportion} \approx \frac{30}{35} \approx 0.86 \quad (86\%)$$
-All reasonable estimates will be marked correct.
-=======
 **(c)** Add bar heights for 60–70, 70–80, 80–90, and 90–100 in the Morning Section. Reading from the histogram, approximately 24–28 students score 60 or above. $$\text{Proportion} \approx \frac{26}{35} \approx 0.74 \quad (74\%)$$ All reasonable estimates will be marked correct.
->>>>>>> Stashed changes
 
 **(d)** The **Evening Section** appears to have greater variability — its histogram spans a wider overall range (approximately 30 to 100) with scores spread across many intervals, while the Morning Section is more tightly clustered around its centre. A wider spread in the histogram indicates greater variability.
 :::
@@ -1496,7 +1462,7 @@ Question 7
 
 The dot plot below shows the number of cups of coffee consumed daily by 11 students. **Each dot represents one student.**
 
-```{r ch3-coffee-dot, fig.alt="Dot plot of cups of coffee per day for 11 students, x-axis from 0 to 7, one dot per student. Number of dots at each value: 0 cups has 3 dots, 1 cup has 4, 2 cups has 2, 4 cups has 1 and 7 cups has 1.", echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-coffee-dot, echo=FALSE, fig.height=2.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 coffee2 <- c(0, 0, 0, 1, 1, 1, 1, 2, 2, 4, 7)
 df_coffee <- data.frame(cups = coffee2)
 ggplot(df_coffee, aes(x = cups)) +
@@ -1691,40 +1657,24 @@ sd(x)
 
 ------------------------------------------------------------------------
 
-<<<<<<< Updated upstream
-<div class="exercise-box">
-<div class="exercise-label">Question 10</div>
-The boxplot below shows the age distribution of 12 participants in a research study. **Each dot is one participant's age. The bottom and top of the box are $Q_1$ and $Q_3$; the line inside the box is the median; whiskers extend to the most extreme non-outlier values; the red dashed lines mark the IQR outlier cutoffs. The box and the cutoff lines are drawn using the equal-halves (split-halves) quartile method used in this chapter's worked solutions.**
-=======
 :::: exercise-box
 ::: exercise-label
 Question 10
 :::
 
 The boxplot below shows the age distribution of 12 participants in a research study. **Each dot is one participant's age. The bottom and top of the box are** $Q_1$ and $Q_3$; the line inside the box is the median; whiskers extend to the most extreme non-outlier values; the red dashed lines mark the IQR outlier cutoffs.
->>>>>>> Stashed changes
 
-```{r ch3-q9-box, fig.alt="Vertical boxplot of ages for 12 participants, y-axis marked from 10 to 40, with every participant also shown as a dot. The box runs from 22.5 to 30.5 with the median line at 26. The whiskers reach 19 and 40. Red dashed cutoff lines are drawn at 10.5 and 42.5. The dots are at ages 19, 22, 22, 23, 24, 25, 27, 28, 30, 31, 35 and 40.", echo=FALSE, fig.height=3.8, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q9-box, echo=FALSE, fig.height=3.8, fig.width=4.5, fig.align='center', message=FALSE, warning=FALSE}
 ages9 <- c(22, 25, 19, 31, 28, 35, 24, 22, 30, 27, 40, 23)
 df_q9 <- data.frame(ages = ages9)
-# Equal-halves quartiles: for n = 12, fivenum() gives Min, Q1, Median, Q3, Max
-# with Q1 and Q3 equal to the medians of the lower and upper six values.
-fn_9 <- fivenum(ages9)
-q1_9 <- fn_9[2]; q3_9 <- fn_9[4]
+q1_9 <- quantile(ages9, 0.25); q3_9 <- quantile(ages9, 0.75)
 iqr_9 <- q3_9 - q1_9
-cut_9 <- c(q1_9 - 1.5*iqr_9, q3_9 + 1.5*iqr_9)
-box_9 <- data.frame(x = "", lower = q1_9, middle = fn_9[3], upper = q3_9,
-                    ymin = min(ages9[ages9 >= cut_9[1]]),
-                    ymax = max(ages9[ages9 <= cut_9[2]]))
-set.seed(9)
-ggplot() +
-  geom_boxplot(data = box_9, stat = "identity",
-               aes(x = x, ymin = ymin, lower = lower, middle = middle,
-                   upper = upper, ymax = ymax),
-               fill = "#a29bfe", color = "#6c5ce7", width = 0.35) +
-  geom_jitter(data = df_q9, aes(x = "", y = ages), width = 0.06, height = 0,
-              size = 2.5, alpha = 0.7, color = "grey25") +
-  geom_hline(data = data.frame(y = cut_9), aes(yintercept = y, linetype = "IQR cutoff"),
+ggplot(df_q9, aes(x = "", y = ages)) +
+  geom_boxplot(fill = "#a29bfe", color = "#6c5ce7", width = 0.35, outlier.shape = NA) +
+  geom_jitter(width = 0.06, size = 2.5, alpha = 0.7, color = "grey25") +
+  geom_hline(aes(yintercept = q1_9 - 1.5*iqr_9, linetype = "IQR cutoff"),
+             color = "#d63031", linewidth = 0.8) +
+  geom_hline(aes(yintercept = q3_9 + 1.5*iqr_9, linetype = "IQR cutoff"),
              color = "#d63031", linewidth = 0.8) +
   scale_linetype_manual(name = NULL, values = c("IQR cutoff" = "dashed")) +
   scale_y_continuous(breaks = seq(10, 45, by = 5)) +
@@ -1744,15 +1694,9 @@ ggplot() +
 <details data-type="hint">
 
 <summary>💡 Hint</summary>
-<<<<<<< Updated upstream
-<div class="content">
-- Bottom edge of box = $Q_1$; top edge = $Q_3$; line inside = Median.
-- Min and Max in the five-number summary are the smallest and largest observations. Each whisker tip is the most extreme value that is **not** an outlier, so a whisker tip equals the Min or Max only when no dot lies beyond that whisker. Check the dots before using a whisker tip.
-=======
 
 ::: content
 - Bottom whisker tip = Min; top whisker tip = Max (within the cutoffs); bottom edge of box = $Q_1$; top edge = $Q_3$; line inside = Median.
->>>>>>> Stashed changes
 - The lower cutoff is $Q_1 - 1.5 \times \text{IQR}$ and the upper cutoff is $Q_3 + 1.5 \times \text{IQR}$. Values outside these cutoffs are considered outliers.
 :::
 
@@ -1761,14 +1705,9 @@ ggplot() +
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** Using the equal-halves method: Min $= 19$, $Q_1 = 22.5$, Median $= 26$, $Q_3 = 30.5$, Max $= 40$. No dot lies beyond either whisker, so here the whisker tips are the Min and Max.
-=======
 
 ::: content
 **(a)** Using the equal-halves method: Min $= 19$, $Q_1 = 22.5$, Median $= 26$, $Q_3 = 30.5$, Max $= 40$.
->>>>>>> Stashed changes
 
 **(b)** $\text{IQR} = Q_3 - Q_1 = 30.5 - 22.5 = \mathbf{8}$
 
@@ -1777,13 +1716,6 @@ ggplot() +
 *Note: Different quartile methods can give slightly different values for* $Q_1$ and $Q_3$, so the red dashed lines on the plot may not align exactly with your calculated cutoffs. The conclusion — no outliers — is the same regardless of method.
 :::
 
-<<<<<<< Updated upstream
-The red dashed lines in the plot are drawn at these same cutoffs, 10.5 and 42.5.
-
-*Note: Different quartile methods can give slightly different values for $Q_1$ and $Q_3$. For example, R's default `quantile()` gives $Q_1 = 22.75$ and $Q_3 = 30.25$, so its cutoffs would be 11.5 and 41.5. The conclusion — no outliers — is the same regardless of method.*
-</div>
-=======
->>>>>>> Stashed changes
 </details>
 
 ------------------------------------------------------------------------
@@ -1908,14 +1840,9 @@ boxplot(groupA, groupB,
         col   = c("#74b9ff", "#fd79a8"))
 ```
 
-<<<<<<< Updated upstream
-Both groups have mean $= 15$, confirming Q11(c). The side-by-side boxplot makes the difference in spread immediately visible — Group B's box is much taller than Group A's (a larger IQR), and its whiskers cover a much greater vertical range.
-</div>
-=======
 Both groups have mean $= 15$, confirming Q11(c). The side-by-side boxplot makes the difference in spread immediately visible — Group B's box is far wider than Group A's.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 ------------------------------------------------------------------------
@@ -1997,20 +1924,15 @@ Exercise
 ``` r
 x <- c(3, 4, 5, 5, 6, 7, 8, 9, 10, 12, 13, 30)
 
-# Compute Q1, Q3, and IQR (split-halves method)
-# fivenum() returns Min, Q1, Median, Q3, Max; for n = 12 its Q1 and Q3
-# are the medians of the lower and upper halves, as in parts (b)-(c)
-fivenum(x)                # [1]  3.0  5.0  7.5 11.0 30.0
-q1  <- fivenum(x)[2]      # 5
-q3  <- fivenum(x)[4]      # 11
-iqr <- q3 - q1            # [1] 6
+# Six-number summary (Min, Q1, Median, Mean, Q3, Max)
+summary(x)
+#    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
+#    3.00    5.00    7.50    9.33   10.50   30.00
 
-# Compute lower and upper cutoffs
-lower <- q1 - 1.5 * iqr   # [1] -4
-upper <- q3 + 1.5 * iqr   # [1] 20
-
-# Identify any outliers
-x[x < lower | x > upper]  # [1] 30
+# IQR and outlier cutoffs
+IQR(x)                    # [1] 5.5
+5.00 - 1.5 * IQR(x)       # lower cutoff: -3.25
+10.50 + 1.5 * IQR(x)      # upper cutoff: 18.75
 
 # Create a horizontal boxplot
 boxplot(x, horizontal = TRUE,
@@ -2018,14 +1940,9 @@ boxplot(x, horizontal = TRUE,
         xlab = "Minutes", col = "#00cec9")
 ```
 
-<<<<<<< Updated upstream
-The code uses the same split-halves quartiles as the hand calculation, so it gives $Q_1 = 5$, $Q_3 = 11$, IQR $= 6$ and cutoffs $-4$ and $20$. (R's default `quantile()`, `summary()` and `IQR()` use a different interpolation rule and would give $Q_3 = 10.5$ and IQR $= 5.5$ instead; the conclusion is the same.) **30 is a high outlier**. Because the boxplot is horizontal, 30 appears as an isolated dot to the **right** of the upper whisker, which ends at 13.
-</div>
-=======
 R's `summary()` gives $Q_1 = 5$ and $Q_3 = 10.5$ (slightly different from the textbook split-halves $Q_3 = 11$), so R's IQR $= 5.5$ and upper cutoff $= 18.75$. Both methods agree: **30 is a high outlier**. The boxplot shows 30 as an isolated dot above the upper whisker.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 ------------------------------------------------------------------------
@@ -2035,15 +1952,9 @@ R's `summary()` gives $Q_1 = 5$ and $Q_3 = 10.5$ (slightly different from the te
 Question 13
 :::
 
-<<<<<<< Updated upstream
-<div class="exercise-box">
-<div class="exercise-label">Question 13</div>
-The histogram below shows the distribution of daily commute times (in minutes) for a random sample of 60 UTM students. **Each bar covers a 10-minute interval and includes its right endpoint (for example, a commute of exactly 30 minutes is counted in the 20–30 bar); bar height = frequency.**
-=======
 The histogram below shows the distribution of daily commute times (in minutes) for a random sample of 60 UTM students. **Each bar covers a 10-minute interval; bar height = frequency.**
->>>>>>> Stashed changes
 
-```{r ch3-q12-hist, fig.alt="Histogram of daily commute times in minutes for 60 students, with 10-minute bars on an x-axis marked from 10 to 60; each bar includes its right endpoint. Bar heights: 10-20 minutes 17, 20-30 minutes 25, 30-40 minutes 10, 40-50 minutes 5, 50-60 minutes 3. There are no bars below 10 or above 60 minutes.", echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q12-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(11)
 commute <- round(rlnorm(60, log(28), 0.45))
 commute <- pmin(commute, 80)
@@ -2065,32 +1976,17 @@ ggplot(df_q11, aes(x = commute)) +
 <details data-type="hint">
 
 <summary>💡 Hint</summary>
-<<<<<<< Updated upstream
-<div class="content">
-- **Right-skewed**: long tail to the right; the mean is pulled toward the tail, so mean > median.
-- For (b), add up the frequencies (bar heights) of all bars at or below 30 minutes, then divide by 60.
-</div>
-=======
 
 ::: content
 - **Right-skewed**: long tail to the right; the mean is pulled toward the tail, so mean \> median.
 - For (b), add up the frequencies (bar heights) for bars covering 0–30 minutes, then divide by 60.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** The distribution is **right-skewed** — most commute times are short (10–30 minutes) and the histogram has a long tail extending to the right toward 50–60 minutes.
-
-**(b)** Sum the frequencies (bar heights) for the 10–20 and 20–30 bars (there is no bar below 10 minutes). Reading from the histogram, $17 + 25 = 42$ students have commute times $\le 30$ minutes.
-$$\text{Proportion} \approx \frac{42}{60} = 0.70 \quad (70\%)$$
-All reasonable estimates will be marked correct.
-=======
 
 ::: content
 **(a)** The distribution is **right-skewed** — most commute times are short (10–30 minutes) and the histogram has a long tail extending to the right toward 70–80 minutes.
@@ -2099,7 +1995,6 @@ All reasonable estimates will be marked correct.
 
 **(c)** For a **right-skewed** distribution, the **mean \> median** — the long right tail pulls the mean toward larger values while the median (middle value) is less affected.
 :::
->>>>>>> Stashed changes
 
 </details>
 
@@ -2112,7 +2007,7 @@ Question 14
 
 The boxplot below shows the distribution of exam scores (out of 100) for 30 students in a statistics course. **The box spans** $Q_1$ to $Q_3$; the line inside the box is the median; whiskers extend to the most extreme non-outlier values; any dots beyond the whiskers are outliers.
 
-```{r ch3-q13-box, fig.alt="Vertical boxplot of exam scores out of 100 for 30 students, y-axis marked from 40 to 90. The box runs from about 63 to about 75 with the median line at about 69. The whiskers reach about 52 and about 92. Separate dots lie at about 38 and 42 below the lower whisker and at about 95 above the upper whisker.", echo=FALSE, fig.height=3.5, fig.width=4, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q13-box, echo=FALSE, fig.height=3.5, fig.width=4, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(12)
 scores12 <- c(round(rnorm(27, 72, 10)), 38, 42, 95)
 scores12 <- pmax(pmin(scores12, 100), 0)
@@ -2128,7 +2023,7 @@ ggplot(df_q12, aes(x = "", y = score)) +
         plot.caption = element_text(color = "#555", size = 9))
 ```
 
-(a) (2 marks) **Estimate** the five-number summary from the plot. Use the actual smallest and largest observations (including any outliers) as Min and Max. All reasonable estimated answers will be marked correct.
+(a) (2 marks) **Estimate** the five-number summary from the plot. All reasonable estimated answers will be marked correct.
 (b) (1 mark) **Estimate** the IQR.
 (c) (2 marks) Are there any **outliers** visible in the plot? If so, estimate their values and state whether they are low or high outliers.
 ::::
@@ -2139,7 +2034,6 @@ ggplot(df_q12, aes(x = "", y = score)) +
 
 ::: content
 - Dots that appear *beyond* the whiskers are flagged as outliers.
-- Check the lower and upper sides separately. Each whisker tip is the most extreme **non-outlier** value on its side. If a side has outlier dots, the Min or Max on that side is the most extreme dot, not the whisker tip; if a side has no outlier dots, the whisker tip on that side is the Min or Max.
 - Read the scale on the y-axis carefully to estimate each summary value.
 :::
 
@@ -2148,25 +2042,15 @@ ggplot(df_q12, aes(x = "", y = score)) +
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** Approximate values: Min $\approx 38$ (the lowest outlier dot), $Q_1 \approx 63$, Median $\approx 69$, $Q_3 \approx 75$, Max $\approx 95$ (the highest outlier dot). The whiskers end at about 52 and 92; these are the most extreme non-outlier values, not the Min and Max. All reasonable estimates will be marked correct.
-=======
 
 ::: content
 **(a)** Approximate values: Min $\approx 38$–$42$, $Q_1 \approx 64$–$68$, Median $\approx 72$–$74$, $Q_3 \approx 78$–$82$, Max $\approx 95$–$98$. All reasonable estimates will be marked correct.
->>>>>>> Stashed changes
 
-**(b)** $\text{IQR} = Q_3 - Q_1 \approx 75 - 63 = \mathbf{12}$.
+**(b)** $\text{IQR} = Q_3 - Q_1 \approx 80 - 66 = \mathbf{14}$.
 
-<<<<<<< Updated upstream
-**(c)** Yes — there are **3 outlier dots**: two low outliers (approximately 38 and 42) below the lower whisker, and one high outlier (approximately 95) above the upper whisker. This agrees with the $1.5 \times \text{IQR}$ rule: the cutoffs are about $63 - 1.5(12) = 45$ and $75 + 1.5(12) = 93$, and 38 and 42 lie below 45 while 95 lies above 93.
-</div>
-=======
 **(c)** Yes — there are **3 outlier dots**: two low outliers (approximately 38 and 42) below the lower whisker, and one high outlier (approximately 95) above the upper whisker.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 ------------------------------------------------------------------------
@@ -2178,7 +2062,7 @@ Question 15
 
 Two sections of STA258 each wrote the same midterm exam (out of 100). Side-by-side boxplots of their scores are shown below. **Each dot is one student's score; the box spans** $Q_1$ to $Q_3$; the line inside is the median.
 
-```{r ch3-q14-box, fig.alt="Side-by-side vertical boxplots of midterm scores out of 100 for Section A and Section B, 35 students each, y-axis from 20 to 100, with each student's score also shown as a dot. Section A: box from about 71 to about 77.5, median line at about 75, whiskers from about 62 to about 85, no separate outlier dots. Section B: box from about 62 to about 83, median line at about 70, whiskers from about 47 to about 98, and two separate dots below the lower whisker at about 22 and 25.", echo=FALSE, fig.height=3.5, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q14-box, echo=FALSE, fig.height=3.5, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(13)
 secA <- pmax(pmin(round(rnorm(35, 74, 6)), 100), 40)
 secB_main <- round(rnorm(32, 74, 14))
@@ -2189,8 +2073,9 @@ df_q13 <- data.frame(
                        times = c(length(secA), length(secB))))
 )
 ggplot(df_q13, aes(x = section, y = score, fill = section)) +
-  geom_boxplot(width = 0.4, alpha = 0.75, outlier.shape = NA) +
-  geom_jitter(width = 0.07, height = 0, size = 1.8, alpha = 0.5, color = "grey30") +
+  geom_boxplot(width = 0.4, alpha = 0.75, outlier.size = 2.5,
+               outlier.shape = 19, outlier.colour = "grey30") +
+  geom_jitter(width = 0.07, size = 1.8, alpha = 0.5, color = "grey30") +
   scale_fill_manual(values = c("Section A" = "#fd79a8", "Section B" = "#fdcb6e")) +
   scale_y_continuous(breaks = seq(20, 100, 10)) +
   labs(x = NULL, y = "Exam score (out of 100)",
@@ -2203,13 +2088,8 @@ ggplot(df_q13, aes(x = section, y = score, fill = section)) +
 (a) (2 marks) Which section (A or B) appears to have **greater variability** in exam scores? Justify your answer using a feature of the boxplot.
 (b) (2 marks) **Estimate the median** exam score for both Section A and Section B. All reasonable estimated answers will be marked correct.
 (c) (2 marks) Do any of the boxplots show **outliers**? If outliers exist, state which section and estimate the value of the **most extreme outlier**. All reasonable estimated answers will be marked correct.
-<<<<<<< Updated upstream
-(d) (1 mark) Section A has the higher median, yet several students in Section B scored higher than anyone in Section A. What does this suggest about comparing two groups using the **median alone**?
-</div>
-=======
 (d) (1 mark) Both sections have approximately the same median. What does this suggest about comparing two groups using the **median alone**?
 ::::
->>>>>>> Stashed changes
 
 <details data-type="hint">
 
@@ -2229,18 +2109,13 @@ ggplot(df_q13, aes(x = section, y = score, fill = section)) +
 ::: content
 **(a)** **Section B** — its box (IQR) is taller and the whiskers extend further, indicating a wider spread of exam scores compared to Section A.
 
-**(b)** Section A median ≈ **75**; Section B median ≈ **70**. All reasonable estimates will be marked correct.
+**(b)** Both sections: median ≈ **73–75**. All reasonable estimates will be marked correct.
 
 **(c)** Yes — **Section B** has outliers; the most extreme low outlier is approximately **22–25**.
 
-<<<<<<< Updated upstream
-**(d)** The **median alone is insufficient** — Section A has the higher median (about 75 vs. 70), but Section B has much greater variability: its upper whisker reaches about 98, above Section A's highest score (about 85), while its low scores fall far below Section A's. A complete comparison requires measures of both centre *and* spread.
-</div>
-=======
 **(d)** The **median alone is insufficient** — both sections have a similar median, but Section B has much greater variability. A complete comparison requires measures of both centre *and* spread.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 ------------------------------------------------------------------------
@@ -2250,19 +2125,11 @@ ggplot(df_q13, aes(x = section, y = score, fill = section)) +
 Question 16
 :::
 
-<<<<<<< Updated upstream
-<div class="exercise-box">
-<div class="exercise-label">Question 16</div>
-A researcher recorded the delivery times (in minutes) for a random sample of 80 orders from each of two restaurants near UTM, **Restaurant A** and **Restaurant B** (160 orders in total).
-
-Side-by-side boxplots and histograms of the delivery times are shown below. **The box spans $Q_1$ to $Q_3$; the line inside is the median; whiskers extend to the most extreme non-outlier values; dots beyond the whiskers are outliers. In the histograms, each bar covers a 5-minute interval and includes its right endpoint (for example, a delivery of exactly 40 minutes is counted in the 35–40 bar).**
-=======
 A researcher recorded the delivery times (in minutes) for a random sample of 80 orders from two restaurants near UTM: **Restaurant A** and **Restaurant B**.
 
 Side-by-side boxplots and histograms of the delivery times are shown below. **The box spans** $Q_1$ to $Q_3$; the line inside is the median; whiskers extend to the most extreme non-outlier values; dots beyond the whiskers are outliers.
->>>>>>> Stashed changes
 
-```{r ch3-q15-box, fig.alt="Side-by-side vertical boxplots of delivery times in minutes for Restaurant A and Restaurant B, 80 orders each, y-axis marked from 10 to 70. Restaurant A: box from about 31 to about 40, median line at about 36, whiskers from about 20 to about 50, no separate outlier dots. Restaurant B: box from about 20 to about 34.5, median line at about 29, whiskers from about 11 to about 53, and three separate dots above the upper whisker at about 60, 61 and 73.", echo=FALSE, fig.height=3.2, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q15-box, echo=FALSE, fig.height=3.2, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(258)
 n14 <- 80
 rA14 <- pmax(pmin(round(rnorm(n14, 35, 7)), 56), 14)
@@ -2283,9 +2150,9 @@ ggplot(df14, aes(x = restaurant, y = time, fill = restaurant)) +
         plot.caption = element_text(color = "#555", size = 9))
 ```
 
-```{r ch3-q15-hist, fig.alt="Two histograms of delivery times in minutes with 5-minute bars on a shared x-axis marked from 10 to 70; each bar includes its right endpoint. Restaurant A, 80 orders: 15-20 has 1, 20-25 has 5, 25-30 has 13, 30-35 has 19, 35-40 has 22, 40-45 has 16, 45-50 has 4. Restaurant B, 80 orders: 10-15 has 5, 15-20 has 16, 20-25 has 12, 25-30 has 16, 30-35 has 11, 35-40 has 9, 40-45 has 4, 45-50 has 2, 50-55 has 2, 55-60 has 1, 60-65 has 1, 65-70 has 0, 70-75 has 1.", echo=FALSE, fig.height=3.8, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q15-hist, echo=FALSE, fig.height=3.8, fig.width=5.5, fig.align='center', message=FALSE, warning=FALSE}
 ggplot(df14, aes(x = time, fill = restaurant)) +
-  geom_histogram(binwidth = 5, color = "white", alpha = 0.85, boundary = 0) +
+  geom_histogram(binwidth = 5, color = "white", alpha = 0.85) +
   facet_wrap(~ restaurant, ncol = 1, scales = "free_y") +
   scale_fill_manual(values = c("Restaurant A" = "#5b9bd5", "Restaurant B" = "#ed7d31")) +
   scale_x_continuous(breaks = seq(0, 80, 10)) +
@@ -2319,14 +2186,9 @@ ggplot(df14, aes(x = time, fill = restaurant)) +
 ::: content
 - **Variability** in a boxplot is shown by the height of the box (IQR) and the whisker span.
 - **Skewness**: a longer tail to the right → right-skewed; roughly bell-shaped → symmetric.
-<<<<<<< Updated upstream
-- For (b)(ii), add the heights of the bars at or below 40 minutes and divide by that restaurant's total count (80 orders).
-</div>
-=======
 - For (b)(ii), count bars to the left of 40 and divide by the total count.
 :::
 
->>>>>>> Stashed changes
 </details>
 
 <details data-type="answer">
@@ -2336,13 +2198,13 @@ ggplot(df14, aes(x = time, fill = restaurant)) +
 ::: content
 **(a)(i)** **Restaurant B** — its box (IQR) is taller and whiskers span a wider range.
 
-**(a)(ii)** Restaurant A median ≈ **35–36 min**; Restaurant B median ≈ **29 min**.
+**(a)(ii)** Restaurant A median ≈ **35 min**; Restaurant B median ≈ **25 min**.
 
 **(a)(iii)** Yes — **Restaurant B** has outlier dots above the upper whisker; the largest outlier is approximately **70–75 minutes**.
 
 **(b)(i)** Restaurant A is roughly **symmetric** (approximately bell-shaped); Restaurant B is **right-skewed** (most deliveries are fast but a long right tail extends toward 70+ minutes).
 
-**(b)(ii)** Add the bars up to and including the 35–40 bar. Restaurant A: $1 + 5 + 13 + 19 + 22 = 60$ of 80, so about **75%** of deliveries are ≤ 40 min. Restaurant B: $5 + 16 + 12 + 16 + 11 + 9 = 69$ of 80, so about **86%** of deliveries are ≤ 40 min.
+**(b)(ii)** Restaurant A ≈ **75–80%** of deliveries ≤ 40 min; Restaurant B ≈ **85–90%** of deliveries ≤ 40 min.
 
 **(b)(iii)** **Restaurant A** is the sushi restaurant — its symmetric distribution reflects **consistent preparation times**, characteristic of careful sushi preparation. Restaurant B's right-skewed distribution with outliers is consistent with pizza delivery, where most orders are fast but large rush orders occasionally cause extreme delays.
 :::
@@ -2358,7 +2220,7 @@ Question 17
 
 The histogram below shows the annual salaries (in thousands of dollars) of employees at a tech company.
 
-```{r ch3-q16-hist, fig.alt="Histogram of annual salaries in thousands of dollars for 80 employees, with 25-thousand-dollar bars on an x-axis marked from 50 to 350. Bar heights: 25-50 has 7, 50-75 has 25, 75-100 has 18, 100-125 has 17, 125-150 has 5, 150-175 has 2, 175-200 has 2, 200-225 has 2, 225-250 has 0, 250-275 has 1, 275-325 has 0, 325-350 has 1.", echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch3-q16-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 set.seed(15)
 salaries <- c(round(rlnorm(70, log(75), 0.35)), round(rlnorm(10, log(200), 0.25)))
 salaries <- pmin(salaries, 400)
@@ -2392,14 +2254,9 @@ ggplot(df_q15, aes(x = salary)) +
 <details data-type="answer">
 
 <summary>✅ Answer</summary>
-<<<<<<< Updated upstream
-<div class="content">
-**(a)** The distribution is **right-skewed** — most employees earn between \$50,000 and \$125,000; these tallest bars form the main body of the distribution. A small number of much higher earners (possibly executives) create a long tail extending to the right, as far as the \$325,000–\$350,000 bar.
-=======
 
 ::: content
 **(a)** The distribution is **right-skewed** — most employees earn between \$50,000 and \$125,000 (the tall bars on the left), but a small number of high earners (possibly executives) create a long tail extending to the right toward \$300,000–\$400,000.
->>>>>>> Stashed changes
 
 **(b)** We would expect the **mean \> median** — the high-earning outliers in the long right tail pull the mean upward, while the median (the middle value) is not affected as strongly.
 
