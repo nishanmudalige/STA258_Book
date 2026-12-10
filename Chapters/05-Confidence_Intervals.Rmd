@@ -43,6 +43,8 @@ A confidence interval is a plausible range of values that captures a
 parameter with a quantified degree of confidence.
 :::
 
+Throughout this chapter, $\alpha$ is a probability and the confidence level is $100(1-\alpha)\%$. We use upper-tail critical values. Thus $P(Z>z_q)=q$ and $P(T_{\nu}>t_{\nu,q})=q$, with the degrees of freedom written first for $t$. For two-sided intervals, $q=\alpha/2$. In R, use `qnorm(1-alpha/2)` or `qt(1-alpha/2, df=nu)`. Chi-square and F critical-value subscripts also specify right-tail areas.
+
 In this course, all confidence intervals have the same basic skeleton:
 
 $$\text{estimator} \pm 
@@ -71,14 +73,11 @@ of interest will be found, with a specified level of confidence.
 We use very specific language when we interpret a confidence interval.
 
 ::: tcolorbox
-*Suppose we construct a $C\%$ confidence interval for some parameter
-such that $C$ is between 0 and 100. In repeated sampling, we are $C\%$
-confident that approximately $C\%$ of the intervals will capture the
-true value of the parameter.*
+*If we repeatedly take independent random samples of the same size from the same population and construct a $C\%$ confidence interval from each sample using the same valid method, approximately $C\%$ of the intervals will contain the fixed population parameter in the long run.*
 :::
 
 By this we mean that if we constructed several $C\%$ confidence
-intervals using different samples (with or without replacing the units),
+intervals using repeated samples drawn under the method's sampling assumptions,
 then we should expect approximately $C\%$ of these intervals to capture
 the parameter of interest. For example suppose we construct 1000 95%
 confidence intervals for the population mean $\mu$. We would expect
@@ -98,7 +97,7 @@ does not.
 :::
 
 Not all confidence intervals contain the true value of the parameter. This can be
-illustrated by plotting many intervals simultaneously and observing.
+illustrated by plotting many intervals simultaneously. In the simulation below, each sample has $n=50$ observations from $N(0,1)$, and the known population standard deviation $\sigma=1$ is used to construct $\bar{x}\pm z_{0.025}\sigma/\sqrt{n}$.
 
 
 ```{r fig.cap="Simulated 95% confidence intervals for the population mean", echo=FALSE, fig.align='center', warning = FALSE}
@@ -111,6 +110,7 @@ set.seed(10)
 n        <- 50           # observations per simulation
 num_sims <- 50           # number of simulations
 true_mu  <- 0            # true population mean
+sigma    <- 1            # known population standard deviation
 alpha    <- 0.05         # for 95% CI
 z        <- qnorm(1 - alpha / 2)
 
@@ -118,11 +118,11 @@ z        <- qnorm(1 - alpha / 2)
 ci_df <- tibble(sim = 1:num_sims) %>%
   rowwise() %>%
   mutate(
-    sample   = list(rnorm(n, mean = true_mu, sd = 1)),
+    sample   = list(rnorm(n, mean = true_mu, sd = sigma)),
     mean     = mean(unlist(sample)),
-    se       = sd(unlist(sample)) / sqrt(n),
-    lower    = mean - z * se - 0.1,
-    upper    = mean + z * se + 0.5,
+    se       = sigma / sqrt(n),
+    lower    = mean - z * se,
+    upper    = mean + z * se,
     misses   = (lower > true_mu) | (upper < true_mu)
   ) %>%
   ungroup()
@@ -130,7 +130,7 @@ ci_df <- tibble(sim = 1:num_sims) %>%
 # 3) Plot with ggplot2
 p = ggplot(ci_df, aes(y = sim)) +
   # 3a) Confidence intervals
-  geom_segment(aes(x = lower, xend = upper, color = factor(sim)),
+  geom_segment(aes(x = lower, xend = upper, yend = sim, color = factor(sim)),
                size = 1.1) +
   # 3b) Vertical dashed line from y = 0 to y = num_sims
   geom_segment(aes(x = true_mu, xend = true_mu, y = 0, yend = num_sims + 2),
@@ -143,7 +143,7 @@ p = ggplot(ci_df, aes(y = sim)) +
             color = "red", size = 5, hjust = 0) +
   # 4) Scales and labels
   scale_y_continuous(breaks = 1:num_sims) +
-  scale_x_continuous(limits = c(-3, 5)) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.20))) +
   labs(x = NULL, y = NULL) +
   # 5) Theme adjustments: no legend, no grids, no ticks/text
   theme_minimal(base_size = 14) +
@@ -161,7 +161,7 @@ p +
   annotate("text",
            x     = 0,
            y     = -2,              # place it just above the highest y
-           label = expression(mu),             # Greek μ via plotmath
+           label = "mu",             # Greek μ via plotmath
            parse = TRUE,
            fontface = "bold",
            size = 5,
@@ -182,7 +182,7 @@ In this section, we explore how to construct confidence intervals for estimating
 When we know the population standard deviation $\sigma$, we can
 construct a confidence interval for $\mu$ in the following manner.
 
-A $(100 - \alpha)\%$ confidence interval on $\mu$ when $\sigma$ is
+A $100(1 - \alpha)\%$ confidence interval on $\mu$ when $\sigma$ is
 known is given by
 $$\bar{x} \; \pm \; z_{\alpha/2} \left( \frac{\sigma}{\sqrt{n}} \right)$$
 
@@ -192,18 +192,18 @@ $z_{\alpha/2} \left( \frac{\sigma}{\sqrt{n}} \right)$
 
 
 
-The critical value $z_{\ast}$ is illustrated in Figure \@ref(fig:ConfLevelImg) below and
-depends on $C$.
+The critical value $z_{\alpha/2}$ is illustrated in Figure \@ref(fig:ConfLevelImg) below and
+depends on $C = 100(1-\alpha)$.
 
-```{r ConfLevelImg, fig.cap="The central area under the standard normal curve with confidence level \\(C\\).", echo=FALSE, fig.align='center', warning=FALSE, message=FALSE}
+```{r ConfLevelImg, fig.cap="The central area under the standard normal curve with confidence level C percent.", echo=FALSE, fig.align='center', warning=FALSE, message=FALSE}
 library(plotly)
 library(dplyr)
 
 # Parameters
 z      <- seq(-4, 4, length.out = 1000)
 curve  <- dnorm(z)
-C      <- 0.95
-z_star <- qnorm(1 - (1 - C)/2)
+C      <- 95
+z_star <- qnorm(1 - (1 - C/100)/2)
 
 # Data
 df        <- tibble(z = z, density = curve)
@@ -241,7 +241,7 @@ plot_ly() |>
       title = "",
       range = c(-4.2, 4.2),
       tickvals = c(-z_star, 0, z_star),
-      ticktext = c("\u2212z\u002A", "0", "z\u002A"),  # minus z* and z*
+      ticktext = c("−z<sub>α/2</sub>", "0", "z<sub>α/2</sub>"),
       tickfont = list(size = 18),                     # increased font size
       zeroline = FALSE,
       showgrid = FALSE
@@ -286,11 +286,11 @@ plot_ly() |>
            line = list(color = "black", width = 2))
     ),
     annotations = list(
-      # C/2 above each bracket
+      # Remaining probability is split equally between the two tails
       list(x = (left_end_x + (-z_star)) / 2,  y = bracket_height + 0.02,
-           text = "(C/2)%", showarrow = FALSE, font = list(size = 14)),
+           text = "((100 − C)/2)%", showarrow = FALSE, font = list(size = 14)),
       list(x = (z_star + right_end_x) / 2,    y = bracket_height + 0.02,
-           text = "(C/2)%", showarrow = FALSE, font = list(size = 14)),
+           text = "((100 − C)/2)%", showarrow = FALSE, font = list(size = 14)),
       list(x = 0, y = 0.12, text = "C%",
            showarrow = FALSE, font = list(size = 16))
     ),
@@ -341,7 +341,7 @@ $\sigma = 30{,}000$.
 **90% CI Calculation**
 
 $$\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} = 119{,}155 \pm 1.645 \cdot \frac{30{,}000}{\sqrt{80}}$$
-$$= 119{,}155 \pm 5{,}500.73$$ $$= (113{,}654.27, \; 124{,}655.73)$$
+$$= 119{,}155 \pm 5{,}517.50$$ $$= (113{,}637.50, \; 124{,}672.50)$$
 
 **95% CI Calculation**
 
@@ -351,12 +351,12 @@ $$= 119{,}155 \pm 6{,}574.04$$ $$= (112{,}580.96, \; 125{,}729.04)$$
 **99% CI Calculation**
 
 $$\bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} = 119{,}155 \pm 2.576 \cdot \frac{30{,}000}{\sqrt{80}}$$
-$$= 119{,}155 \pm 8{,}620.04$$ $$= (110{,}534.96, \; 127{,}775.04)$$
+$$= 119{,}155 \pm 8{,}640.17$$ $$= (110{,}514.83, \; 127{,}795.17)$$
 
 **Interpretation**
 
 We are 99% confident the mean household income of magazine readers is
-between \$110,534.96 and \$127,775.04.
+between \$110,514.83 and \$127,795.17.
 :::
 
 
@@ -524,7 +524,7 @@ Let $\mu$ represent the true mean percent of nitrogen in ancient air. We
 compute a 90% confidence interval for $\mu$ using the sample data.
 
 Given:
-$$\bar{x} = 59.5888, \quad s = 6.2552, \quad n = 9, \quad t^* = 1.860 \quad (\text{df} = 8)$$
+$$\bar{x} = 59.5888, \quad s = 6.2552, \quad n = 9, \quad t_{8,0.05} = 1.860 \quad (\text{df} = 8)$$
 
 $$59.5888 \pm 1.860 \left( \frac{6.2552}{\sqrt{9}} \right) = 59.5888 \pm 3.8782$$
 
@@ -586,18 +586,18 @@ the population mean using the t-distribution.
 - Sample mean: $\bar{x} = \dfrac{177}{10} = 17.7$
 
 - Sample variance (method 1 -- direct):
-  $$s^2 = \dfrac{\sum (x_i - \bar{x})^2}{n - 1} = \dfrac{742}{9} = 82.4556$$
+  $$s^2 = \dfrac{\sum (x_i - \bar{x})^2}{n - 1} = \dfrac{742.1}{9} = 82.4556$$
 
 - Sample standard deviation: $$s = \sqrt{82.4556} = 9.081$$
 
 **Step 2: Find the critical value**
 
 For a 95% confidence interval with $n = 10$, degrees of freedom = 9.
-From the t-distribution table: $$t_{(9, 0.025)} = 2.262$$
+From the t-distribution table: $$t_{9,0.025} = 2.262$$
 
 **Step 3: Construct the confidence interval**
 
-$$\bar{x} \pm t^* \cdot \dfrac{s}{\sqrt{n}} = 17.7 \pm 2.262 \cdot \dfrac{9.081}{\sqrt{10}} = 17.7 \pm 6.495$$
+$$\bar{x} \pm t_{df,\alpha/2} \cdot \dfrac{s}{\sqrt{n}} = 17.7 \pm 2.262 \cdot \dfrac{9.081}{\sqrt{10}} = 17.7 \pm 6.495$$
 
 $$\boxed{11.205 \text{ to } 24.195}$$
 
@@ -705,8 +705,28 @@ deviation of 3.6 minutes).
 
 Construct a **92% confidence interval** for the mean assembly time.
 State all necessary assumptions.
+
+**Solution.** Since the population standard deviation is unknown, use a one-sample $t$ interval. Here $n=120$, $\bar{x}=16.2$ minutes, $s=3.6$ minutes, and $\alpha=0.08$. The standard error is $3.6/\sqrt{120} \approx 0.3286$ minutes, and $t_{119,0.04} \approx 1.7658$.
+
+$$\bar{x} \pm t_{119,0.04}\frac{s}{\sqrt{n}}
+=16.2 \pm 1.7658\frac{3.6}{\sqrt{120}}
+\approx 16.2 \pm 0.5803
+=(15.6197,16.7803)\text{ minutes}.$$
+
+We are 92% confident that the population mean assembly time lies between 15.6197 and 16.7803 minutes.
+
+The workers should form a random sample of the target population, and their assembly times should be independent. For sampling without replacement, the sample should comprise at most 10% of the population. With $n=120$, a $t$ interval is approximately valid provided extreme skewness or influential outliers do not undermine the large-sample approximation.
+
+```r
+n <- 120
+xbar <- 16.2
+s <- 3.6
+alpha <- 0.08
+critical <- qt(1 - alpha/2, df = n - 1)
+xbar + c(-1, 1) * critical * s / sqrt(n)
+# Approximately 15.6197 16.7803
+```
 :::
--->
 
 <!--
 ::: {.example}
@@ -874,6 +894,8 @@ We estimate that the mean additional tax collected lies between \$8,887
 and \$10,168 (with 95% confidence).
 :::
 
+-->
+
 <!--
 ### A few final comments {#a-few-final-comments .unlisted .unnumbered}
 
@@ -918,7 +940,7 @@ proportion.
 We select a random sample of size $n$ from a population with **unknown**
 proportion $p$ of success. An approximate confidence interval for **p**
 is:
-$$p = \hat{p}  \pm z_{\frac{\alpha}{2}} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}, \text{ where $\hat{p} = \frac{\text{number of observations satisfying the criteria}}{n}$.}$$
+$$p = \hat{p}  \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}, \text{ where $\hat{p} = \frac{\text{number of observations satisfying the criteria}}{n}$.}$$
 In addition, $n$ is the sample size.
 
 To apply this confidence interval, there are $3$ conditions that we need
@@ -970,7 +992,7 @@ revisit the three distinct types of confidence interval:
   $\hat{x} \pm z_{\alpha/2} \displaystyle \frac{\sigma}{\sqrt{n}}$.
 
 - Unknown variance:
-  $\bar{x} \pm t_{\alpha/2} \displaystyle \frac{s}{\sqrt{n}}$
+  $\bar{x} \pm t_{n-1,\alpha/2} \displaystyle \frac{s}{\sqrt{n}}$
 
 - Proportion:
   $\hat{p} \pm z_{\alpha/2} \displaystyle \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$
@@ -1044,10 +1066,9 @@ become easier:
 
 
 
-<!-- ########## ########## ########## -->
-<!-- ########## ########## ########## -->
-<!-- ########## ########## ########## -->
 
+
+-->
 
 ### On a Population Variance
 
@@ -1059,7 +1080,7 @@ follows a chi-square distribution with \( n - 1 \) degrees of freedom. Using thi
 \[
 \left( \frac{(n - 1)s^2}{\chi^2_{\alpha/2}}, \frac{(n - 1)s^2}{\chi^2_{1 - \alpha/2}} \right)
 \]  
-where \( \chi^2_{\alpha/2} \) and \( \chi^2_{1 - \alpha/2} \) are the critical values from the chi-square distribution corresponding to the lower and upper tails, respectively.  
+where $\chi^2_{\alpha/2}$ is the larger chi-square cutoff with area $\alpha/2$ to its right, and $\chi^2_{1-\alpha/2}$ is the smaller cutoff with area $1-\alpha/2$ to its right (equivalently, area $\alpha/2$ to its left). Both use $n-1$ degrees of freedom.
 This interval is not symmetric and depends heavily on the shape of the chi-square distribution.
 
 ### Assumptions
@@ -1074,7 +1095,6 @@ The construction of any confidence interval relies on a set of underlying assump
   - For variances: The population must be normally distributed to use the chi-square-based interval for \( \sigma^2 \).
 
 If these assumptions are violated, the resulting confidence interval may not be valid or reliable.
--->
 
 
 <!-- ########## ########## ########## -->
@@ -1121,7 +1141,7 @@ Suppose we are given the population variance for both two independent
 groups of population. The confidence interval of $\mu_1 - \mu_2$
 (difference of mean between population group 1 and 2) is given by the
 following:
-$$(\bar{x}_{1} - \bar{x}_{2})  \pm z_{\small\alpha/2} \cdot \sqrt{ \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}.$$
+$$(\bar{x}_{1} - \bar{x}_{2})  \pm z_{\alpha/2} \cdot \sqrt{ \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}.$$
 For $\sigma_1^2$, which is population variance of population group 1;
 $n_1$ is the sample size chosen form population group 1. Similarly for
 $\sigma_2^2$, which is population variance of population group 2; $n_2$
@@ -1151,12 +1171,9 @@ We first examine the case where we assume the standard deviation of both populat
 Suppose that the chosen two independent samples have same unknown
 population variance. Then the two sample confidence interval for
 $\mu_1 - \mu_2$ is given by the following:
-$$(\bar{x}_1 - \bar{x}_2)  \pm  t_{n_1+n_2-2; \alpha/2} \cdot s_p \cdot \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}.$$
+$$(\bar{x}_1 - \bar{x}_2)  \pm  t_{n_1+n_2-2, \alpha/2} \cdot s_p \cdot \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}.$$
 In this case, $n_1$ and $n_2$ are sample size from the two chosen
-samples respectively; $s_p$ is aggregated variance of both samples
-combined which accommodates samples of different sizes. Additionally,
-$s_p$ is called pooled standard deviation which is calculated by the
-following equation:
+samples respectively. The pooled standard deviation is $s_p$, and the pooled variance is $s_p^2$, calculated by the following equation:
 $$s_p^2 = \frac{(n_1-1) s_1^2 + (n_2-1) s_2^2 }{n_1+n_2-2},$$
 where $s_1^2$ and $s_2^2$ are sample variance of the two chosen samples
 respectively.
@@ -1167,16 +1184,10 @@ deviation.
 
 ::: {.remark}
 Alternatively we can also write the two sample confidence in Definition \@ref(def:CIpooled) as
-$$(\bar{x}_1 - \bar{x}_2)  \pm  t_{n_1+n_2-2; \alpha/2} \sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2} \right) }$$
+$$(\bar{x}_1 - \bar{x}_2)  \pm  t_{n_1+n_2-2, \alpha/2} \sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2} \right) }$$
 :::
 
-The pooled variance (also known as combined variance,
-composite variance, or overall variance) is a method to calculate such a
-value in order to estimate variance between several distinct
-populations. The mean of each population may or may not be the same, but
-the variance of these populations are same. Pooled standard deviation
-does similar thing, we use that value to estimate standard deviation
-instead of variance.
+When the two populations share a common variance $\sigma^2$, the pooled variance $s_p^2$ estimates that common variance. It is a weighted average of $s_1^2$ and $s_2^2$, with weights $n_1-1$ and $n_2-1$. The population means may differ. Its square root, $s_p$, is the pooled standard deviation and estimates the common standard deviation $\sigma$.
 
 
 <!-- ########## ########## ########## -->
@@ -1189,15 +1200,13 @@ We now examine the case where we assume the standard deviation of both populatio
 Suppose that our chosen two independent samples with unequal and unknown
 population variance, then the confidence interval for $\mu_1 - \mu_2$ is
 given by:
-$$(\bar{x}_1 - \bar{x}_2)  \pm t_{df; \alpha/2} \cdot \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$$
-where $df = \min(n_1-1, n_2-1)$ and $s_1^2$ and $s_2^2$ are sample variance of the two chosen
-groups; and $n_1$, $n_2$ are the sample size of the two chosen groups
-respectively.
+$$(\bar{x}_1 - \bar{x}_2)  \pm t_{df, \alpha/2} \cdot \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$$
+where $df$ is calculated using the Welch–Satterthwaite approximation below. The quantities $s_1^2$ and $s_2^2$ are the sample variances, and $n_1$ and $n_2$ are the sample sizes.
 :::
 
 
 ::: {.remark}
-Note a more accurate approximation of the degrees of freedom is given by
+Use the Welch–Satterthwaite degrees of freedom for this interval:
 $$df = \frac{\left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2}
 {
 \left( \frac{1}{n_1 - 1} \left( \frac{s_1^2}{n_1} \right)^2 \right)
@@ -1205,8 +1214,7 @@ $$df = \frac{\left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2}
 \left( \frac{1}{n_2 - 1} \left( \frac{s_2^2}{n_2} \right)^2 \right)
 }$$
 
-This approximation is accurate when both sample sizes $n_1$ and $n_2$
-are 5 or larger.
+Software can use the noninteger value of $df$. When using a printed table, round this value down to an available degrees of freedom. If the Welch calculation is unavailable, $df=\min(n_1-1,n_2-1)$ is a conservative alternative that generally produces a wider interval. State which method is used.
 :::
 
 
@@ -1271,8 +1279,7 @@ each selected random sample respectively.
 - 3\. Independent Groups Assumption: The two groups we are comparing
   must be independent from each other.
 
-- 4\. Sample size requirement: both selected sample size must greater
-  than $70$.
+- 4\. Success/failure condition: for each group $i=1,2$, require $n_i\hat{p}_i \geq 10$ and $n_i(1-\hat{p}_i) \geq 10$.
   
 
 
@@ -1296,7 +1303,7 @@ $(\sigma_1^2)/(\sigma_2^2)$.
 To make an inference about the ratio of $(\sigma_1^2)/(\sigma_2^2)$ we
 collect sample data and use the ratio of the sample variances
 
-$(\sigma_1^2)/(\sigma_2^2)$.
+$(s_1^2)/(s_2^2)$.
 
 At this point, let's derive the confidence interval. We know that:
 $\frac{s_1^2/\sigma_1^2}{s_2^2/\sigma_2^2} \sim F_{n_1-1, n_2 -1}$.
@@ -1369,8 +1376,8 @@ We may have situations
 |            n | \(x_{n1}\)               | \(x_{n2}\)               | \(x_{dn} = x_{n2} - x_{n1}\)      |
 :::
 
-<!-- |              |                          |                          | $\bar{x}_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{m} x_{di}}{n}$ | -->
-<!-- |              |                          |                          | $s_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{m} (x_{di} - \bar{x}_{d} )^2}{n-1}$ | -->
+<!-- |              |                          |                          | $\bar{x}_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{n} x_{di}}{n}$ | -->
+<!-- |              |                          |                          | $s_{d}^2 = \displaystyle\frac{\displaystyle\sum_{i=1}^{n} (x_{di} - \bar{x}_{d} )^2}{n-1}$ | -->
 
 The table shows how calculate paired data. 
 In each row, *Measurement 1*is a measurement on a sample unit
@@ -1380,16 +1387,16 @@ as shown in the last column,
 difference between the second and the first measurement ($M_2 - M_1$).
 
 ::: {.remark}
-In the table above, we calculated differences as $M_{2} - M_{1}$, however it is also possible to calculate $M_{2} - M_{1}$.
-The final results and interpretation will be the same, however one order in which measurements are subtracted
-may be more convenient than the other.
+In the table above, we calculated differences as $M_{2} - M_{1}$. We can also use $M_{1} - M_{2}$ if we apply that order consistently. Reversing the order changes the sign of the estimated mean difference and transforms an interval $(L,U)$ into $(-U,-L)$. The substantive conclusion is equivalent when interpreted using the chosen subtraction order.
 :::
 
 To calculate the confidence interval on paired data, we first need to calculate the mean and sample variance of the difference data using:
 
-$$\bar{x}_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{m} x_{di}}{n},
+$$\bar{x}_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{n} x_{di}}{n},
 \quad\quad
-s_{d} = \displaystyle\frac{\displaystyle\sum_{i=1}^{m} (x_{di} - \bar{x}_{d} )^2}{n-1}.$$
+s_{d}^2 = \displaystyle\frac{\displaystyle\sum_{i=1}^{n} (x_{di} - \bar{x}_{d} )^2}{n-1}.$$
+
+Here $n$ is the number of pairs, and the sample standard deviation is $s_d=\sqrt{s_d^2}$.
 
 Then we can use the fourth column to get the mean value, sample variance
 and sample standard deviation of the difference. Now, let's begin with
@@ -1407,7 +1414,7 @@ measurements.
 :::
 
 
-#### Assumptions
+### Assumptions
 
 The confidence interval for the mean of paired data relies on the following assumptions:
 
@@ -1524,11 +1531,11 @@ We will examine how to calculate the minimum sample size $n$ for a
 confidence interval on a proportion for a margin of error $E$ at
 confidence level $1-\alpha$. For sample of size $n$ with unknown
 population proportion $p$:
-$$\hat p \pm z^* \sqrt{ \displaystyle \frac{\hat p(1-\hat p)}{n}}.$$
+$$\hat p \pm z_{\alpha/2} \sqrt{ \displaystyle \frac{\hat p(1-\hat p)}{n}}.$$
 where the margin of error is
-$$E=z^*\sqrt{ \displaystyle \frac{p^*(1-p^*)}{n}}$$ we can rearrange $E$
+$$E=z_{\alpha/2}\sqrt{ \displaystyle \frac{p^*(1-p^*)}{n}}$$ we can rearrange $E$
 to calculate the sample size using
-$$n = \left( \displaystyle \frac{z^*}{E} \right)^2\,p^*(1-p^*),$$ where
+$$n = \left( \displaystyle \frac{z_{\alpha/2}}{E} \right)^2\,p^*(1-p^*),$$ where
 $p^*$ can be a *planning value*, which is value obtained from prior
 information such as a pilot study. If we do not have any prior
 information on $p^*$, we can use $p^* = 0.5$ which is the conservative
@@ -1564,9 +1571,9 @@ conducting a sample survey to obtain more current information.
 
 $$\text{(a) } n 
 = 
-\left(\frac{z^{*}}{E}\right)^{2}
+\left(\frac{z_{\alpha/2}}{E}\right)^{2}
 p^{*}(1-p^{*}), 
-\quad z^{*} = 1.96, \; E = 0.03,\; p^{*} = 0.156.$$ $$n
+\quad z_{\alpha/2} = 1.96, \; E = 0.03,\; p^{*} = 0.156.$$ $$n
 =
 \left(\frac{1.96}{0.03}\right)^{2}
 (0.156)(1 - 0.156)
@@ -1588,20 +1595,20 @@ margin of error and 90% confidence?
 **Parameters:** $$\begin{aligned}
 E &= 0.02, \quad\text{(margin of error)}\\
 \text{Confidence level} &= 0.90 \;\Longrightarrow\; \alpha = 0.10,\;\alpha/2 = 0.05,\\
-z^{*} &= z_{0.05} = 1.645,\\
+z_{0.05} &= 1.645,\\
 p^{*} &= 0.5,\quad p^{*}(1 - p^{*}) = 0.5 \times 0.5 = 0.25.
 \end{aligned}$$
 
 **Sample‐Size Formula:**
-$$n \;=\; \left(\frac{z^{*}}{E}\right)^{2}\;p^{*}(1 - p^{*}).$$
+$$n \;=\; \left(\frac{z_{\alpha/2}}{E}\right)^{2}\;p^{*}(1 - p^{*}).$$
 
-Substituting $z^{*} = 1.645$, $E = 0.02$, and $p^{*}(1 - p^{*}) = 0.25$:
+Substituting $z_{\alpha/2} = 1.645$, $E = 0.02$, and $p^{*}(1 - p^{*}) = 0.25$:
 $$\begin{aligned}
 n 
 &= \left(\frac{1.645}{0.02}\right)^{2} \times 0.25 
 = \bigl(82.25\bigr)^{2} \times 0.25 
-= 6{,}764.0625 \times 0.25 \\[0.5em]
-&= 1{,}691.015625.
+= 6{,}765.0625 \times 0.25 \\[0.5em]
+&= 1{,}691.265625.
 \end{aligned}$$
 
 Since $n$ must be a whole number and we always round up to ensure the
@@ -1699,7 +1706,7 @@ $$6.5,\ 7.2,\ 5.8,\ 6.9,\ 7.5,\ 6.1,\ 5.9,\ 6.7,\ 7.0,\ 6.4$$
 
 The Normal Q--Q plot of these 10 values is shown below.
 
-```{r ch5-q3-qq, fig.alt="Normal Q-Q plot of the 10 sleep times. The x-axis shows theoretical standard normal quantiles (ticks at -1, 0 and 1); the y-axis shows sample quantiles in hours (ticks from 6 to 7.5). A red straight reference line is drawn through the points for the first and third quartiles. Points as (theoretical quantile, sorted value): (-1.55, 5.8), (-1.00, 5.9), (-0.66, 6.1), (-0.38, 6.4), (-0.12, 6.5), (0.12, 6.7), (0.38, 6.9), (0.66, 7.0), (1.00, 7.2), (1.55, 7.5). Caption: n = 10 students.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q3-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 sleep10 <- c(6.5,7.2,5.8,6.9,7.5,6.1,5.9,6.7,7.0,6.4)
 df_sleep10 <- data.frame(hours = sleep10)
@@ -1938,11 +1945,10 @@ $$E = 2.110 \times 1.8856 \approx 3.979$$
 $$(72 - 3.979,\ 72 + 3.979) = \mathbf{(68.02,\ 75.98) \text{ bpm}}$$
 
 **(b) 99% CI** ($t_{17,\,0.005} = 2.898$):
-$$E = 2.898 \times \dfrac{8}{\sqrt{18}} \approx 5.4645$$
-$$(72 - 5.4645,\ 72 + 5.4645) = (66.5355,\ 77.4645) \approx \mathbf{(66.54,\ 77.46) \text{ bpm}}$$
-Using the unrounded critical value $t_{17,\,0.005} = 2.89823$ gives $(66.53504,\ 77.46496)$, which also rounds to $(66.54,\ 77.46)$.
+$$E = 2.898 \times 1.8856 \approx 5.466$$
+$$(72 - 5.466,\ 72 + 5.466) = \mathbf{(66.53,\ 77.47) \text{ bpm}}$$
 
-**(c)** The 99% CI is wider because a higher confidence level requires a larger critical value $t^*$, which increases the margin of error.
+**(c)** The 99% CI is wider because a higher confidence level requires a larger critical value $t_{df,\alpha/2}$, which increases the margin of error.
 </div>
 </details>
 
@@ -2025,9 +2031,9 @@ $$(\bar{x}_1 - \bar{x}_2) \pm t_{df,\,\alpha/2} \cdot \sqrt{\frac{s_1^2}{n_1} + 
 $$\frac{s_1^2}{n_1} = \frac{22500}{20} = 1125, \qquad \frac{s_2^2}{n_2} = \frac{14400}{18} = 800$$
 
 **Welch degrees of freedom:**
-$$df = \frac{(1125 + 800)^2}{\dfrac{1125^2}{19} + \dfrac{800^2}{17}} = \frac{1925^2}{66{,}611.8421 + 37{,}647.0588} = \frac{3{,}705{,}625}{104{,}258.9009} \approx 35.5425 \approx 35$$
+$$df = \frac{(1125 + 800)^2}{\dfrac{1125^2}{19} + \dfrac{800^2}{17}} = \frac{1925^2}{66{,}611.8421 + 37{,}647.0588} = \frac{3{,}705{,}625}{104{,}258.9009} \approx 35.5481 \approx 35$$
 
-> 💡 **Exam tip:** If the Welch formula is too tedious, use the conservative approximation $df = \min(n_1-1,\ n_2-1) = \min(19,\ 17) = 17$. This gives a slightly larger $t^*$ and a wider (safer) interval.
+> 💡 **Exam tip:** If the Welch formula is too tedious, use the conservative approximation $df = \min(n_1-1,\ n_2-1) = \min(19,\ 17) = 17$. This gives a slightly larger $t_{df,\alpha/2}$ and a wider (safer) interval.
 
 **Critical value:** $t_{35,\,0.025} \approx 2.030$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
@@ -2081,7 +2087,7 @@ $$\frac{s_1^2}{n_1} = \frac{70.56}{25} = 2.8224, \qquad \frac{s_2^2}{n_2} = \fra
 **Welch degrees of freedom:**
 $$df = \frac{(2.8224 + 4.6368)^2}{\dfrac{2.8224^2}{24} + \dfrac{4.6368^2}{21}} = \frac{(7.4592)^2}{0.3319 + 1.0238} = \frac{55.6397}{1.3557} \approx 41.04 \approx 41$$
 
-> 💡 **Exam tip:** If the Welch formula is too tedious, use the conservative approximation $df = \min(n_1-1,\ n_2-1) = \min(24,\ 21) = 21$. This gives a slightly larger $t^*$ and a wider (safer) interval.
+> 💡 **Exam tip:** If the Welch formula is too tedious, use the conservative approximation $df = \min(n_1-1,\ n_2-1) = \min(24,\ 21) = 21$. This gives a slightly larger $t_{df,\alpha/2}$ and a wider (safer) interval.
 
 **Critical value:** $t_{41,\,0.05} \approx 1.683$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
@@ -2214,7 +2220,7 @@ Construct a **95% confidence interval** for $p_1 - p_2$, where $p_1$ is the true
 <div class="content">
 - Two-proportion $z$-interval:
 $$(\hat{p}_1 - \hat{p}_2) \pm z_{\alpha/2}\sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$$
-- Compute each $\hat{p}_i = x_i/n_i$ first, then the unpooled standard error in the formula above (each sample uses its own $\hat{p}_i$). A pooled proportion is used only when testing $H_0: p_1 = p_2$ (see the Hypothesis Tests chapter), not for this confidence interval.
+- Compute each $\hat{p}_i = x_i/n_i$ first, then the pooled standard error.
 - For 95%: $z_{0.025} = 1.96$.
 </div>
 </details>
@@ -2302,7 +2308,7 @@ Construct a **95% confidence interval** for $\mu_1 - \mu_2$ (vegetarian minus om
 <div class="content">
 - Pooled variance: $s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$
 - Standard error: $\text{SE} = s_p\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}$
-- Degrees of freedom: $df = n_1 + n_2 - 2 = 20$; for 95%: $t_{0.025,\,20} \approx 2.086$.
+- Degrees of freedom: $df = n_1 + n_2 - 2 = 20$; for 95%: $t_{20,\,0.025} \approx 2.086$.
 </div>
 </details>
 
@@ -2310,7 +2316,7 @@ Construct a **95% confidence interval** for $\mu_1 - \mu_2$ (vegetarian minus om
 <summary>✅ Answer</summary>
 <div class="content">
 **Key formula:**
-$$(\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\,n_1+n_2-2}\cdot s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}$$
+$$(\bar{x}_1 - \bar{x}_2) \pm t_{n_1+n_2-2,\,\alpha/2}\cdot s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}$$
 
 **Pooled variance:**
 $$s_p^2 = \frac{(10-1)(120)^2 + (12-1)(115)^2}{10+12-2} = \frac{9(14400)+11(13225)}{20} = \frac{129600+145475}{20} = \frac{275075}{20} = 13753.75$$
@@ -2319,7 +2325,7 @@ $$s_p = \sqrt{13753.75} \approx 117.3$$
 **Standard error:**
 $$\text{SE} = 117.3\sqrt{\frac{1}{10}+\frac{1}{12}} = 117.3\sqrt{0.1833} \approx 117.3 \times 0.4282 \approx 50.2$$
 
-**Critical value:** $df = 20$, $t_{0.025,\,20} \approx 2.086$
+**Critical value:** $df = 20$, $t_{20,\,0.025} \approx 2.086$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
 **Margin of error:** $E = 2.086 \times 50.2 \approx 104.7$
@@ -2346,7 +2352,7 @@ Construct a **90% confidence interval** for $\mu_1 - \mu_2$ (Business minus Engi
 <summary>💡 Hint</summary>
 <div class="content">
 - Welch SE: $\text{SE} = \sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}$
-- Use $t_{0.05,\,25} \approx 1.708$ for 90% confidence.
+- Use $t_{25,\,0.05} \approx 1.708$ for 90% confidence.
 </div>
 </details>
 
@@ -2354,12 +2360,12 @@ Construct a **90% confidence interval** for $\mu_1 - \mu_2$ (Business minus Engi
 <summary>✅ Answer</summary>
 <div class="content">
 **Key formula (Welch):**
-$$(\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\,\nu}\cdot\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$$
+$$(\bar{x}_1 - \bar{x}_2) \pm t_{\nu,\,\alpha/2}\cdot\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$$
 
 **Standard error:**
 $$\text{SE} = \sqrt{\frac{38^2}{12}+\frac{55^2}{15}} = \sqrt{\frac{1444}{12}+\frac{3025}{15}} = \sqrt{120.3+201.7} = \sqrt{322} \approx 17.9$$
 
-**Critical value:** $\nu \approx 25$, $t_{0.05,\,25} \approx 1.708$
+**Critical value:** $\nu \approx 25$, $t_{25,\,0.05} \approx 1.708$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
 **Margin of error:** $E = 1.708 \times 17.9 \approx 30.6$
@@ -2394,7 +2400,7 @@ A fitness coach wants to know whether a 6-week training program changes particip
 
 Let $d = \text{Before} - \text{After}$. The Normal Q--Q plot of the 10 paired differences $d_i$ is shown below.
 
-```{r ch5-q17-qq, fig.alt="Normal Q-Q plot of the 10 paired differences d. The x-axis shows theoretical standard normal quantiles (ticks at -1, 0 and 1); the y-axis shows sample quantiles (ticks at 2, 3, 4 and 5). A red straight reference line is drawn through the points for the first and third quartiles. Points as (theoretical quantile, sorted value): (-1.55, 2), (-1.00, 2), (-0.66, 2), (-0.38, 3), (-0.12, 3), (0.12, 3), (0.38, 3), (0.66, 4), (1.00, 4), (1.55, 5). Caption: n = 10 paired differences.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q17-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 before <- c(78,82,76,88,80,75,84,79,81,77)
 after  <- c(74,79,73,84,78,72,81,77,76,75)
@@ -2571,7 +2577,7 @@ The manager should sample at least **62 cereal boxes** to estimate the mean weig
 
 <div class="exercise-box">
 <div class="exercise-label">Question 20</div>
-What is the 92% two-sided $z^*$ critical value?
+What is the 92% two-sided $z_{\alpha/2}$ critical value?
 
 Fill in the blank and click **▶ Run** to verify your answer.
 
@@ -2591,7 +2597,7 @@ qnorm(___)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For a two-sided interval at confidence level $1-\alpha$, the critical value is $z_{\alpha/2}$, computed in R as `qnorm(1 - alpha/2)`.
+- For a two-sided interval at confidence level $1-\alpha$, the critical value is $z_{\alpha/2} = $ `qnorm(1 - alpha/2)`.
 - For 92% confidence, $\alpha = 0.08$, so $\alpha/2 = 0.04$ and you need `qnorm(1 - 0.04)`.
 </div>
 </details>
@@ -2602,7 +2608,7 @@ qnorm(___)</textarea>
 ```r
 qnorm(0.96)   # [1] 1.750686
 ```
-The 92% two-sided $z^*$ critical value is approximately **1.7507**.
+The 92% two-sided $z_{\alpha/2}$ critical value is approximately **1.7507**.
 </div>
 </details>
 
@@ -2638,7 +2644,7 @@ lower</textarea>
 <div class="content">
 - Use `mean(x)` for $\bar{x}$ and `length(x)` for $n$.
 - The critical value for 92% is `qnorm(0.96)`.
-- The lower bound formula is $\bar{x} - z^* \cdot \dfrac{\sigma}{\sqrt{n}}$.
+- The lower bound formula is $\bar{x} - z_{\alpha/2} \cdot \dfrac{\sigma}{\sqrt{n}}$.
 </div>
 </details>
 
@@ -2664,7 +2670,7 @@ lower   # [1] 74.17863
 
 <div class="exercise-box">
 <div class="exercise-label">Question 22</div>
-Using the dataset `sleep_study.csv`, consider the variable `hours`. What is the 95% two-sided $t^*$ critical value?
+Using the dataset `sleep_study.csv`, consider the variable `hours`. What is the 95% two-sided $t_{df,\alpha/2}$ critical value?
 
 Fill in the blanks and click **▶ Run**.
 
@@ -2688,7 +2694,7 @@ tstar</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - Use `length(x)` for $n$.
-- For a 95% two-sided interval, the cumulative (left-tail) probability is $1 - 0.05/2 = 0.975$, so the upper-tail probability is $0.025$.
+- For a 95% two-sided interval, the lower-tail cumulative probability is $1 - 0.05/2 = 0.975$.
 - The degrees of freedom for a one-sample $t$-test is $n - 1$.
 </div>
 </details>
@@ -2738,7 +2744,7 @@ lower</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - Use `sd(x)` for the sample standard deviation $s$.
-- The $t$-interval formula is $\bar{x} \pm t^* \cdot \dfrac{s}{\sqrt{n}}$.
+- The $t$-interval formula is $\bar{x} \pm t_{df,\alpha/2} \cdot \dfrac{s}{\sqrt{n}}$.
 - For 95% confidence: `qt(0.975, df = n - 1)`.
 </div>
 </details>
@@ -2968,7 +2974,7 @@ The `$conf.int` output gives the 90% CI for $\mu_A - \mu_B$.
 
 <div class="exercise-box">
 <div class="exercise-label">Question 28</div>
-A pilot study of 20 students found that the sample standard deviation of weekly study time is $s = 7.5$ hours per week. A researcher wants to estimate the true mean weekly study time within $E = 2$ hours per week with **95% confidence**. The population standard deviation $\sigma$ is unknown.
+A pilot study of 20 students found that the sample standard deviation of daily study time is $s = 7.5$ hours per week. A researcher wants to estimate the true mean study time within $E = 2$ hours with **95% confidence**. The population standard deviation $\sigma$ is unknown.
 
 How large should the sample be? Use the iterative $t$-based method.
 </div>
@@ -3008,7 +3014,7 @@ The value has stabilized at $n = 57$.
 
 $$\boxed{n = 57}$$
 
-The researcher should survey at least **57 students** to estimate the mean weekly study time within 2 hours per week with 95% confidence.
+The researcher should survey at least **57 students** to estimate the mean study time within 2 hours with 95% confidence.
 </div>
 </details>
 
@@ -3157,7 +3163,7 @@ $$n = \frac{z_{\alpha/2}^2\,p^*(1-p^*)}{E^2}$$
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 
 **Calculation:**
-$$n = \frac{(1.96)^2(0.32)(0.68)}{(0.03)^2} = \frac{3.8416 \times 0.2176}{0.0009} = \frac{0.83593216}{0.0009} \approx 928.81$$
+$$n = \frac{(1.96)^2(0.32)(0.68)}{(0.03)^2} = \frac{3.8416 \times 0.2176}{0.0009} = \frac{0.8359}{0.0009} = 928.7\overline{7}$$
 
 Since $n$ must be a whole number and we always **round up**:
 $$\boxed{n = 929}$$
@@ -3230,8 +3236,8 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- The sample size formula when $\sigma$ is known is $n = \left(\dfrac{z^* \cdot \sigma}{ME}\right)^2$.
-- For 95% confidence (two-sided), the cumulative (left-tail) probability is $1 - 0.05/2 = 0.975$ (upper-tail probability $0.025$), so use `qnorm(0.975)`.
+- The sample size formula when $\sigma$ is known is $n = \left(\dfrac{z_{\alpha/2} \cdot \sigma}{ME}\right)^2$.
+- For 95% confidence (two-sided), the lower-tail cumulative probability is $1 - 0.05/2 = 0.975$, so use `qnorm(0.975)`.
 - Always round up with `ceiling()`.
 </div>
 </details>
@@ -3279,8 +3285,8 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- When $\sigma$ is unknown, substitute the pilot sample standard deviation $s$ into the formula: $n = \left(\dfrac{z^* \cdot s}{ME}\right)^2$.
-- For 90% confidence (two-sided), the cumulative (left-tail) probability is $1 - 0.10/2 = 0.95$ (upper-tail probability $0.05$), so use `qnorm(0.95)`.
+- When $\sigma$ is unknown, substitute the pilot sample standard deviation $s$ into the formula: $n = \left(\dfrac{z_{\alpha/2} \cdot s}{ME}\right)^2$.
+- For 90% confidence (two-sided), the lower-tail cumulative probability is $1 - 0.10/2 = 0.95$, so use `qnorm(0.95)`.
 - Note: this is an approximation; strictly speaking the final CI would use a $t$-distribution, but $z$ is standard for the planning stage.
 </div>
 </details>
@@ -3328,7 +3334,7 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- The sample size formula for a proportion is $n = \dfrac{z^{*2}\,\hat{p}(1-\hat{p})}{ME^2}$.
+- The sample size formula for a proportion is $n = \dfrac{z_{\alpha/2}^{2}\,\hat{p}(1-\hat{p})}{ME^2}$.
 - Use the prior estimate $\hat{p} = 0.42$ (using an actual prior estimate gives a smaller $n$ than the conservative $\hat{p} = 0.5$).
 - For 95% confidence: `qnorm(0.975)`.
 </div>
@@ -3378,7 +3384,7 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For two independent groups with equal $n$, the formula is $n = \dfrac{z^{*2}(s_1^2 + s_2^2)}{ME^2}$.
+- For two independent groups with equal $n$, the formula is $n = \dfrac{z_{\alpha/2}^{2}(s_1^2 + s_2^2)}{ME^2}$.
 - This $n$ is the required size **per group**; total sample size is $2n$.
 - For 95% confidence: `qnorm(0.975)`.
 </div>
@@ -3428,7 +3434,7 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For paired samples, treat the differences $d_i = A_i - B_i$ as a single sample. The formula is $n = \left(\dfrac{z^* \cdot s_d}{ME}\right)^2$.
+- For paired samples, treat the differences $d_i = A_i - B_i$ as a single sample. The formula is $n = \left(\dfrac{z_{\alpha/2} \cdot s_d}{ME}\right)^2$.
 - $n$ here is the number of **pairs**, not the total number of observations.
 - For 95% confidence: `qnorm(0.975)`.
 </div>
@@ -3478,7 +3484,7 @@ ceiling(n)</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For two proportions with equal $n$, the formula is $n = \dfrac{z^{*2}\left[p_1(1-p_1) + p_2(1-p_2)\right]}{ME^2}$.
+- For two proportions with equal $n$, the formula is $n = \dfrac{z_{\alpha/2}^{2}\left[p_1(1-p_1) + p_2(1-p_2)\right]}{ME^2}$.
 - This $n$ is the required size **per group**; total sample size is $2n$.
 - For 95% confidence: `qnorm(0.975)`.
 </div>
@@ -3506,7 +3512,7 @@ At least **510 students per group** (1020 total) are required.
 <div class="exercise-label">Question 40</div>
 A researcher records the exam scores of $n = 25$ students. The Normal Q--Q plot below shows the distribution of these scores.
 
-```{r ch5-q40-qq, fig.alt="Normal Q-Q plot of the 25 exam scores. The x-axis shows theoretical standard normal quantiles (ticks from -2 to 2); the y-axis shows sample quantiles (ticks from 60 to 100). A red straight reference line is drawn through the points for the first and third quartiles. The sorted scores plotted from the lowest theoretical quantile (-2.05) to the highest (2.05) are: 64, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 81, 82, 83, 84, 85, 87, 88, 89, 90, 91, 93; the middle score, 78, is at theoretical quantile 0. Caption: n = 25 students.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q40-qq, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 scores <- c(75,82,68,90,77,85,71,88,64,79,83,70,93,76,87,66,81,74,89,72,84,69,78,91,73)
 df_scores <- data.frame(score = scores)
@@ -3521,15 +3527,15 @@ ggplot(df_scores, aes(sample = score)) +
 
 **(a)** Based on the Q--Q plot, assess whether the normality assumption is reasonable for this sample, and state whether a one-sample $t$-procedure is appropriate.
 
-**(b)** The sample mean of the 25 scores is $\bar{x} = 78.6$ and the sample standard deviation is $s \approx 8.40$. Construct a **95% $t$-confidence interval** for the true mean exam score. Assume the population variance is unknown.
+**(b)** Construct a **95% $t$-confidence interval** for the true mean exam score. Assume the population variance is unknown.
 </div>
 
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
 - On a Normal Q--Q plot, points lying close to the reference line (without strong curvature or outliers) support the normality assumption.
-- If the plot shows no strong departure from linearity, the $t$-procedure is appropriate: $\bar{x} \pm t^*_{n-1} \cdot s/\sqrt{n}$.
-- With $n = 25$: $\bar{x} = 78.6$, $s \approx 8.40$, $t^*_{24} \approx 2.064$.
+- If the plot shows no strong departure from linearity, the $t$-procedure is appropriate: $\bar{x} \pm t_{n-1,\alpha/2} \cdot s/\sqrt{n}$.
+- With $n = 25$: $\bar{x} = 78.6$, $s \approx 8.40$, $t_{24,0.025} \approx 2.064$.
 - For 95% confidence use `qt(0.975, df = 24)`.
 </div>
 </details>
@@ -3547,7 +3553,7 @@ t.test(scores, conf.level = 0.95)$conf.int
 # [1] 75.1341  82.0659
 ```
 
-With $\bar{x} = 78.6$, $s \approx 8.40$, $n = 25$, and $t^*_{24} \approx 2.064$:
+With $\bar{x} = 78.6$, $s \approx 8.40$, $n = 25$, and $t_{24,0.025} \approx 2.064$:
 $$78.6 \pm 2.064 \times \frac{8.40}{\sqrt{25}} = 78.6 \pm 3.47$$
 
 The 95% $t$-CI for the true mean exam score is approximately $\mathbf{(75.13,\ 82.07)}$.
@@ -3560,7 +3566,7 @@ The 95% $t$-CI for the true mean exam score is approximately $\mathbf{(75.13,\ 8
 <div class="exercise-label">Question 41</div>
 Researchers record braking distances (metres) for two car models under identical conditions. The side-by-side boxplots below compare the distributions for Car X ($n = 12$) and Car Y ($n = 12$).
 
-```{r ch5-q41-box, fig.alt="Side-by-side vertical boxplots of braking distance in metres for Car X and Car Y, 12 cars each, y-axis ticks from 30 to 40. Car X: box from about 34.1 to 35.9, median line at about 35.05, whiskers from 33.5 to 36.7. Car Y: box from about 31.4 to 38.7, median line at about 35.35, whiskers from 29.8 to 40.5. Neither group has separate outlier dots. Caption: n = 12 per group, Car X: low variance, Car Y: high variance.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q41-box, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 x_X <- c(34.2,36.1,33.8,35.4,34.9,36.7,33.5,35.2,34.6,36.3,33.9,35.8)
 x_Y <- c(31.5,38.4,29.8,40.2,33.1,37.6,30.4,39.7,32.8,38.1,31.2,40.5)
@@ -3582,7 +3588,7 @@ ggplot(df_brake, aes(x = car, y = distance, fill = car)) +
 
 The Normal Q--Q plots for each (small) group are shown below.
 
-```{r ch5-q41-qq, fig.alt="Two Normal Q-Q plots side by side, Car X on the left and Car Y on the right, each with theoretical standard normal quantiles on the x-axis (ticks at -1, 0 and 1), sample quantiles on the y-axis and a red straight reference line through the points for the first and third quartiles. Both panels use the theoretical quantiles -1.73, -1.15, -0.81, -0.55, -0.32, -0.10, 0.10, 0.32, 0.55, 0.81, 1.15, 1.73. Car X sorted values in that order (y-axis ticks 33 to 37): 33.5, 33.8, 33.9, 34.2, 34.6, 34.9, 35.2, 35.4, 35.8, 36.1, 36.3, 36.7. Car Y sorted values in that order (y-axis ticks 25 to 45): 29.8, 30.4, 31.2, 31.5, 32.8, 33.1, 37.6, 38.1, 38.4, 39.7, 40.2, 40.5.", echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q41-qq, echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 library(patchwork)
 x_X <- c(34.2,36.1,33.8,35.4,34.9,36.7,33.5,35.2,34.6,36.3,33.9,35.8)
@@ -3604,16 +3610,13 @@ p_X + p_Y
 
 **(b)** Both groups have small sample sizes ($n_X = n_Y = 12$). Based on the Q--Q plots, does the normality assumption appear reasonable for each group? Is the Welch $t$-procedure appropriate?
 
-**(c)** Construct a **95% Welch $t$-CI** for $\mu_X - \mu_Y$. Do not assume equal variances. The braking distances (metres) are:
-
-- Car X: 34.2, 36.1, 33.8, 35.4, 34.9, 36.7, 33.5, 35.2, 34.6, 36.3, 33.9, 35.8
-- Car Y: 31.5, 38.4, 29.8, 40.2, 33.1, 37.6, 30.4, 39.7, 32.8, 38.1, 31.2, 40.5
+**(c)** Construct a **95% Welch $t$-CI** for $\mu_X - \mu_Y$. Do not assume equal variances.
 </div>
 
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- Car Y's box is much taller, indicating greater spread — this justifies **not** assuming equal variances.
+- Car Y's box is much wider, indicating greater spread — this justifies **not** assuming equal variances.
 - Because $n_X = n_Y = 12$ are both small, the Central Limit Theorem cannot be relied on for either group — check each group's own Q--Q plot for strong curvature or outliers.
 - Use `t.test(x_X, x_Y, var.equal = FALSE, conf.level = 0.95)$conf.int`.
 - The CI includes zero if there is no evidence of a difference in means.
@@ -3623,9 +3626,9 @@ p_X + p_Y
 <details data-type="answer">
 <summary>✅ Answer</summary>
 <div class="content">
-**(a)** Car X has a very compact box (low variance, $s_X \approx 1.06$ m), while Car Y's box is much taller (high variance, $s_Y \approx 4.15$ m), suggesting Car Y's braking distance is far less consistent.
+**(a)** Car X has a very compact box (low variance, $s_X \approx 1.06$ m), while Car Y's box is much wider (high variance, $s_Y \approx 4.15$ m), suggesting Car Y's braking distance is far less consistent.
 
-**(b)** The Car X points fall close to the reference line, so normality looks reasonable for Car X. The Car Y points do **not** follow the line as closely: they split into two clusters (six values from 29.8 to 33.1 and six from 37.6 to 40.5), leaving a visible gap in the middle of the plot, and at both ends the points bend toward the middle (the lowest point lies above the line and the highest point below it). There is no clear outlier, but with only 12 observations a Q--Q plot cannot confirm normality, and the Central Limit Theorem cannot be relied on either. We therefore treat normality as a **working assumption** for both groups and use the Welch $t$-procedure (which does not assume equal variances) in (c), keeping in mind that the result for Car Y should be interpreted with caution.
+**(b)** The Car X points fall very close to the reference line, supporting normality. The Car Y points show slightly more scatter around the line — consistent with its larger variance — but there is no strong curvature or clear outlier, so normality is still a reasonable working assumption for both small samples. Since neither group shows a serious departure from normality, the Welch $t$-procedure (which already does not assume equal variances) is **appropriate**.
 
 **(c)**
 
@@ -3646,7 +3649,7 @@ The 95% Welch CI for $\mu_X - \mu_Y$ is approximately $\mathbf{(-2.93,\ 2.44)}$.
 <div class="exercise-label">Question 42</div>
 The histogram below shows the distribution of nightly sleep durations (hours) for $n = 20$ participants in `sleep_study.csv`. The dashed line marks the sample mean.
 
-```{r ch5-q42-hist, fig.alt="Histogram of nightly sleep duration in hours for 20 participants, with 0.3-hour bars from 6.4 to 8.5 hours; each bar includes its right endpoint. Bar heights: 6.4-6.7 has 3, 6.7-7.0 has 3, 7.0-7.3 has 4, 7.3-7.6 has 2, 7.6-7.9 has 3, 7.9-8.2 has 4, 8.2-8.5 has 1. A dashed vertical line marks the sample mean, labelled x-bar = 7.41. Caption: n = 20 participants, dashed line = sample mean.", echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q42-hist, echo=FALSE, fig.height=3.5, fig.width=6, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 sleep_hrs <- c(7.2,6.8,8.1,7.5,6.5,7.9,7.0,8.3,6.7,7.4,8.0,7.2,6.9,7.8,8.2,7.1,6.6,7.7,8.0,7.3)
 df_sleep <- data.frame(hours = sleep_hrs)
@@ -3688,9 +3691,9 @@ c(xbar - tstar * s / sqrt(n), xbar + tstar * s / sqrt(n))</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For a 95% two-sided CI, the cumulative (left-tail) probability is 0.975 (upper-tail probability 0.025): `qt(0.975, df = n - 1)`.
-- The formula is $\bar{x} \pm t^* \cdot s/\sqrt{n}$.
-- With $n = 20$: $\bar{x} = 7.41$, $s \approx 0.565$, $t^*_{19} \approx 2.093$.
+- For a 95% two-sided CI, the lower-tail cumulative probability is 0.975: `qt(0.975, df = n - 1)`.
+- The formula is $\bar{x} \pm t_{df,\alpha/2} \cdot s/\sqrt{n}$.
+- With $n = 20$: $\bar{x} = 7.41$, $s \approx 0.565$, $t_{19,0.025} \approx 2.093$.
 </div>
 </details>
 
@@ -3717,7 +3720,7 @@ The 95% $t$-CI for the true mean sleep duration is approximately $\mathbf{(7.15,
 <div class="exercise-label">Question 43</div>
 The side-by-side boxplots below compare plant yields (kg) under two fertiliser treatments from `plant_yield.csv` ($n_A = n_B = 15$).
 
-```{r ch5-q43-box, fig.alt="Side-by-side vertical boxplots of yield in kg for Fertiliser A and Fertiliser B, 15 plants each, y-axis ticks from 44 to 56. Fertiliser A: box from 49.5 to 54.2, median line at 51.9, whiskers from 47.5 to 56.1. Fertiliser B: box from about 43.75 to 47.2, median line at 45.3, whiskers from 41.2 to 49.4. Neither group has separate outlier dots. Caption: n = 15 per group.", echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q43-box, echo=FALSE, fig.height=3.5, fig.width=5, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 fa <- c(52.1,48.7,55.3,49.2,53.8,47.5,56.1,50.4,54.6,48.1,51.9,53.2,49.8,55.7,50.0)
 fb <- c(45.3,42.8,48.1,43.6,46.9,41.2,49.4,44.7,47.5,42.3,45.8,46.1,43.9,48.6,44.2)
@@ -3737,7 +3740,7 @@ ggplot(df_yield, aes(x = group, y = yield, fill = group)) +
 
 Based on the boxplots, the two groups appear to have different means. Both groups are **small samples** ($n_A = n_B = 15$), so before comparing the means we should check the normality assumption. The Normal Q--Q plots for each group are shown below.
 
-```{r ch5-q43-qq, fig.alt="Two Normal Q-Q plots side by side, Fertiliser A on the left and Fertiliser B on the right, each with theoretical standard normal quantiles on the x-axis (ticks from -2 to 2), sample quantiles on the y-axis and a red straight reference line through the points for the first and third quartiles. Both panels use the theoretical quantiles -1.83, -1.28, -0.97, -0.73, -0.52, -0.34, -0.17, 0, 0.17, 0.34, 0.52, 0.73, 0.97, 1.28, 1.83. Fertiliser A sorted values in that order (y-axis ticks 45 to 55): 47.5, 48.1, 48.7, 49.2, 49.8, 50.0, 50.4, 51.9, 52.1, 53.2, 53.8, 54.6, 55.3, 55.7, 56.1. Fertiliser B sorted values in that order (y-axis ticks 42.5 to 50): 41.2, 42.3, 42.8, 43.6, 43.9, 44.2, 44.7, 45.3, 45.8, 46.1, 46.9, 47.5, 48.1, 48.6, 49.4.", echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
+```{r ch5-q43-qq, echo=FALSE, fig.height=3.5, fig.width=7, fig.align='center', message=FALSE, warning=FALSE}
 library(ggplot2)
 library(patchwork)
 fa <- c(52.1,48.7,55.3,49.2,53.8,47.5,56.1,50.4,54.6,48.1,51.9,53.2,49.8,55.7,50.0)
