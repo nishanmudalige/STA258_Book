@@ -482,3 +482,9 @@ details[data-type="answer"] .content {
   font-size: 0.9em;
   border-radius: 0 0 6px 6px;
 }
+
+/* Chapter 8 exercises: Bootstrap (bsTable, pulled in by kableExtra) sets
+   th { text-align: left; }, which overrides pandoc's align="center"/"right"
+   on header cells. Restore each header's own column alignment. */
+[id="sec:ch8exercises"] th[align="center"] { text-align: center; }
+[id="sec:ch8exercises"] th[align="right"]  { text-align: right; }

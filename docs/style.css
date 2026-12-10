@@ -453,6 +453,7 @@ details[data-type="hint"] summary {
 }
 details[data-type="hint"][open] summary { border-radius: 6px 6px 0 0; }
 details[data-type="hint"] .content {
+  overflow-x: auto;                     /* wide formulas scroll instead of being clipped */
   background: #fffde7;
   border: 1px solid #f9a825;
   border-top: none;
@@ -473,6 +474,7 @@ details[data-type="answer"] summary {
 }
 details[data-type="answer"][open] summary { border-radius: 6px 6px 0 0; }
 details[data-type="answer"] .content {
+  overflow-x: auto;                     /* wide formulas scroll instead of being clipped */
   background: #f1f8f1;
   border: 1px solid #43a047;
   border-top: none;
@@ -480,3 +482,9 @@ details[data-type="answer"] .content {
   font-size: 0.9em;
   border-radius: 0 0 6px 6px;
 }
+
+/* Chapter 8 exercises: Bootstrap (bsTable, pulled in by kableExtra) sets
+   th { text-align: left; }, which overrides pandoc's align="center"/"right"
+   on header cells. Restore each header's own column alignment. */
+[id="sec:ch8exercises"] th[align="center"] { text-align: center; }
+[id="sec:ch8exercises"] th[align="right"]  { text-align: right; }

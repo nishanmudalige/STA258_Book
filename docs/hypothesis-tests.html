@@ -356,9 +356,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <style type="text/css">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -368,7 +367,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -563,7 +562,21 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="8" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html"><i class="fa fa-check"></i><b>8</b> Analysis of Variance</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#sec:ch8exercises"><i class="fa fa-check"></i><b>8.1</b> Exercises</a></li>
+<li class="chapter" data-level="8.1" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#introduction-to-analysis-of-variance"><i class="fa fa-check"></i><b>8.1</b> Introduction to Analysis of Variance</a></li>
+<li class="chapter" data-level="8.2" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#sources-and-decomposition-of-variation"><i class="fa fa-check"></i><b>8.2</b> Sources and Decomposition of Variation</a></li>
+<li class="chapter" data-level="8.3" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#the-anova-f-test"><i class="fa fa-check"></i><b>8.3</b> The ANOVA F-Test</a></li>
+<li class="chapter" data-level="8.4" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#one-way-anova-sales-across-countries"><i class="fa fa-check"></i><b>8.4</b> One-Way ANOVA: Sales Across Countries</a></li>
+<li class="chapter" data-level="8.5" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#anova-calculations-and-formulas"><i class="fa fa-check"></i><b>8.5</b> ANOVA Calculations and Formulas</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#worked-example-comparing-three-brands"><i class="fa fa-check"></i><b>8.5.1</b> Worked Example: Comparing Three Brands</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#assumptions-of-one-way-anova"><i class="fa fa-check"></i><b>8.6</b> Assumptions of One-Way ANOVA</a></li>
+<li class="chapter" data-level="8.7" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#multiple-comparisons-after-anova"><i class="fa fa-check"></i><b>8.7</b> Multiple Comparisons After ANOVA</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#pairwise-confidence-intervals"><i class="fa fa-check"></i><b>8.7.1</b> Pairwise Confidence Intervals</a></li>
+<li class="chapter" data-level="8.7.2" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#bonferroni-versus-fishers-lsd"><i class="fa fa-check"></i><b>8.7.2</b> Bonferroni Versus Fisher’s LSD</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="analysis-of-variance.html"><a href="analysis-of-variance.html#sec:ch8exercises"><i class="fa fa-check"></i><b>8.8</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html"><i class="fa fa-check"></i><b>9</b> Simple Linear Regression</a>
 <ul>
@@ -3001,7 +3014,7 @@ p_value</textarea>
 <div class="content">
 <ul>
 <li>The <span class="math inline">\(z\)</span> statistic for a known-<span class="math inline">\(\sigma\)</span> test is <span class="math inline">\(z^* = (\bar{x} - \mu_0) / (\sigma / \sqrt{n})\)</span>.</li>
-<li>For a lower-tailed alternative <span class="math inline">\(H_a: \mu &lt; \mu_0\)</span>, the p-value is $P(Z &lt; z^*) = $ <code>pnorm(z_star)</code>.</li>
+<li>For a lower-tailed alternative <span class="math inline">\(H_a: \mu &lt; \mu_0\)</span>, the p-value is <span class="math inline">\(P(Z &lt; z^*)\)</span>, computed as <code>pnorm(z_star)</code>.</li>
 <li><code>pnorm(q)</code> returns <span class="math inline">\(P(Z \leq q)\)</span> for <span class="math inline">\(Z \sim N(0,1)\)</span>.</li>
 </ul>
 </div>
@@ -3071,9 +3084,9 @@ p_value_c <- ___</textarea>
 </summary>
 <div class="content">
 <ul>
-<li>Upper-tailed: p-value $= P(Z &gt; z^*) = $ <code>1 - pnorm(z_star)</code></li>
-<li>Lower-tailed: p-value $= P(Z &lt; z^*) = $ <code>pnorm(z_star)</code></li>
-<li>Two-tailed: p-value $= 2 P(Z &gt; |z^*|) = $ <code>2 * (1 - pnorm(abs(z_star)))</code></li>
+<li>Upper-tailed: p-value <span class="math inline">\(= P(Z &gt; z^*)\)</span>, computed as <code>1 - pnorm(z_star)</code></li>
+<li>Lower-tailed: p-value <span class="math inline">\(= P(Z &lt; z^*)\)</span>, computed as <code>pnorm(z_star)</code></li>
+<li>Two-tailed: p-value <span class="math inline">\(= 2 \times P(Z &gt; |z^*|)\)</span>, computed as <code>2 * (1 - pnorm(abs(z_star)))</code></li>
 </ul>
 </div>
 </details>
@@ -3101,7 +3114,7 @@ p_value_c <- ___</textarea>
 <p><strong>(a)</strong> <span class="math inline">\(P(Z &gt; 1.75) \approx 0.0401\)</span></p>
 <p><strong>(b)</strong> <span class="math inline">\(P(Z &lt; 1.75) \approx 0.9599\)</span></p>
 <p><strong>(c)</strong> <span class="math inline">\(2 \times P(Z &gt; 1.75) \approx 0.0801\)</span></p>
-<p>Note that for a fixed <span class="math inline">\(z^*\)</span>, the two-tailed p-value is always twice the upper-tailed p-value, and the upper-tailed and lower-tailed p-values always sum to 1.</p>
+<p>Note that because <span class="math inline">\(z^* = 1.75\)</span> is positive here, the two-tailed p-value equals twice the upper-tailed p-value. In general, the two-tailed p-value is twice the <em>smaller</em> one-sided p-value: <span class="math inline">\(2 \times \min\{P(Z \le z^*),\ P(Z \ge z^*)\} = 2P(Z \ge |z^*|)\)</span>, which is what the code <code>2 * (1 - pnorm(abs(z_star)))</code> computes. For a negative <span class="math inline">\(z^*\)</span>, this is twice the lower-tailed p-value. The upper-tailed and lower-tailed p-values always sum to 1.</p>
 </div>
 </details>
 <hr />
@@ -3159,10 +3172,10 @@ result</textarea>
 <span id="cb110-6"><a href="hypothesis-tests.html#cb110-6" tabindex="-1"></a><span class="co">#   One Sample t-test</span></span>
 <span id="cb110-7"><a href="hypothesis-tests.html#cb110-7" tabindex="-1"></a><span class="co">#</span></span>
 <span id="cb110-8"><a href="hypothesis-tests.html#cb110-8" tabindex="-1"></a><span class="co"># data:  calories</span></span>
-<span id="cb110-9"><a href="hypothesis-tests.html#cb110-9" tabindex="-1"></a><span class="co"># t = -5.3077, df = 9, p-value = 0.0002386</span></span>
+<span id="cb110-9"><a href="hypothesis-tests.html#cb110-9" tabindex="-1"></a><span class="co"># t = -5.3077, df = 9, p-value = 0.0002444</span></span>
 <span id="cb110-10"><a href="hypothesis-tests.html#cb110-10" tabindex="-1"></a><span class="co"># alternative hypothesis: true mean is less than 2000</span></span>
 <span id="cb110-11"><a href="hypothesis-tests.html#cb110-11" tabindex="-1"></a><span class="co"># 95 percent confidence interval:</span></span>
-<span id="cb110-12"><a href="hypothesis-tests.html#cb110-12" tabindex="-1"></a><span class="co">#      -Inf 1921.699</span></span>
+<span id="cb110-12"><a href="hypothesis-tests.html#cb110-12" tabindex="-1"></a><span class="co">#      -Inf 1924.717</span></span>
 <span id="cb110-13"><a href="hypothesis-tests.html#cb110-13" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb110-14"><a href="hypothesis-tests.html#cb110-14" tabindex="-1"></a><span class="co"># mean of x</span></span>
 <span id="cb110-15"><a href="hypothesis-tests.html#cb110-15" tabindex="-1"></a><span class="co">#      1885</span></span></code></pre></div>
@@ -3216,7 +3229,7 @@ p_value</textarea>
 <ul>
 <li><span class="math inline">\(\hat{p} = x / n\)</span> where <span class="math inline">\(x\)</span> is the number of successes and <span class="math inline">\(n\)</span> is the sample size.</li>
 <li>The standard error under <span class="math inline">\(H_0\)</span> is <span class="math inline">\(\sqrt{p_0(1-p_0)/n}\)</span> — use <span class="math inline">\(p_0\)</span>, not <span class="math inline">\(\hat{p}\)</span>, here.</li>
-<li>For an upper-tailed test (<span class="math inline">\(H_a: p &gt; p_0\)</span>), the p-value is $P(Z &gt; z^*) = $ <code>1 - pnorm(z_star)</code>.</li>
+<li>For an upper-tailed test (<span class="math inline">\(H_a: p &gt; p_0\)</span>), the p-value is <span class="math inline">\(P(Z &gt; z^*)\)</span>, computed as <code>1 - pnorm(z_star)</code>.</li>
 </ul>
 </div>
 </details>
@@ -3439,7 +3452,8 @@ Question 9
 </div>
 <p>A nutritionist administers a sleep supplement to a random sample of <span class="math inline">\(n = 16\)</span> volunteers for four weeks and records their nightly sleep duration (hours). A national health study reports the population mean sleep time is <span class="math inline">\(\mu_0 = 7.0\)</span> hours. The nutritionist believes the supplement increases sleep time. Assume sleep times are approximately normally distributed.</p>
 <p>The histogram below shows the distribution of nightly sleep durations for the 16 volunteers. The dashed line marks the hypothesized population mean <span class="math inline">\(\mu_0 = 7.0\)</span> hours.</p>
-<p><img src="Book_files/figure-html/ch6-q9-hist-1.png" width="576" style="display: block; margin: auto;" /></p>
+<p><img src="Book_files/figure-html/ch6-q9-hist-1.png" alt="Histogram of nightly sleep duration for 16 volunteers in half-hour bins from 6 to 10 hours, with a dashed vertical line at the hypothesized mean of 7.0 hours. Bin counts: 6.0 to 6.5 hours, 1; 6.5 to 7.0, 2; 7.0 to 7.5, 4; 7.5 to 8.0, 2; 8.0 to 8.5, 3; 8.5 to 9.0, 2; 9.0 to 9.5, 1; 9.5 to 10.0, 1. Thirteen of the 16 values are above 7.0 hours." width="576" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Histogram of nightly sleep duration (hours) for the <span class="math inline">\(n = 16\)</span> volunteers, in half-hour bins from 6 to 10 hours. The bin counts are 1 (6.0–6.5), 2 (6.5–7.0), 4 (7.0–7.5), 2 (7.5–8.0), 3 (8.0–8.5), 2 (8.5–9.0), 1 (9.0–9.5) and 1 (9.5–10.0). A dashed vertical line marks <span class="math inline">\(\mu_0 = 7.0\)</span> hours; 13 of the 16 values lie above it. The 16 data values are listed in the code below.</p>
 <p>Use the data provided to test <span class="math inline">\(H_0: \mu = 7.0\)</span> vs. <span class="math inline">\(H_a: \mu &gt; 7.0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span> using a one-sample <span class="math inline">\(t\)</span>-test. Fill in the blanks and run the code.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Fill in the blanks to run the <span class="math inline">\(t\)</span>-test in R.</li>
@@ -3495,13 +3509,13 @@ result</textarea>
 <span id="cb113-7"><a href="hypothesis-tests.html#cb113-7" tabindex="-1"></a><span class="co">#   One Sample t-test</span></span>
 <span id="cb113-8"><a href="hypothesis-tests.html#cb113-8" tabindex="-1"></a><span class="co">#</span></span>
 <span id="cb113-9"><a href="hypothesis-tests.html#cb113-9" tabindex="-1"></a><span class="co"># data:  sleep_hrs</span></span>
-<span id="cb113-10"><a href="hypothesis-tests.html#cb113-10" tabindex="-1"></a><span class="co"># t = 3.6131, df = 15, p-value = 0.001274</span></span>
+<span id="cb113-10"><a href="hypothesis-tests.html#cb113-10" tabindex="-1"></a><span class="co"># t = 3.6132, df = 15, p-value = 0.001278</span></span>
 <span id="cb113-11"><a href="hypothesis-tests.html#cb113-11" tabindex="-1"></a><span class="co"># alternative hypothesis: true mean is greater than 7</span></span>
 <span id="cb113-12"><a href="hypothesis-tests.html#cb113-12" tabindex="-1"></a><span class="co"># 95 percent confidence interval:</span></span>
-<span id="cb113-13"><a href="hypothesis-tests.html#cb113-13" tabindex="-1"></a><span class="co">#  7.456 Inf</span></span>
+<span id="cb113-13"><a href="hypothesis-tests.html#cb113-13" tabindex="-1"></a><span class="co">#  7.447252      Inf</span></span>
 <span id="cb113-14"><a href="hypothesis-tests.html#cb113-14" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb113-15"><a href="hypothesis-tests.html#cb113-15" tabindex="-1"></a><span class="co"># mean of x</span></span>
-<span id="cb113-16"><a href="hypothesis-tests.html#cb113-16" tabindex="-1"></a><span class="co">#   7.8688</span></span></code></pre></div>
+<span id="cb113-16"><a href="hypothesis-tests.html#cb113-16" tabindex="-1"></a><span class="co">#   7.86875</span></span></code></pre></div>
 <p><strong>1. Level of significance.</strong> <span class="math inline">\(\alpha = 0.05\)</span></p>
 <p><strong>2. Null and alternative hypotheses.</strong>
 <span class="math display">\[H_0: \mu = 7.0 \text{ hr} \qquad H_a: \mu &gt; 7.0 \text{ hr}\]</span></p>
@@ -3645,7 +3659,8 @@ Test statistic:
 Question 13
 </div>
 <p>A national survey reports that 60% of households own at least one pet (<span class="math inline">\(p_0 = 0.60\)</span>). A researcher randomly selects <span class="math inline">\(n = 150\)</span> households in one city and records whether each household owns at least one pet. The bar chart below summarises the results.</p>
-<p><img src="Book_files/figure-html/ch6-q13-bar-1.png" width="432" style="display: block; margin: auto;" /></p>
+<p><img src="Book_files/figure-html/ch6-q13-bar-1.png" alt="Bar chart of pet ownership for 150 households: 102 households own at least one pet and 48 do not. A dashed horizontal line at 90 households marks the national benchmark of 0.60 times 150." width="432" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Bar chart of the <span class="math inline">\(n = 150\)</span> households: 102 own at least one pet and 48 do not. A dashed horizontal line at 90 households marks the national benchmark <span class="math inline">\(p_0 \times n = 0.60 \times 150\)</span>.</p>
 <p>Is the local pet-ownership rate higher than the national rate of 60%?</p>
 <ol style="list-style-type: lower-alpha">
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.</li>
@@ -3777,7 +3792,7 @@ Question 15
 <span class="math display">\[\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(21 - 1)(13^2)}{10^2} = \frac{(20)(169)}{100} = 33.8\]</span></p>
 <p><strong>(c)</strong> Degrees of freedom: <span class="math inline">\(df = n - 1 = 20\)</span>.</p>
 <p>For <span class="math inline">\(H_a: \sigma^2 &gt; 100\)</span> (right-tailed):
-<span class="math display">\[\text{p-value} = P(\chi^2_{20} &gt; 33.8) \approx 0.0278\]</span>
+<span class="math display">\[\text{p-value} = P(\chi^2_{20} &gt; 33.8) \approx 0.0275\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the <span class="math inline">\(\chi^2\)</span>-table: <span class="math inline">\(\chi^2_{20,\,0.05} = 31.41 &lt; 33.8 &lt; 34.17 = \chi^2_{20,\,0.025}\)</span>, so <span class="math inline">\(0.025 &lt; \text{p-value} &lt; 0.05\)</span>.</p>
 <p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.028 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence at the 5% level to conclude that the variance of exam scores has increased above <span class="math inline">\(\sigma_0^2 = 100\)</span> (i.e., <span class="math inline">\(\sigma &gt; 10\)</span> points).</p>
@@ -3821,10 +3836,10 @@ Question 16
 <span class="math display">\[\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(16 - 1)(3.2^2)}{5^2} = \frac{(15)(10.24)}{25} = \frac{153.6}{25} = 6.144\]</span></p>
 <p><strong>(c)</strong> Degrees of freedom: <span class="math inline">\(df = n - 1 = 15\)</span>.</p>
 <p>For <span class="math inline">\(H_a: \sigma^2 &lt; 25\)</span> (left-tailed):
-<span class="math display">\[\text{p-value} = P(\chi^2_{15} &lt; 6.144) \approx 0.0204\]</span>
+<span class="math display">\[\text{p-value} = P(\chi^2_{15} &lt; 6.144) \approx 0.0228\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the <span class="math inline">\(\chi^2\)</span>-table: the lower 5th percentile of <span class="math inline">\(\chi^2_{15}\)</span> is <span class="math inline">\(7.26\)</span>. Since <span class="math inline">\(6.144 &lt; 7.26\)</span>, the p-value <span class="math inline">\(&lt; 0.05\)</span>.</p>
-<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.020 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence at the 5% level to conclude that the variance of fill weights has decreased below <span class="math inline">\(\sigma_0^2 = 25\)</span> g<span class="math inline">\(^2\)</span> (i.e., <span class="math inline">\(\sigma &lt; 5\)</span> g).</p>
+<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.023 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence at the 5% level to conclude that the variance of fill weights has decreased below <span class="math inline">\(\sigma_0^2 = 25\)</span> g<span class="math inline">\(^2\)</span> (i.e., <span class="math inline">\(\sigma &lt; 5\)</span> g).</p>
 </div>
 </details>
 <hr />
@@ -3833,7 +3848,8 @@ From the <span class="math inline">\(\chi^2\)</span>-table: the lower 5th percen
 Question 17
 </div>
 <p>A university study reports that the standard deviation of weekly study hours among undergraduates is <span class="math inline">\(\sigma_0 = 4\)</span> hours (<span class="math inline">\(\sigma_0^2 = 16\)</span> hr<span class="math inline">\(^2\)</span>). A researcher surveys a random sample of <span class="math inline">\(n = 25\)</span> engineering students and records their weekly study hours. The histogram below shows the distribution of study hours in this sample.</p>
-<p><img src="Book_files/figure-html/ch6-q17-hist-1.png" width="576" style="display: block; margin: auto;" /></p>
+<p><img src="Book_files/figure-html/ch6-q17-hist-1.png" alt="Histogram of weekly study hours for 25 engineering students in 3-hour bins from 6 to 33 hours. Bin counts: 6 to 9 hours, 1; 9 to 12, 2; 12 to 15, 3; 15 to 18, 5; 18 to 21, 5; 21 to 24, 3; 24 to 27, 3; 27 to 30, 2; 30 to 33, 1. Dashed vertical lines at 15.8 and 23.8 hours mark the sample mean of 19.8 plus or minus sigma-zero of 4 hours; 13 of the 25 values fall outside these lines." width="576" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Histogram of weekly study hours for the <span class="math inline">\(n = 25\)</span> engineering students, in 3-hour bins from 6 to 33 hours. The bin counts are 1 (6–9), 2 (9–12), 3 (12–15), 5 (15–18), 5 (18–21), 3 (21–24), 3 (24–27), 2 (27–30) and 1 (30–33). Dashed vertical lines at 15.8 and 23.8 hours mark the sample mean (19.8 hours) <span class="math inline">\(\pm\,\sigma_0 = 4\)</span> hours; 13 of the 25 values fall outside these lines. The 25 data values are listed in the code below.</p>
 <p>Test whether the variance of study hours for engineering students differs from the university-wide value. Use <span class="math inline">\(\alpha = 0.05\)</span>. Assume study hours are approximately normally distributed.</p>
 <ol style="list-style-type: lower-alpha">
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.</li>
@@ -3899,7 +3915,7 @@ p_value</textarea>
 <span id="cb114-9"><a href="hypothesis-tests.html#cb114-9" tabindex="-1"></a></span>
 <span id="cb114-10"><a href="hypothesis-tests.html#cb114-10" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pchisq</span>(chi2_star, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb114-11"><a href="hypothesis-tests.html#cb114-11" tabindex="-1"></a>p_value</span>
-<span id="cb114-12"><a href="hypothesis-tests.html#cb114-12" tabindex="-1"></a><span class="co"># [1] 0.0001958</span></span></code></pre></div>
+<span id="cb114-12"><a href="hypothesis-tests.html#cb114-12" tabindex="-1"></a><span class="co"># [1] 0.000215869</span></span></code></pre></div>
 <p><strong>1. Level of significance.</strong> <span class="math inline">\(\alpha = 0.05\)</span></p>
 <p><strong>2. Null and alternative hypotheses.</strong>
 <span class="math display">\[H_0: \sigma^2 = 16 \qquad H_a: \sigma^2 \ne 16\]</span>
@@ -3954,10 +3970,10 @@ Question 18
 <span class="math display">\[\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(31 - 1)(10^2)}{8^2} = \frac{(30)(100)}{64} = \frac{3000}{64} \approx 46.875\]</span></p>
 <p><strong>(c)</strong> Degrees of freedom: <span class="math inline">\(df = n - 1 = 30\)</span>.</p>
 <p>For <span class="math inline">\(H_a: \sigma^2 &gt; 64\)</span> (right-tailed):
-<span class="math display">\[\text{p-value} = P(\chi^2_{30} &gt; 46.875) \approx 0.0248\]</span>
+<span class="math display">\[\text{p-value} = P(\chi^2_{30} &gt; 46.875) \approx 0.0256\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
 From the <span class="math inline">\(\chi^2\)</span>-table: <span class="math inline">\(\chi^2_{30,\,0.05} = 43.77 &lt; 46.875 &lt; 50.89 = \chi^2_{30,\,0.01}\)</span>, so <span class="math inline">\(0.01 &lt; \text{p-value} &lt; 0.05\)</span>.</p>
-<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.025 &gt; \alpha = 0.01\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is not sufficient evidence at the 1% level to conclude that commute time variability has increased. <em>(Note: the result would be significant at <span class="math inline">\(\alpha = 0.05\)</span>, but not at the stricter <span class="math inline">\(\alpha = 0.01\)</span>.)</em></p>
+<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.026 &gt; \alpha = 0.01\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is not sufficient evidence at the 1% level to conclude that commute time variability has increased. <em>(Note: the result would be significant at <span class="math inline">\(\alpha = 0.05\)</span>, but not at the stricter <span class="math inline">\(\alpha = 0.01\)</span>.)</em></p>
 </div>
 </details>
 <hr />
@@ -4042,10 +4058,10 @@ Question 20
 <span class="math display">\[\chi^{2*} = \frac{(n-1)s^2}{\sigma_0^2} = \frac{(26 - 1)(20^2)}{15^2} = \frac{(25)(400)}{225} = \frac{10000}{225} \approx 44.44\]</span></p>
 <p><strong>(c)</strong> Degrees of freedom: <span class="math inline">\(df = n - 1 = 25\)</span>.</p>
 <p>Since <span class="math inline">\(s &gt; \sigma_0\)</span>, the statistic lies in the upper tail. For <span class="math inline">\(H_a: \sigma^2 \ne 225\)</span> (two-tailed):
-<span class="math display">\[\text{p-value} = 2 \times P(\chi^2_{25} &gt; 44.44) \approx 2(0.0082) = 0.0164\]</span>
+<span class="math display">\[\text{p-value} = 2 \times P(\chi^2_{25} &gt; 44.44) \approx 2(0.00967) \approx 0.0193\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a>
-From the <span class="math inline">\(\chi^2\)</span>-table: <span class="math inline">\(\chi^2_{25,\,0.025} = 40.65 &lt; 44.44 &lt; 46.93 = \chi^2_{25,\,0.01}\)</span>, so <span class="math inline">\(P(\chi^2_{25} &gt; 44.44)\)</span> is between 0.01 and 0.025, giving a two-tailed p-value between 0.02 and 0.05.</p>
-<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.016 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence at the 5% level to conclude that the variance of daily visits at the fitness centre has changed from the claimed value of <span class="math inline">\(\sigma_0^2 = 225\)</span> visits<span class="math inline">\(^2\)</span>.</p>
+From the <span class="math inline">\(\chi^2\)</span>-table: <span class="math inline">\(\chi^2_{25,\,0.01} = 44.31 &lt; 44.44 &lt; 46.93 = \chi^2_{25,\,0.005}\)</span>, so <span class="math inline">\(P(\chi^2_{25} &gt; 44.44)\)</span> is between 0.005 and 0.01, giving a two-tailed p-value between 0.01 and 0.02.</p>
+<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.019 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence at the 5% level to conclude that the variance of daily visits at the fitness centre has changed from the claimed value of <span class="math inline">\(\sigma_0^2 = 225\)</span> visits<span class="math inline">\(^2\)</span>.</p>
 </div>
 </details>
 <hr />
@@ -4112,7 +4128,7 @@ result</textarea>
 <span id="cb115-6"><a href="hypothesis-tests.html#cb115-6" tabindex="-1"></a>                 <span class="at">var.equal   =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb115-7"><a href="hypothesis-tests.html#cb115-7" tabindex="-1"></a>result</span>
 <span id="cb115-8"><a href="hypothesis-tests.html#cb115-8" tabindex="-1"></a><span class="co"># Welch Two Sample t-test</span></span>
-<span id="cb115-9"><a href="hypothesis-tests.html#cb115-9" tabindex="-1"></a><span class="co"># t = 4.5359, df = 9.6278, p-value = 0.0006</span></span>
+<span id="cb115-9"><a href="hypothesis-tests.html#cb115-9" tabindex="-1"></a><span class="co"># t = 4.5366, df = 9.627, p-value = 0.000595</span></span>
 <span id="cb115-10"><a href="hypothesis-tests.html#cb115-10" tabindex="-1"></a><span class="co"># alternative hypothesis: true difference in means is greater than 0</span></span>
 <span id="cb115-11"><a href="hypothesis-tests.html#cb115-11" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb115-12"><a href="hypothesis-tests.html#cb115-12" tabindex="-1"></a><span class="co"># mean of x  mean of y</span></span>
@@ -4199,7 +4215,7 @@ Question 23
 <p>An instructor teaches two sections of the same course and suspects that Section A has more variable test scores than Section B. Scores from the two sections are:</p>
 <p><strong>Section A (<span class="math inline">\(n_1 = 12\)</span>):</strong> 78, 85, 72, 91, 68, 88, 75, 82, 95, 70, 84, 77</p>
 <p><strong>Section B (<span class="math inline">\(n_2 = 10\)</span>):</strong> 82, 84, 79, 85, 81, 83, 80, 86, 82, 84</p>
-<p>Test whether Section A has greater score variance than Section B at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p>Assume test scores in both sections are approximately normally distributed. Test whether Section A has greater score variance than Section B at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Fill in the blank to run an <span class="math inline">\(F\)</span>-test using <code>var.test()</code>.</li>
 <li>Read the output: state <span class="math inline">\(F^*\)</span>, the degrees of freedom, and the p-value.</li>
@@ -4253,12 +4269,12 @@ result</textarea>
 <span id="cb117-5"><a href="hypothesis-tests.html#cb117-5" tabindex="-1"></a>                   <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
 <span id="cb117-6"><a href="hypothesis-tests.html#cb117-6" tabindex="-1"></a>result</span>
 <span id="cb117-7"><a href="hypothesis-tests.html#cb117-7" tabindex="-1"></a><span class="co"># F test to compare two variances</span></span>
-<span id="cb117-8"><a href="hypothesis-tests.html#cb117-8" tabindex="-1"></a><span class="co"># F = 14.726, num df = 11, denom df = 9, p-value = 0.0002</span></span>
+<span id="cb117-8"><a href="hypothesis-tests.html#cb117-8" tabindex="-1"></a><span class="co"># F = 14.722, num df = 11, denom df = 9, p-value = 0.0001916</span></span>
 <span id="cb117-9"><a href="hypothesis-tests.html#cb117-9" tabindex="-1"></a><span class="co"># alternative hypothesis: true ratio of variances is greater than 1</span></span>
 <span id="cb117-10"><a href="hypothesis-tests.html#cb117-10" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb117-11"><a href="hypothesis-tests.html#cb117-11" tabindex="-1"></a><span class="co"># ratio of variances</span></span>
-<span id="cb117-12"><a href="hypothesis-tests.html#cb117-12" tabindex="-1"></a><span class="co">#          14.7263</span></span></code></pre></div>
-<p><strong>(b)</strong> <span class="math inline">\(F^* \approx 14.73\)</span>, <span class="math inline">\(df = (11,\,9)\)</span>, p-value <span class="math inline">\(\approx 0.0002\)</span>.</p>
+<span id="cb117-12"><a href="hypothesis-tests.html#cb117-12" tabindex="-1"></a><span class="co">#           14.72205</span></span></code></pre></div>
+<p><strong>(b)</strong> <span class="math inline">\(F^* \approx 14.72\)</span>, <span class="math inline">\(df = (11,\,9)\)</span>, p-value <span class="math inline">\(\approx 0.0002\)</span>.</p>
 <p><strong>(c)</strong> Since p-value <span class="math inline">\(\approx 0.0002 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence that Section A has significantly greater score variability than Section B.</p>
 </div>
 </details>
@@ -4319,7 +4335,7 @@ Question 24
 </tr>
 </tbody>
 </table>
-<p>Test whether the medication significantly reduces systolic blood pressure at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p>Assume the paired differences in systolic blood pressure are approximately normally distributed. Test whether the medication significantly reduces systolic blood pressure at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Fill in the blanks to run a paired <span class="math inline">\(t\)</span>-test. Define <span class="math inline">\(d_i = \text{Before}_i - \text{After}_i\)</span>.</li>
 <li>Read the output and state the test statistic, degrees of freedom, and p-value.</li>
@@ -4379,12 +4395,12 @@ result</textarea>
 <span id="cb118-7"><a href="hypothesis-tests.html#cb118-7" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">t.test</span>(d, <span class="at">mu =</span> <span class="dv">0</span>, <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
 <span id="cb118-8"><a href="hypothesis-tests.html#cb118-8" tabindex="-1"></a>result</span>
 <span id="cb118-9"><a href="hypothesis-tests.html#cb118-9" tabindex="-1"></a><span class="co"># One Sample t-test</span></span>
-<span id="cb118-10"><a href="hypothesis-tests.html#cb118-10" tabindex="-1"></a><span class="co"># t = 7.9946, df = 7, p-value = 0.00003</span></span>
+<span id="cb118-10"><a href="hypothesis-tests.html#cb118-10" tabindex="-1"></a><span class="co"># t = 8.0026, df = 7, p-value = 4.548e-05</span></span>
 <span id="cb118-11"><a href="hypothesis-tests.html#cb118-11" tabindex="-1"></a><span class="co"># alternative hypothesis: true mean is greater than 0</span></span>
 <span id="cb118-12"><a href="hypothesis-tests.html#cb118-12" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb118-13"><a href="hypothesis-tests.html#cb118-13" tabindex="-1"></a><span class="co"># mean of x</span></span>
 <span id="cb118-14"><a href="hypothesis-tests.html#cb118-14" tabindex="-1"></a><span class="co">#    8.875</span></span></code></pre></div>
-<p><strong>(b)</strong> <span class="math inline">\(t^* \approx 7.99\)</span>, <span class="math inline">\(df = 7\)</span>, p-value <span class="math inline">\(&lt; 0.0001\)</span>.</p>
+<p><strong>(b)</strong> <span class="math inline">\(t^* \approx 8.00\)</span>, <span class="math inline">\(df = 7\)</span>, p-value <span class="math inline">\(\approx 0.00005 &lt; 0.0001\)</span>.</p>
 <p><strong>(c)</strong> Since p-value <span class="math inline">\(&lt; 0.0001 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is very strong evidence that the medication significantly reduces systolic blood pressure.</p>
 </div>
 </details>
@@ -4393,7 +4409,7 @@ result</textarea>
 <div class="exercise-label">
 Question 25
 </div>
-<p>An agronomist divides 10 farm plots in half. One half of each plot receives a new fertilizer (Treated); the other half receives standard fertilizer (Control). Yield (kg per half-plot) is recorded.</p>
+<p>An agronomist divides 10 farm plots in half. One half of each plot receives a new fertilizer (Treated); the other half receives standard fertilizer (Control). Yield (kg per half-plot) is recorded. Assume the paired differences in yield are approximately normally distributed.</p>
 <table>
 <thead>
 <tr class="header">
@@ -4515,7 +4531,7 @@ result</textarea>
 <span id="cb119-6"><a href="hypothesis-tests.html#cb119-6" tabindex="-1"></a>                 <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
 <span id="cb119-7"><a href="hypothesis-tests.html#cb119-7" tabindex="-1"></a>result</span>
 <span id="cb119-8"><a href="hypothesis-tests.html#cb119-8" tabindex="-1"></a><span class="co"># Paired t-test</span></span>
-<span id="cb119-9"><a href="hypothesis-tests.html#cb119-9" tabindex="-1"></a><span class="co"># t = 7.6215, df = 9, p-value = 0.00002</span></span>
+<span id="cb119-9"><a href="hypothesis-tests.html#cb119-9" tabindex="-1"></a><span class="co"># t = 7.6217, df = 9, p-value = 1.626e-05</span></span>
 <span id="cb119-10"><a href="hypothesis-tests.html#cb119-10" tabindex="-1"></a><span class="co"># alternative hypothesis: true mean difference is greater than 0</span></span>
 <span id="cb119-11"><a href="hypothesis-tests.html#cb119-11" tabindex="-1"></a><span class="co"># sample estimates:</span></span>
 <span id="cb119-12"><a href="hypothesis-tests.html#cb119-12" tabindex="-1"></a><span class="co"># mean difference</span></span>
@@ -4569,7 +4585,7 @@ Question 26
 <div class="exercise-label">
 Question 27
 </div>
-<p>A school district compares two teaching methods for a mathematics unit. Method A is used with <span class="math inline">\(n_1 = 12\)</span> students (<span class="math inline">\(\bar{x}_1 = 82.5\)</span>, <span class="math inline">\(s_1 = 6.2\)</span>); Method B is used with <span class="math inline">\(n_2 = 10\)</span> students (<span class="math inline">\(\bar{x}_2 = 79.3\)</span>, <span class="math inline">\(s_2 = 5.8\)</span>). Assume equal population variances. Is there a significant difference in mean scores between the two methods?</p>
+<p>A school district compares two teaching methods for a mathematics unit. Method A is used with <span class="math inline">\(n_1 = 12\)</span> students (<span class="math inline">\(\bar{x}_1 = 82.5\)</span>, <span class="math inline">\(s_1 = 6.2\)</span>); Method B is used with <span class="math inline">\(n_2 = 10\)</span> students (<span class="math inline">\(\bar{x}_2 = 79.3\)</span>, <span class="math inline">\(s_2 = 5.8\)</span>). Assume the score distributions in both populations are approximately normal, with equal population variances. Is there a significant difference in mean scores between the two methods?</p>
 <p>You may use the Distribution Calculator in Section 4.1.5 to find the required tail probability.</p>
 <ol style="list-style-type: lower-alpha">
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.</li>
@@ -4739,7 +4755,8 @@ Question 30
 Question 31
 </div>
 <p>A college tracks course completion across two delivery formats. The bar chart below shows the number of students who completed and did not complete the course for the online section (<span class="math inline">\(n_1 = 150\)</span>) and the in-person section (<span class="math inline">\(n_2 = 120\)</span>).</p>
-<p><img src="Book_files/figure-html/ch6-q31-bar-1.png" width="624" style="display: block; margin: auto;" /></p>
+<p><img src="Book_files/figure-html/ch6-q31-bar-1.png" alt="Grouped bar chart of course completion by section. Online section, 150 students: 111 completed and 39 did not complete. In-person section, 120 students: 96 completed and 24 did not complete." width="624" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Grouped bar chart of course completion. Online section (<span class="math inline">\(n_1 = 150\)</span>): 111 completed and 39 did not complete. In-person section (<span class="math inline">\(n_2 = 120\)</span>): 96 completed and 24 did not complete.</p>
 <p>Is the online completion rate significantly lower than the in-person rate? Use <span class="math inline">\(\alpha = 0.05\)</span>.</p>
 <p>You may use the Distribution Calculator in Section 4.1.5 to find the required tail probability.</p>
 <ol style="list-style-type: lower-alpha">
@@ -4861,10 +4878,10 @@ Question 33
 <span class="math display">\[F^* = \frac{s_1^2}{s_2^2} = \frac{8.4^2}{4.1^2} = \frac{70.56}{16.81} \approx 4.198\]</span></p>
 <p><strong>(c)</strong> <span class="math inline">\(df_1 = 15-1 = 14\)</span>, <span class="math inline">\(df_2 = 12-1 = 11\)</span>.</p>
 <p>For <span class="math inline">\(H_a: \sigma_1^2 &gt; \sigma_2^2\)</span> (right-tailed):
-<span class="math display">\[\text{p-value} = P(F_{14,11} &gt; 4.198) \approx 0.014\]</span>
+<span class="math display">\[\text{p-value} = P(F_{14,11} &gt; 4.198) \approx 0.011\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a></p>
 <p>The critical value <span class="math inline">\(F_{0.05}(14,11) \approx 2.739\)</span>. Since <span class="math inline">\(F^* = 4.198 &gt; 2.739\)</span>, we confirm rejection.</p>
-<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.014 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence to conclude that Laboratory 1 produces significantly more variable blood-glucose readings than Laboratory 2.</p>
+<p><strong>(d)</strong> Since p-value <span class="math inline">\(\approx 0.011 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence to conclude that Laboratory 1 produces significantly more variable blood-glucose readings than Laboratory 2.</p>
 </div>
 </details>
 <hr />
@@ -4872,8 +4889,9 @@ Question 33
 <div class="exercise-label">
 Question 34
 </div>
-<p>Two quality inspectors each rate the same set of parts on a scale from 1 to 10. The boxplots below show the distribution of ratings given by each inspector.</p>
-<p><img src="Book_files/figure-html/ch6-q34-box-1.png" width="576" style="display: block; margin: auto;" /></p>
+<p>Two quality inspectors each rate a separate, independent random sample of parts from the same production line on a scale from 1 to 10: Inspector A rates 20 parts and Inspector B rates 18 different parts. Assume the ratings given by each inspector are approximately normally distributed. The boxplots below show the distribution of ratings given by each inspector.</p>
+<p><img src="Book_files/figure-html/ch6-q34-box-1.png" alt="Side-by-side boxplots of ratings on a 1 to 10 scale. Inspector A, 20 ratings: median 7, quartiles about 5.75 and 8.25, ratings from 2 to 10. Inspector B, 18 ratings: median 7, quartiles 6 and 8, ratings from 3 to 10. Inspector A's box and whiskers are somewhat longer. No outliers are shown." width="576" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Side-by-side boxplots of ratings (1–10). Inspector A (<span class="math inline">\(n = 20\)</span>): median 7, quartiles about 5.75 and 8.25, ratings from 2 to 10. Inspector B (<span class="math inline">\(n = 18\)</span>): median 7, quartiles 6 and 8, ratings from 3 to 10. Inspector A’s box and whiskers are somewhat longer than Inspector B’s; no outliers are shown. The ratings are listed in the code below.</p>
 <p>Is there a significant difference in the variability of their ratings? Use <span class="math inline">\(\alpha = 0.10\)</span>.</p>
 <ol style="list-style-type: lower-alpha">
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.</li>
@@ -4885,7 +4903,7 @@ Question 34
 <div class="webr-exercise-header">
 Exercise
 </div>
-<textarea class="webr-editor" rows="10">inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 11)
+<textarea class="webr-editor" rows="10">inspector_a <- c(2, 3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10)
 inspector_b <- c(3, 4, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8,  9,  9, 10)
 
 # (b) F-test for equality of variances (two-sided)
@@ -4927,28 +4945,28 @@ result$p.value     # p-value</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="hypothesis-tests.html#cb120-1" tabindex="-1"></a>inspector_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">11</span>)</span>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="hypothesis-tests.html#cb120-1" tabindex="-1"></a>inspector_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">10</span>)</span>
 <span id="cb120-2"><a href="hypothesis-tests.html#cb120-2" tabindex="-1"></a>inspector_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>,  <span class="dv">9</span>,  <span class="dv">9</span>, <span class="dv">10</span>)</span>
 <span id="cb120-3"><a href="hypothesis-tests.html#cb120-3" tabindex="-1"></a></span>
 <span id="cb120-4"><a href="hypothesis-tests.html#cb120-4" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">var.test</span>(inspector_a, inspector_b, <span class="at">alternative =</span> <span class="st">&quot;two.sided&quot;</span>)</span>
 <span id="cb120-5"><a href="hypothesis-tests.html#cb120-5" tabindex="-1"></a>result</span>
-<span id="cb120-6"><a href="hypothesis-tests.html#cb120-6" tabindex="-1"></a><span class="co"># F = 1.6752, num df = 19, denom df = 17, p-value = 0.2899</span></span>
+<span id="cb120-6"><a href="hypothesis-tests.html#cb120-6" tabindex="-1"></a><span class="co"># F = 1.5606, num df = 19, denom df = 17, p-value = 0.361</span></span>
 <span id="cb120-7"><a href="hypothesis-tests.html#cb120-7" tabindex="-1"></a></span>
-<span id="cb120-8"><a href="hypothesis-tests.html#cb120-8" tabindex="-1"></a>result<span class="sc">$</span>statistic   <span class="co"># 1.6752</span></span>
+<span id="cb120-8"><a href="hypothesis-tests.html#cb120-8" tabindex="-1"></a>result<span class="sc">$</span>statistic   <span class="co"># 1.5606</span></span>
 <span id="cb120-9"><a href="hypothesis-tests.html#cb120-9" tabindex="-1"></a>result<span class="sc">$</span>parameter   <span class="co"># num df = 19, denom df = 17</span></span>
-<span id="cb120-10"><a href="hypothesis-tests.html#cb120-10" tabindex="-1"></a>result<span class="sc">$</span>p.value     <span class="co"># 0.2899</span></span></code></pre></div>
+<span id="cb120-10"><a href="hypothesis-tests.html#cb120-10" tabindex="-1"></a>result<span class="sc">$</span>p.value     <span class="co"># 0.361</span></span></code></pre></div>
 <p><strong>1. Level of significance.</strong> <span class="math inline">\(\alpha = 0.10\)</span></p>
 <p><strong>2. Null and alternative hypotheses.</strong>
 <span class="math display">\[H_0: \sigma_A^2 = \sigma_B^2 \qquad H_a: \sigma_A^2 \ne \sigma_B^2\]</span></p>
 <p><strong>3. Test statistic.</strong></p>
-<p>From the data: <span class="math inline">\(s_A^2 \approx 5.568\)</span> (<span class="math inline">\(n_A = 20\)</span>), <span class="math inline">\(s_B^2 \approx 3.324\)</span> (<span class="math inline">\(n_B = 18\)</span>).</p>
+<p>From the data: <span class="math inline">\(s_A^2 \approx 5.187\)</span> (<span class="math inline">\(n_A = 20\)</span>), <span class="math inline">\(s_B^2 \approx 3.324\)</span> (<span class="math inline">\(n_B = 18\)</span>).</p>
 <p>Since <span class="math inline">\(s_A^2 &gt; s_B^2\)</span>, place <span class="math inline">\(s_A^2\)</span> in the numerator:
-<span class="math display">\[F^* = \frac{s_A^2}{s_B^2} = \frac{5.568}{3.324} \approx 1.675\]</span></p>
+<span class="math display">\[F^* = \frac{s_A^2}{s_B^2} = \frac{5.187}{3.324} \approx 1.561\]</span></p>
 <p>Reference distribution: <span class="math inline">\(F_{19,\,17}\)</span>.</p>
 <p><strong>4. P-value.</strong> For <span class="math inline">\(H_a: \sigma_A^2 \ne \sigma_B^2\)</span> (two-tailed):
-<span class="math display">\[\text{p-value} = 2 \times P(F_{19,17} &gt; 1.675) \approx 0.290\]</span></p>
+<span class="math display">\[\text{p-value} = 2 \times P(F_{19,17} &gt; 1.561) \approx 0.361\]</span></p>
 <p><strong>5. Conclusion.</strong></p>
-<p>Since p-value <span class="math inline">\(\approx 0.290 &gt; \alpha = 0.10\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is insufficient evidence to conclude that the two inspectors differ in the variability of their ratings.</p>
+<p>Since p-value <span class="math inline">\(\approx 0.361 &gt; \alpha = 0.10\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is insufficient evidence to conclude that the two inspectors differ in the variability of their ratings.</p>
 </div>
 </details>
 <hr />
@@ -4986,9 +5004,9 @@ Question 35
 <p><strong>(b)</strong> <span class="math inline">\(df_A = 9\)</span>, <span class="math inline">\(df_B = 12\)</span>.</p>
 <p><span class="math display">\[F^* = \frac{s_A^2}{s_B^2} = \frac{0.12^2}{0.31^2} = \frac{0.0144}{0.0961} \approx 0.1498\]</span></p>
 <p>By symmetry of the <span class="math inline">\(F\)</span> distribution:
-<span class="math display">\[\text{p-value} = P(F_{9,12} &lt; 0.1498) = P\!\left(F_{12,9} &gt; \frac{1}{0.1498}\right) = P(F_{12,9} &gt; 6.676)\]</span></p>
+<span class="math display">\[\text{p-value} = P(F_{9,12} &lt; 0.1498) = P\!\left(F_{12,9} &gt; \frac{1}{F^*}\right) = P\!\left(F_{12,9} &gt; \frac{0.31^2}{0.12^2}\right) = P(F_{12,9} &gt; 6.674)\]</span></p>
 <p><a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a></p>
-<p>Since <span class="math inline">\(F_{0.01}(12,9) \approx 4.39\)</span> and <span class="math inline">\(6.676 &gt; 4.39\)</span>, the p-value <span class="math inline">\(&lt; 0.01\)</span>.</p>
+<p>Since <span class="math inline">\(F_{0.01}(12,9) \approx 5.11\)</span> (<code>qf(0.99, 12, 9)</code>) and <span class="math inline">\(6.674 &gt; 5.11\)</span>, the p-value <span class="math inline">\(&lt; 0.01\)</span>. Computed directly, p-value <span class="math inline">\(= P(F_{9,12} &lt; 0.1498) \approx 0.0039\)</span> (<code>pf(0.12^2 / 0.31^2, 9, 12)</code>).</p>
 <p><strong>(c)</strong> Since p-value <span class="math inline">\(&lt; 0.01 &lt; \alpha = 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is sufficient evidence to conclude that Machine A produces components with significantly smaller dimensional variability than Machine B.</p>
 </div>
 </details>
@@ -5086,7 +5104,8 @@ Question 36
 Question 37
 </div>
 <p>Seven university students complete a self-reported anxiety questionnaire (scored 0–50; higher = more anxious) before and after a six-week mindfulness course. The plot below shows each student’s anxiety score before and after the program.</p>
-<p><img src="Book_files/figure-html/ch6-q37-line-1.png" width="528" style="display: block; margin: auto;" /></p>
+<p><img src="Book_files/figure-html/ch6-q37-line-1.png" alt="Paired line plot of anxiety scores before and after the course for 7 students, one line per student. Before to after: S1 34 to 26, S2 41 to 29, S3 28 to 23, S4 37 to 28, S5 22 to 19, S6 45 to 34, S7 31 to 24. Every line slopes downward." width="528" style="display: block; margin: auto;" /></p>
+<p><em>Figure description:</em> Paired line plot of anxiety scores (0–50) for <span class="math inline">\(n = 7\)</span> students, with one line joining each student’s Before and After scores. Before → After: S1 34 → 26, S2 41 → 29, S3 28 → 23, S4 37 → 28, S5 22 → 19, S6 45 → 34, S7 31 → 24. Every student’s score is lower after the course.</p>
 <p>Test whether anxiety scores decreased after the course, at <span class="math inline">\(\alpha = 0.05\)</span>. Define <span class="math inline">\(d_i = \text{After}_i - \text{Before}_i\)</span>.</p>
 <p>You may use the Distribution Calculator in Section 4.1.5 to find the required tail probability.</p>
 <ol style="list-style-type: lower-alpha">
@@ -5384,9 +5403,9 @@ Question 40
 <p>The Fold Rule suggests the population variances may be approximately equal.</p>
 <p><strong>(b)</strong> <span class="math inline">\(H_0: \sigma_1^2 = \sigma_2^2\)</span> vs. <span class="math inline">\(H_a: \sigma_1^2 \ne \sigma_2^2\)</span>. Place <span class="math inline">\(s_2^2\)</span> (larger) in the numerator:
 <span class="math display">\[F^* = \frac{s_2^2}{s_1^2} = \frac{7.2^2}{5.8^2} = \frac{51.84}{33.64} \approx 1.541, \quad df_1 = 17,\ df_2 = 19\]</span></p>
-<p><span class="math display">\[\text{p-value} = 2 \times P(F_{17,19} &gt; 1.541) \approx 2(0.204) = 0.408\]</span>
+<p><span class="math display">\[\text{p-value} = 2 \times P(F_{17,19} &gt; 1.541) \approx 2(0.181) = 0.362\]</span>
 <a href="foundations-of-inference.html#distribution-calculator" target="_blank" style="font-size:0.85em; color:#2c7bb6;">🔢 Distribution Calculator</a></p>
-<p>Since p-value <span class="math inline">\(\approx 0.408 &gt; \alpha = 0.10\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. Equal variances are supported; proceed with the pooled <span class="math inline">\(t\)</span>-test.</p>
+<p>Since p-value <span class="math inline">\(\approx 0.362 &gt; \alpha = 0.10\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is insufficient evidence to conclude that the population variances differ. This does not prove that the variances are equal; under the exercise’s procedure, we proceed with the pooled <span class="math inline">\(t\)</span>-test, which assumes equal population variances. (If that assumption is doubtful, Welch’s <span class="math inline">\(t\)</span>-test is the alternative.)</p>
 <p><strong>Part 2 — Pooled t-test</strong></p>
 <p><strong>(c)</strong>
 <span class="math display">\[s_p^2 = \frac{(19)(5.8^2)+(17)(7.2^2)}{20+18-2} = \frac{(19)(33.64)+(17)(51.84)}{36} = \frac{639.16+881.28}{36} = \frac{1520.44}{36} \approx 42.235\]</span></p>
@@ -5411,11 +5430,12 @@ Question 41
 <span id="cb121-2"><a href="hypothesis-tests.html#cb121-2" tabindex="-1"></a><span class="fu">qqnorm</span>(repair)</span>
 <span id="cb121-3"><a href="hypothesis-tests.html#cb121-3" tabindex="-1"></a><span class="fu">qqline</span>(repair)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch6-q41-qq"></span>
-<img src="Book_files/figure-html/ch6-q41-qq-1.png" alt="Normal Q-Q plot of the 8 repair times." width="432" />
+<img src="Book_files/figure-html/ch6-q41-qq-1.png" alt="Normal Q-Q plot of 8 repair times in hours (1.2, 1.5, 1.8, 2.0, 2.2, 2.5, 3.8 and 6.5) against theoretical normal quantiles, with a straight reference line. The six smallest values lie close to the line. The value 3.8 lies somewhat above the line, and the largest value, 6.5, lies far above it, about 3 hours above the line." width="432" />
 <p class="caption">
 Figure 6.12: Normal Q-Q plot of the 8 repair times.
 </p>
 </div>
+<p><em>Figure description:</em> Normal Q-Q plot of the 8 repair times, sorted 1.2, 1.5, 1.8, 2.0, 2.2, 2.5, 3.8 and 6.5 hours, plotted against theoretical normal quantiles with a straight reference line. The six smallest values lie close to the line. The value 3.8 lies somewhat above the line, and the largest value, 6.5, lies far above it (about 3 hours above the line).</p>
 <ol style="list-style-type: lower-alpha">
 <li>Based on the Q-Q plot above, does the normality assumption appear reasonable for this sample? Describe any skewness, heavy tails, or outliers you observe.</li>
 <li>Given the small sample size (<span class="math inline">\(n = 8\)</span>) and the pattern in (a), is a one-sample <span class="math inline">\(t\)</span>-procedure appropriate for testing <span class="math inline">\(H_0: \mu = 2.0\)</span> vs. <span class="math inline">\(H_a: \mu &gt; 2.0\)</span>? Justify your answer using <strong>both</strong> the sample size and the Q-Q plot.</li>
@@ -5454,11 +5474,12 @@ Question 42
 <div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="hypothesis-tests.html#cb122-1" tabindex="-1"></a><span class="fu">qqnorm</span>(ws1); <span class="fu">qqline</span>(ws1)</span>
 <span id="cb122-2"><a href="hypothesis-tests.html#cb122-2" tabindex="-1"></a><span class="fu">qqnorm</span>(ws2); <span class="fu">qqline</span>(ws2)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch6-q42-qq"></span>
-<img src="Book_files/figure-html/ch6-q42-qq-1.png" alt="Normal Q-Q plots for Workstation 1 (left) and Workstation 2 (right)." width="816" />
+<img src="Book_files/figure-html/ch6-q42-qq-1.png" alt="Two normal Q-Q plots side by side, each with a straight reference line. Left, Workstation 1, 7 times from 11.8 to 12.5 minutes: all seven points lie on or very close to the line. Right, Workstation 2, 6 times: the five values from 12.7 to 13.5 minutes lie close to the line, and the largest value, 21.4 minutes, lies far above the line and far from the other points." width="816" />
 <p class="caption">
 Figure 6.13: Normal Q-Q plots for Workstation 1 (left) and Workstation 2 (right).
 </p>
 </div>
+<p><em>Figure description:</em> Two normal Q-Q plots, each with a straight reference line. Left, Workstation 1 (7 times, 11.8 to 12.5 minutes): all seven points lie on or very close to the line. Right, Workstation 2 (6 times): the five values from 12.7 to 13.5 minutes lie close to the line, and the largest value, 21.4 minutes, lies far above the line (about 7.8 minutes above it) and far from the other points.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Assess normality separately for each workstation using its Q-Q plot. Does either sample show a clear departure from normality? If so, what kind?</li>
 <li>Compare the shapes of the two Q-Q plots. What is different about them?</li>
@@ -5499,11 +5520,12 @@ Question 43
 <div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="hypothesis-tests.html#cb123-1" tabindex="-1"></a><span class="fu">qqnorm</span>(sectionA); <span class="fu">qqline</span>(sectionA)</span>
 <span id="cb123-2"><a href="hypothesis-tests.html#cb123-2" tabindex="-1"></a><span class="fu">qqnorm</span>(sectionB); <span class="fu">qqline</span>(sectionB)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch6-q43-qq"></span>
-<img src="Book_files/figure-html/ch6-q43-qq-1.png" alt="Normal Q-Q plots for Section A (left) and Section B (right)." width="816" />
+<img src="Book_files/figure-html/ch6-q43-qq-1.png" alt="Two normal Q-Q plots side by side, each with a straight reference line. Left, Section A, 8 scores sorted 61, 74, 82, 88, 90, 91, 92 and 94: the two lowest scores lie below the line, 61 far below; 82 is on the line; 88, 90 and 91 lie above it; 92 is close to the line and 94 lies below it. Right, Section B, 7 scores from 75 to 83: all points lie close to the line." width="816" />
 <p class="caption">
 Figure 6.14: Normal Q-Q plots for Section A (left) and Section B (right).
 </p>
 </div>
+<p><em>Figure description:</em> Two normal Q-Q plots, each with a straight reference line. Left, Section A (8 scores, sorted 61, 74, 82, 88, 90, 91, 92, 94): the two lowest scores lie below the line, 61 far below it (about 13 points); 82 is on the line; 88, 90 and 91 lie above it; 92 is close to the line and 94 lies below it. Right, Section B (7 scores, 75 to 83): all points lie close to the line.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Identify which section’s Q-Q plot shows evidence of negative skew, and describe the specific evidence visible in the plot.</li>
 <li>Explain why the pattern you identified in (a) represents gradual left skew rather than a single isolated outlier.</li>
@@ -5544,7 +5566,7 @@ Figure 6.14: Normal Q-Q plots for Section A (left) and Section B (right).
 <div class="exercise-label">
 Question 44
 </div>
-<p>A researcher studies whether a new low-sodium diet lowers LDL cholesterol (mg/dL). Eight sets of identical twins are recruited; within each pair, one twin is randomly assigned to follow the new diet for 8 weeks while the other twin (the matched control) continues their usual diet. This matched-twin design controls for genetic and household differences between pairs, so each <strong>twin pair</strong> — not each individual twin — is the observational unit. LDL cholesterol is measured for both twins at the end of the study:</p>
+<p>A researcher studies whether a new low-sodium diet lowers LDL cholesterol (mg/dL). Eight sets of identical twins are recruited; within each pair, one twin is randomly assigned to follow the new diet for 8 weeks while the other twin (the matched control) continues their usual diet. This matched-twin design controls for genetic and household differences between pairs. The diet is assigned to, and LDL is measured on, <strong>individual twins</strong>, so each twin is an experimental unit; each <strong>twin pair</strong> is a matched pair (block), and the paired analysis uses one Diet − Control difference per pair. LDL cholesterol is measured for both twins at the end of the study:</p>
 <table>
 <thead>
 <tr class="header">
@@ -5597,7 +5619,7 @@ Question 44
 </tbody>
 </table>
 <ol style="list-style-type: lower-alpha">
-<li>Explain why this is a <strong>paired</strong> study, and identify the observational unit.</li>
+<li>Explain why this is a <strong>paired</strong> study. Identify the experimental unit, the role of the twin pair, and what the paired analysis is based on.</li>
 <li>Define the paired differences as <span class="math inline">\(d_i = \text{Diet twin}_i - \text{Control twin}_i\)</span>, and calculate all eight differences.</li>
 </ol>
 <p>The normal Q-Q plot of these eight differences is shown below.</p>
@@ -5605,14 +5627,15 @@ Question 44
 <span id="cb124-2"><a href="hypothesis-tests.html#cb124-2" tabindex="-1"></a><span class="fu">qqnorm</span>(d)</span>
 <span id="cb124-3"><a href="hypothesis-tests.html#cb124-3" tabindex="-1"></a><span class="fu">qqline</span>(d)</span></code></pre></div>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch6-q44-qq"></span>
-<img src="Book_files/figure-html/ch6-q44-qq-1.png" alt="Normal Q-Q plot of the paired differences (Diet twin minus Control twin, mg/dL)." width="432" />
+<img src="Book_files/figure-html/ch6-q44-qq-1.png" alt="Normal Q-Q plot of the 8 paired differences in mg/dL, sorted -28, -20, -14, -9, -8, -7, -7 and -6, with a straight reference line. The lowest value, -28, lies well below the line and -20 lies below it; -14 is on the line; -9, -8 and the first -7 lie above the line; the second -7 lies slightly below it and the highest value, -6, lies below it." width="432" />
 <p class="caption">
 Figure 6.15: Normal Q-Q plot of the paired differences (Diet twin minus Control twin, mg/dL).
 </p>
 </div>
+<p><em>Figure description:</em> Normal Q-Q plot of the 8 paired differences, sorted <span class="math inline">\(-28, -20, -14, -9, -8, -7, -7, -6\)</span> mg/dL, with a straight reference line. The lowest value, <span class="math inline">\(-28\)</span>, lies well below the line (about 8 mg/dL) and <span class="math inline">\(-20\)</span> lies below it; <span class="math inline">\(-14\)</span> is on the line; <span class="math inline">\(-9\)</span>, <span class="math inline">\(-8\)</span> and the first <span class="math inline">\(-7\)</span> lie above the line; the second <span class="math inline">\(-7\)</span> lies slightly below it and the highest value, <span class="math inline">\(-6\)</span>, lies below it (about 4 mg/dL).</p>
 <ol start="3" style="list-style-type: lower-alpha">
 <li>Examine the Q-Q plot of the differences above and describe the pattern. Does it show evidence of negative (left) skew?</li>
-<li>Explain why the pattern you described in (c) represents systematic negative skew rather than a single isolated outlier.</li>
+<li>Explain what features of the Q-Q plot support your interpretation in (c), and discuss whether the departure appears more consistent with skewness, with one or two unusually negative observations, or both.</li>
 <li>Does the normality condition needed for a paired <span class="math inline">\(t\)</span>-procedure appear reasonable here?</li>
 <li>Evaluate whether a paired <span class="math inline">\(t\)</span>-procedure would be trustworthy given the small sample size and the observed Q-Q plot.</li>
 <li>Explain why normality must be checked for the differences <span class="math inline">\(d_i\)</span>, rather than by examining separate Q-Q plots of the Control-twin and Diet-twin measurements.</li>
@@ -5637,13 +5660,13 @@ Figure 6.15: Normal Q-Q plot of the paired differences (Diet twin minus Control 
 ✅ Answer
 </summary>
 <div class="content">
-<p><strong>(a)</strong> This is a paired study because each twin pair shares genetic background and upbringing, so the diet-twin and control-twin measurements within a pair are linked rather than independent — differences between the twins are more likely attributable to the diet itself rather than to unrelated genetic or environmental variation. The observational unit is the <strong>twin pair</strong>, not the individual twin.</p>
+<p><strong>(a)</strong> This is a paired study because each twin pair shares genetic background and upbringing, so the diet-twin and control-twin measurements within a pair are linked rather than independent — differences between the twins are more likely attributable to the diet itself rather than to unrelated genetic or environmental variation. Each <strong>individual twin</strong> is an experimental unit: the diet is randomly assigned to one twin, and LDL is measured on each twin. Each <strong>twin pair</strong> is a matched pair (block). The paired analysis is based on the eight within-pair differences — one Diet − Control difference per pair.</p>
 <p><strong>(b)</strong> With <span class="math inline">\(d_i = \text{Diet twin}_i - \text{Control twin}_i\)</span>:</p>
 <p><span class="math display">\[d_i:\quad 134-140=-6,\ \ 128-135=-7,\ \ 143-150=-7,\ \ 137-145=-8,\]</span>
 <span class="math display">\[129-138=-9,\ \ 128-142=-14,\ \ 128-148=-20,\ \ 108-136=-28\]</span></p>
 <p>So the eight differences are <span class="math inline">\(-6,\ -7,\ -7,\ -8,\ -9,\ -14,\ -20,\ -28\)</span> (mg/dL).</p>
-<p><strong>(c)</strong> The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, <span class="math inline">\(-28\)</span> and <span class="math inline">\(-20\)</span>, sit below the reference line (<span class="math inline">\(-28\)</span> strongly so), while <span class="math inline">\(-14\)</span> lies approximately near the line rather than clearly below it. The middle differences (<span class="math inline">\(-9\)</span>, <span class="math inline">\(-8\)</span>, <span class="math inline">\(-7\)</span>) sit above the line, and the two least negative differences (<span class="math inline">\(-7\)</span> and <span class="math inline">\(-6\)</span>) curve back down toward the line at the top. This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only <span class="math inline">\(n=8\)</span> pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.</p>
-<p><strong>(d)</strong> The lower-tail departure involves more than a single value. Looking at the three most negative differences in order — <span class="math inline">\(-14\)</span>, <span class="math inline">\(-20\)</span>, and <span class="math inline">\(-28\)</span> — the gaps between them widen steadily (<span class="math inline">\(-14\)</span> to <span class="math inline">\(-20\)</span> is a gap of 6; <span class="math inline">\(-20\)</span> to <span class="math inline">\(-28\)</span> is a gap of 8), with <span class="math inline">\(-20\)</span> and <span class="math inline">\(-28\)</span> both sitting below the reference line and <span class="math inline">\(-28\)</span> considerably more so. A single isolated outlier would instead look like one value breaking sharply away while an otherwise tightly linear set of points remained close to the line. Here, the departure builds up gradually across multiple pairs and is reinforced by the compressed upper tail (<span class="math inline">\(-7\)</span> and <span class="math inline">\(-6\)</span> curving back toward the line rather than continuing to track it). This combination — long lower tail, short upper tail — is the signature of systematic negative skew, not one unusual pair.</p>
+<p><strong>(c)</strong> The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, <span class="math inline">\(-28\)</span> and <span class="math inline">\(-20\)</span>, sit below the reference line (<span class="math inline">\(-28\)</span> strongly so), while <span class="math inline">\(-14\)</span> lies approximately near the line rather than clearly below it. The middle differences (<span class="math inline">\(-9\)</span>, <span class="math inline">\(-8\)</span>, <span class="math inline">\(-7\)</span>) sit above the line, and the two least negative differences (<span class="math inline">\(-7\)</span> and <span class="math inline">\(-6\)</span>) bend back down and fall below the line at the top (<span class="math inline">\(-6\)</span> lies about 4 mg/dL below it). This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only <span class="math inline">\(n=8\)</span> pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.</p>
+<p><strong>(d)</strong> Several features point towards skewness. The lower-tail departure involves more than a single value: among the three most negative differences — <span class="math inline">\(-14\)</span>, <span class="math inline">\(-20\)</span>, and <span class="math inline">\(-28\)</span> — the gaps widen (<span class="math inline">\(-14\)</span> to <span class="math inline">\(-20\)</span> is a gap of 6; <span class="math inline">\(-20\)</span> to <span class="math inline">\(-28\)</span> is a gap of 8), with <span class="math inline">\(-20\)</span> and <span class="math inline">\(-28\)</span> both below the reference line and <span class="math inline">\(-28\)</span> considerably more so. The upper tail is also compressed (<span class="math inline">\(-7\)</span> and <span class="math inline">\(-6\)</span> bend back below the line rather than continuing to track it). A single isolated outlier would instead look like one value breaking sharply away while the other points stayed close to a straight line. On the other hand, most of the lower-tail departure comes from just two pairs (pairs 7 and 8, <span class="math inline">\(d = -20\)</span> and <span class="math inline">\(-28\)</span>), so the same plot could also be read as one or two unusually negative observations. With only <span class="math inline">\(n = 8\)</span> pairs, the plot cannot clearly separate these explanations: the pattern is more consistent with negative skew, possibly together with unusually negative values, than with random scatter, but neither reading is certain.</p>
 <p><strong>(e)</strong> The normality condition does <strong>not</strong> appear reasonable here: the systematic curvature described in (c) and (d) — long lower tail, compressed upper tail — is a structured pattern rather than random scatter around the line, though with only 8 pairs this diagnostic evidence is limited and should be interpreted cautiously.</p>
 <p><strong>(f)</strong> A paired <span class="math inline">\(t\)</span>-procedure would be <strong>questionable</strong> in this case. With only <span class="math inline">\(n = 8\)</span> pairs, the Central Limit Theorem offers little protection against non-normality, so the procedure’s validity depends heavily on the normality condition actually holding — and the Q-Q plot instead provides evidence of negative skew in the differences. Combining the small sample size with this visible departure means a paired <span class="math inline">\(t\)</span>-procedure applied here may not be trustworthy.</p>
 <p><strong>(g)</strong> A paired <span class="math inline">\(t\)</span>-procedure is algebraically a <strong>one-sample</strong> <span class="math inline">\(t\)</span>-procedure carried out on the single sample of differences <span class="math inline">\(d_1, \dots, d_n\)</span>, using <span class="math inline">\(\bar{d}\)</span> and <span class="math inline">\(s_d\)</span> as its inputs. The reference <span class="math inline">\(t\)</span>-distribution used by that procedure requires only that this one variable, <span class="math inline">\(d_i\)</span>, be approximately normal; it places no requirement on the individual shapes of the Control-twin and Diet-twin measurements. Indeed, the Control-twin and Diet-twin columns could each look reasonably normal on their own while their differences do not (or vice versa), so examining them separately would not diagnose the condition the paired procedure actually depends on.</p>
