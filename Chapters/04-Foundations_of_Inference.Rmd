@@ -1601,7 +1601,11 @@ hist(means5,   breaks = 30, main = "n = 5",   xlab = "Sample Mean", col = "#619C
 hist(means30,  breaks = 30, main = "n = 30",  xlab = "Sample Mean", col = "#00BA38")
 hist(means100, breaks = 30, main = "n = 100", xlab = "Sample Mean", col = "#F8766D")
 par(mfrow = c(1, 1))
+cat("Mean:", mean(means100), "  SD:", sd(means100))
+# Mean: 0.999756   SD: 0.1021252
 ```
+
+The last line prints the mean and standard deviation of the 1000 simulated sample means for $n = 100$: about 1.000 and 0.102. These agree closely with the theoretical values $E(\bar{X}) = 1$ and $\text{SD}(\bar{X}) = 1/\sqrt{100} = 0.1$; the small differences are simulation error.
 
 **(b)** At $n = 5$, the histogram of sample means is still visibly right-skewed (reflecting the skewed parent). At $n = 30$, the histogram becomes much more symmetric and roughly bell-shaped. At $n = 100$, the histogram is very close to a normal curve, centred near 1 (the true mean) with smaller spread.
 
@@ -1950,7 +1954,11 @@ Let $X \sim \chi^2_3$ and $Y \sim \chi^2_7$ be independent.
 
 **(a)** $X$ represents 3 squared standard normals; $Y$ represents 7 squared standard normals.
 
-**(b)** $W = X + Y$ is the sum of $3 + 7 = 10$ independent squared standard normals, so $W \sim \chi^2_{10}$.
+**(b)** Write $X = Z_1^2 + Z_2^2 + Z_3^2$ and $Y = Z_4^2 + Z_5^2 + \cdots + Z_{10}^2$, where $Z_1, Z_2, \ldots, Z_{10}$ are independent $N(0,1)$ variables. (The normals used for $Y$ can be taken independent of those used for $X$ because $X$ and $Y$ are independent.) Then
+
+$$W = X + Y = Z_1^2 + Z_2^2 + \cdots + Z_{10}^2,$$
+
+the sum of $3 + 7 = 10$ independent squared standard normals, so $W \sim \chi^2_{10}$.
 
 **(c)** $A + B \sim \chi^2_{4+4} = \chi^2_8$. Therefore:
 
@@ -1969,7 +1977,7 @@ matching the definition $T = Z/\sqrt{U/\nu}$ with $U = A + B \sim \chi^2_8$ and 
 
 A normally distributed variable $X$ is known to satisfy the following two properties:
 
-- Approximately 95% of values lie between 30 and 70.
+- Approximately 95% of values lie between 30 and 70, and this is the central 95% interval: about 2.5% of values lie below 30 and about 2.5% lie above 70.
 - The distribution is symmetric.
 
 (a) Find $\mu$.
@@ -1985,8 +1993,8 @@ A normally distributed variable $X$ is known to satisfy the following two proper
 <summary>💡 Hint</summary>
 <div class="content">
 
-- The mean is at the centre of the symmetric interval.
-- By the Empirical Rule, 95% of values lie within $\mu \pm 2\sigma$, so the half-width of the interval equals $2\sigma$.
+- The central 95% interval has 2.5% in each tail, so by symmetry the mean is at its centre.
+- By the Empirical Rule, approximately 95% of values lie within $\mu \pm 2\sigma$, so the half-width of the interval is approximately $2\sigma$.
 
 </div>
 </details>
@@ -1995,13 +2003,13 @@ A normally distributed variable $X$ is known to satisfy the following two proper
 <summary>✅ Answer</summary>
 <div class="content">
 
-**(a)** By symmetry, $\mu = (30 + 70)/2 = 50$.
+**(a)** The interval $[30,\, 70]$ is the central 95% interval, with 2.5% in each tail. Because the distribution is symmetric about $\mu$, $\mu$ is the midpoint: $\mu = (30 + 70)/2 = 50$.
 
-**(b)** The interval $[30,\, 70]$ covers 95% of the distribution, so it spans $\mu \pm 2\sigma$. The half-width is $70 - 50 = 20 = 2\sigma$, giving $\sigma = 10$.
+**(b)** By the Empirical Rule, the central 95% interval is approximately $\mu \pm 2\sigma$. The half-width is $70 - 50 = 20 \approx 2\sigma$, giving $\sigma \approx 10$.
 
-**(c)** $80 = \mu + 3\sigma = 50 + 30$. By the Empirical Rule, approximately 99.7% of values fall within $\pm 3\sigma$, leaving approximately 0.3% outside; by symmetry, approximately **0.15%** lie above 80.
+**(c)** Using the Empirical Rule estimate $\sigma \approx 10$ from (b), $80 \approx \mu + 3\sigma = 50 + 30$. By the Empirical Rule, approximately 99.7% of values fall within $\pm 3\sigma$, leaving approximately 0.3% outside; by symmetry, approximately **0.15%** lie above 80.
 
-**(d)** $z = (55 - 50)/10 = 0.5$.
+**(d)** Using $\mu = 50$ and the estimate $\sigma \approx 10$ from (b), $z \approx (55 - 50)/10 = 0.5$.
 
 </div>
 </details>
@@ -2364,7 +2372,7 @@ Let $X_1, X_2, \ldots$ be i.i.d. Bernoulli random variables with success probabi
 
 (a) By the WLLN, what value does $\bar{X}_n$ converge to in probability?
 
-(b) Use Chebyshev's Inequality to find the minimum $n$ such that:
+(b) Use Chebyshev's Inequality to find the smallest $n$ guaranteed by this Chebyshev bound to satisfy:
 
 $$P\!\left(|\bar{X}_n - 0.4| \geq 0.05\right) \leq 0.05$$
 
@@ -2397,7 +2405,7 @@ Setting $96/n \leq 0.05$:
 
 $$n \geq \frac{96}{0.05} = 1920$$
 
-The minimum required sample size is $n = 1920$.
+The smallest $n$ guaranteed by this Chebyshev bound is $n = 1920$. Because Chebyshev's Inequality holds for any distribution with finite variance, it is conservative: a smaller $n$ may already satisfy the inequality for this Bernoulli distribution, but Chebyshev's bound alone does not show that.
 
 **(c)** With $n = 1920$ respondents, Chebyshev's Inequality guarantees that the probability that the sample proportion $\bar{X}_n$ differs from the true proportion $p = 0.4$ by at least 0.05 is at most 5%.
 
