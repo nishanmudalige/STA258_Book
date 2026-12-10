@@ -1938,8 +1938,9 @@ $$E = 2.110 \times 1.8856 \approx 3.979$$
 $$(72 - 3.979,\ 72 + 3.979) = \mathbf{(68.02,\ 75.98) \text{ bpm}}$$
 
 **(b) 99% CI** ($t_{17,\,0.005} = 2.898$):
-$$E = 2.898 \times 1.8856 \approx 5.466$$
-$$(72 - 5.466,\ 72 + 5.466) = \mathbf{(66.53,\ 77.47) \text{ bpm}}$$
+$$E = 2.898 \times \dfrac{8}{\sqrt{18}} \approx 5.4645$$
+$$(72 - 5.4645,\ 72 + 5.4645) = (66.5355,\ 77.4645) \approx \mathbf{(66.54,\ 77.46) \text{ bpm}}$$
+Using the unrounded critical value $t_{17,\,0.005} = 2.89823$ gives $(66.53504,\ 77.46496)$, which also rounds to $(66.54,\ 77.46)$.
 
 **(c)** The 99% CI is wider because a higher confidence level requires a larger critical value $t^*$, which increases the margin of error.
 </div>
@@ -2687,7 +2688,7 @@ tstar</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - Use `length(x)` for $n$.
-- For a 95% two-sided interval, the upper tail probability is $1 - 0.05/2 = 0.975$.
+- For a 95% two-sided interval, the cumulative (left-tail) probability is $1 - 0.05/2 = 0.975$, so the upper-tail probability is $0.025$.
 - The degrees of freedom for a one-sample $t$-test is $n - 1$.
 </div>
 </details>
@@ -3230,7 +3231,7 @@ ceiling(n)</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - The sample size formula when $\sigma$ is known is $n = \left(\dfrac{z^* \cdot \sigma}{ME}\right)^2$.
-- For 95% confidence (two-sided), the upper tail probability is $1 - 0.05/2 = 0.975$, so use `qnorm(0.975)`.
+- For 95% confidence (two-sided), the cumulative (left-tail) probability is $1 - 0.05/2 = 0.975$ (upper-tail probability $0.025$), so use `qnorm(0.975)`.
 - Always round up with `ceiling()`.
 </div>
 </details>
@@ -3279,7 +3280,7 @@ ceiling(n)</textarea>
 <summary>💡 Hint</summary>
 <div class="content">
 - When $\sigma$ is unknown, substitute the pilot sample standard deviation $s$ into the formula: $n = \left(\dfrac{z^* \cdot s}{ME}\right)^2$.
-- For 90% confidence (two-sided), the upper tail probability is $1 - 0.10/2 = 0.95$, so use `qnorm(0.95)`.
+- For 90% confidence (two-sided), the cumulative (left-tail) probability is $1 - 0.10/2 = 0.95$ (upper-tail probability $0.05$), so use `qnorm(0.95)`.
 - Note: this is an approximation; strictly speaking the final CI would use a $t$-distribution, but $z$ is standard for the planning stage.
 </div>
 </details>
@@ -3603,7 +3604,10 @@ p_X + p_Y
 
 **(b)** Both groups have small sample sizes ($n_X = n_Y = 12$). Based on the Q--Q plots, does the normality assumption appear reasonable for each group? Is the Welch $t$-procedure appropriate?
 
-**(c)** Construct a **95% Welch $t$-CI** for $\mu_X - \mu_Y$. Do not assume equal variances.
+**(c)** Construct a **95% Welch $t$-CI** for $\mu_X - \mu_Y$. Do not assume equal variances. The braking distances (metres) are:
+
+- Car X: 34.2, 36.1, 33.8, 35.4, 34.9, 36.7, 33.5, 35.2, 34.6, 36.3, 33.9, 35.8
+- Car Y: 31.5, 38.4, 29.8, 40.2, 33.1, 37.6, 30.4, 39.7, 32.8, 38.1, 31.2, 40.5
 </div>
 
 <details data-type="hint">
@@ -3621,7 +3625,7 @@ p_X + p_Y
 <div class="content">
 **(a)** Car X has a very compact box (low variance, $s_X \approx 1.06$ m), while Car Y's box is much taller (high variance, $s_Y \approx 4.15$ m), suggesting Car Y's braking distance is far less consistent.
 
-**(b)** The Car X points fall very close to the reference line, supporting normality. The Car Y points show slightly more scatter around the line — consistent with its larger variance — but there is no strong curvature or clear outlier, so normality is still a reasonable working assumption for both small samples. Since neither group shows a serious departure from normality, the Welch $t$-procedure (which already does not assume equal variances) is **appropriate**.
+**(b)** The Car X points fall close to the reference line, so normality looks reasonable for Car X. The Car Y points do **not** follow the line as closely: they split into two clusters (six values from 29.8 to 33.1 and six from 37.6 to 40.5), leaving a visible gap in the middle of the plot, and at both ends the points bend toward the middle (the lowest point lies above the line and the highest point below it). There is no clear outlier, but with only 12 observations a Q--Q plot cannot confirm normality, and the Central Limit Theorem cannot be relied on either. We therefore treat normality as a **working assumption** for both groups and use the Welch $t$-procedure (which does not assume equal variances) in (c), keeping in mind that the result for Car Y should be interpreted with caution.
 
 **(c)**
 
@@ -3684,7 +3688,7 @@ c(xbar - tstar * s / sqrt(n), xbar + tstar * s / sqrt(n))</textarea>
 <details data-type="hint">
 <summary>💡 Hint</summary>
 <div class="content">
-- For a 95% two-sided CI, the upper tail probability is 0.975: `qt(0.975, df = n - 1)`.
+- For a 95% two-sided CI, the cumulative (left-tail) probability is 0.975 (upper-tail probability 0.025): `qt(0.975, df = n - 1)`.
 - The formula is $\bar{x} \pm t^* \cdot s/\sqrt{n}$.
 - With $n = 20$: $\bar{x} = 7.41$, $s \approx 0.565$, $t^*_{19} \approx 2.093$.
 </div>

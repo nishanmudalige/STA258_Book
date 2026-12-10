@@ -1253,7 +1253,7 @@ ggplot(df_groc, aes(x = "", y = spend)) +
 <summary>💡 Hint</summary>
 <div class="content">
 - Bottom of box = $Q_1$; top of box = $Q_3$; line inside = Median.
-- Each whisker tip is the most extreme value that is **not** an outlier. When there are outlier dots, the whisker tip is **not** the minimum or maximum of the data: the most extreme dot is.
+- Check the lower and upper sides separately. Each whisker tip is the most extreme value on its side that is **not** an outlier. If a side has outlier dots, the most extreme dot on that side (not the whisker tip) is the minimum or maximum; if a side has no outlier dots, the whisker tip on that side is the minimum or maximum.
 - Dots appearing beyond a whisker are observations flagged by the $1.5 \times \text{IQR}$ outlier rule.
 - The lower cutoff is $Q_1 - 1.5 \times \text{IQR}$ and the upper cutoff is $Q_3 + 1.5 \times \text{IQR}$. Values below the lower cutoff or above the upper cutoff are considered outliers.
 </div>
@@ -1991,7 +1991,7 @@ ggplot(df_q12, aes(x = "", y = score)) +
 <summary>💡 Hint</summary>
 <div class="content">
 - Dots that appear *beyond* the whiskers are flagged as outliers.
-- The whisker tips are the most extreme **non-outlier** values. When outlier dots are present, Min and Max are the most extreme dots, not the whisker tips.
+- Check the lower and upper sides separately. Each whisker tip is the most extreme **non-outlier** value on its side. If a side has outlier dots, the Min or Max on that side is the most extreme dot, not the whisker tip; if a side has no outlier dots, the whisker tip on that side is the Min or Max.
 - Read the scale on the y-axis carefully to estimate each summary value.
 </div>
 </details>
@@ -2024,9 +2024,8 @@ df_q13 <- data.frame(
                        times = c(length(secA), length(secB))))
 )
 ggplot(df_q13, aes(x = section, y = score, fill = section)) +
-  geom_boxplot(width = 0.4, alpha = 0.75, outlier.size = 2.5,
-               outlier.shape = 19, outlier.colour = "grey30") +
-  geom_jitter(width = 0.07, size = 1.8, alpha = 0.5, color = "grey30") +
+  geom_boxplot(width = 0.4, alpha = 0.75, outlier.shape = NA) +
+  geom_jitter(width = 0.07, height = 0, size = 1.8, alpha = 0.5, color = "grey30") +
   scale_fill_manual(values = c("Section A" = "#fd79a8", "Section B" = "#fdcb6e")) +
   scale_y_continuous(breaks = seq(20, 100, 10)) +
   labs(x = NULL, y = "Exam score (out of 100)",
@@ -2067,7 +2066,7 @@ ggplot(df_q13, aes(x = section, y = score, fill = section)) +
 
 <div class="exercise-box">
 <div class="exercise-label">Question 16</div>
-A researcher recorded the delivery times (in minutes) for a random sample of 80 orders from two restaurants near UTM: **Restaurant A** and **Restaurant B**.
+A researcher recorded the delivery times (in minutes) for a random sample of 80 orders from each of two restaurants near UTM, **Restaurant A** and **Restaurant B** (160 orders in total).
 
 Side-by-side boxplots and histograms of the delivery times are shown below. **The box spans $Q_1$ to $Q_3$; the line inside is the median; whiskers extend to the most extreme non-outlier values; dots beyond the whiskers are outliers. In the histograms, each bar covers a 5-minute interval and includes its right endpoint (for example, a delivery of exactly 40 minutes is counted in the 35–40 bar).**
 
@@ -2126,7 +2125,7 @@ ggplot(df14, aes(x = time, fill = restaurant)) +
 <div class="content">
 - **Variability** in a boxplot is shown by the height of the box (IQR) and the whisker span.
 - **Skewness**: a longer tail to the right → right-skewed; roughly bell-shaped → symmetric.
-- For (b)(ii), add the heights of the bars at or below 40 minutes and divide by the total count (80).
+- For (b)(ii), add the heights of the bars at or below 40 minutes and divide by that restaurant's total count (80 orders).
 </div>
 </details>
 
