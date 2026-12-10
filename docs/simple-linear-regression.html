@@ -584,7 +584,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.1.1" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#sec:LeastSquaresMethod"><i class="fa fa-check"></i><b>9.1.1</b> Least Squares Method</a></li>
 <li class="chapter" data-level="9.1.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#estimating-parameters-for-the-simple-linear-model"><i class="fa fa-check"></i><b>9.1.2</b> Estimating Parameters for the Simple Linear Model</a></li>
+<li class="chapter" data-level="9.1.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#measures-of-linear-relationship"><i class="fa fa-check"></i><b>9.1.3</b> Measures of Linear Relationship</a></li>
+<li class="chapter" data-level="9.1.4" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#sse-ssr-and-sst"><i class="fa fa-check"></i><b>9.1.4</b> SSE, SSR and SST</a></li>
 </ul></li>
+<li class="chapter" data-level="9.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#inference-for-simple-linear-regression"><i class="fa fa-check"></i><b>9.2</b> Inference for Simple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#estimating-variance-in-linear-regression"><i class="fa fa-check"></i><b>9.2.1</b> Estimating Variance in Linear Regression</a></li>
+<li class="chapter" data-level="9.2.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#confidence-intervals-and-hypothesis-tests"><i class="fa fa-check"></i><b>9.2.2</b> Confidence Intervals and Hypothesis Tests</a></li>
+<li class="chapter" data-level="9.2.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#anova-table-for-simple-linear-regression"><i class="fa fa-check"></i><b>9.2.3</b> ANOVA Table for Simple Linear Regression</a></li>
+<li class="chapter" data-level="9.2.4" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#residual-plots"><i class="fa fa-check"></i><b>9.2.4</b> Residual Plots</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#exercises-1"><i class="fa fa-check"></i><b>9.3</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html"><i class="fa fa-check"></i><b>10</b> Analysis of Categorical Data</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#multinomial-response-model"><i class="fa fa-check"></i><b>10.1</b> Multinomial Response Model</a></li>
+<li class="chapter" data-level="10.2" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#the-chi-square-test-for-goodness-of-fit"><i class="fa fa-check"></i><b>10.2</b> The Chi-square Test for Goodness of fit</a></li>
+<li class="chapter" data-level="10.3" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#sample-size-assumption"><i class="fa fa-check"></i><b>10.3</b> Sample Size Assumption</a></li>
+<li class="chapter" data-level="10.4" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#sec:ch10exercises"><i class="fa fa-check"></i><b>10.4</b> Exercises</a></li>
 </ul></li>
 </ul>
 
@@ -742,7 +759,7 @@ Figure 9.3: The distances between each observed <span class="math inline">\(y_i\
 \]</span></p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-114" class="example"><strong>Example 9.1  </strong></span>Suppose an appliance store conducts a 5-month experiment to determine
+<p><span id="exm:unlabeled-div-94" class="example"><strong>Example 9.1  </strong></span>Suppose an appliance store conducts a 5-month experiment to determine
 the effect of advertising on sales revenue. The results are shown in a
 table below. The relationship between sales revenue, <span class="math inline">\(y\)</span>, and
 advertising expenditure, <span class="math inline">\(x\)</span>, is hypothesized to follow a ﬁrst-order
@@ -812,6 +829,7 @@ plot(x, y,
 
 abline(linear.reg, col = &quot;red&quot;, lty = 2)</code></pre>
 </div>
+</div>
 <!-- By taking partial derivatives of the residual sum of squares with respect to $b_0$ and $b_1$ and setting them to zero, one obtains the classical normal equations.   -->
 <!-- Their solution yields the familiar closed‑form formulas -->
 <!-- \[ -->
@@ -821,7 +839,7 @@ abline(linear.reg, col = &quot;red&quot;, lty = 2)</code></pre>
 <!-- \] -->
 <!-- where $r$ is the sample correlation between $x$ and $y$, and $s_x$, $s_y$ denote their sample standard deviations. -->
 <div class="remark">
-<p><span id="unlabeled-div-94" class="remark"><em>Remark</em>. </span></p>
+<p><span id="unlabeled-div-95" class="remark"><em>Remark</em>. </span></p>
 <ul>
 <li><p>The distinction between explanatory and response variables is
 essential in Least Squares Method.</p></li>
@@ -832,7 +850,7 @@ in the values of <span class="math inline">\(y\)</span> that is explained by the
 </ul>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-95" class="example"><strong>Example 9.2  </strong></span>A tool die maker operates out of a small shop making specialized tools.
+<p><span id="exm:unlabeled-div-96" class="example"><strong>Example 9.2  </strong></span>A tool die maker operates out of a small shop making specialized tools.
 He is considering increasing the size of his business and needs to know
 more about his costs. One such cost is electricity, which he needs to
 operate his machines and lights. He keeps track of his daily electricity
@@ -952,6 +970,7 @@ sample, for each one-unit increase in the number of tools, the marginal
 increase in the electricity cost is <span class="math inline">\(\$ 2.25\)</span> per tool.</p>
 <p>The <span class="math inline">\(y\)</span>-intercept is approximately <span class="math inline">\(9.59\)</span>. This represents the estimated fixed daily electricity cost when no tools are produced (<span class="math inline">\(x = 0\)</span>). Thus, the model predicts an electricity cost of approximately <span class="math inline">\(\$9.59\)</span> per day even when production is zero.</p>
 </div>
+</div>
 <div id="measures-of-linear-relationship" class="section level3 hasAnchor" number="9.1.3">
 <h3><span class="header-section-number">9.1.3</span> Measures of Linear Relationship<a href="simple-linear-regression.html#measures-of-linear-relationship" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We begin be introducing a quantitaive measurement to
@@ -968,7 +987,7 @@ negative, meaning they move in opposite directions. The size (magnitude)
 of the covariance reflects how much the two variables vary together,
 based on the variances they share.</p>
 <div class="definition">
-<p><span id="def:unlabeled-div-96" class="definition"><strong>Definition 9.3  </strong></span>The sample covariance for 2 variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is:
+<p><span id="def:unlabeled-div-97" class="definition"><strong>Definition 9.3  </strong></span>The sample covariance for 2 variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is:
 <span class="math display">\[s_{xy} = \frac{1}{n-1} \cdot \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) = \frac{\sum_{i = 1}^{n}x_i \cdot y_i}{n -1} - \frac{n\bar{x}\bar{y}}{n-1}.\]</span>
 These are the two ways to compute covariance. Both will give you the
 same answer.</p>
@@ -1002,7 +1021,7 @@ decrease as the other increases. The degree of correlation is usually
 expressed with a correlation coefficient, which ranges from <span class="math inline">\(-1\)</span> to
 <span class="math inline">\(+1\)</span>.</p>
 <div class="definition">
-<p><span id="def:unlabeled-div-97" class="definition"><strong>Definition 9.4  </strong></span>The coefficient of correlation is given by:
+<p><span id="def:unlabeled-div-98" class="definition"><strong>Definition 9.4  </strong></span>The coefficient of correlation is given by:
 <span class="math display">\[r_{xy} = \frac{s_{xy}}{s_x \cdot s_y}.\]</span>
 where</p>
 <p><span class="math inline">\(r_{xy}\)</span> , is the sample correlation coefficient; <br>
@@ -1021,8 +1040,8 @@ variables.</p>
 strong positive correlation (See Figure <a href="simple-linear-regression.html#fig:examplePositiveCorr">9.4</a>).</li>
 </ul>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:examplePositiveCorr"></span>
-<div class="plotly html-widget html-fill-item" id="htmlwidget-1cdf55b3391749224c66" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-1cdf55b3391749224c66">{"x":{"visdat":{"17b416511e8cf":["function () ","plotlyVisDat"]},"cur_data":"17b416511e8cf","attrs":{"17b416511e8cf":{"x":{},"y":{},"mode":"markers","marker":{"color":"#619CFF","size":8},"name":"Data points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of Positive Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[4,4.2068965517241379,4.4137931034482758,4.6206896551724137,4.8275862068965516,5.0344827586206895,5.2413793103448274,5.4482758620689653,5.6551724137931032,5.8620689655172411,6.068965517241379,6.2758620689655178,6.4827586206896548,6.6896551724137936,6.8965517241379306,7.1034482758620694,7.3103448275862064,7.5172413793103452,7.7241379310344822,7.931034482758621,8.137931034482758,8.3448275862068968,8.5517241379310356,8.7586206896551726,8.9655172413793096,9.1724137931034484,9.3793103448275872,9.5862068965517242,9.7931034482758612,10],"y":[67.197621767238942,69.883595311204303,79.862507087986998,73.455990232984945,74.784369710287493,83.747738727519845,78.511477581670135,70.916073137312154,74.841597809497898,77.082034977086423,86.465236573404198,83.178379480114401,84.417650356418534,84.001689441794568,81.703552946919274,94.451807063325745,89.040976529077227,77.753121113403537,92.127469162990835,87.291215375153442,85.350536642479568,90.634263357742995,87.628598448118979,90.148647301820176,91.702389867650254,87.428602411805173,101.08548694661056,98.697900071941191,93.274832556319566,106.26907460534963],"mode":"markers","marker":{"color":"#619CFF","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-f9dd010914bb815deda0" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-f9dd010914bb815deda0">{"x":{"visdat":{"130a534b791cf":["function () ","plotlyVisDat"]},"cur_data":"130a534b791cf","attrs":{"130a534b791cf":{"x":{},"y":{},"mode":"markers","marker":{"color":"#619CFF","size":8},"name":"Data points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of Positive Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[4,4.2068965517241379,4.4137931034482758,4.6206896551724137,4.8275862068965516,5.0344827586206895,5.2413793103448274,5.4482758620689653,5.6551724137931032,5.8620689655172411,6.068965517241379,6.2758620689655178,6.4827586206896548,6.6896551724137936,6.8965517241379306,7.1034482758620694,7.3103448275862064,7.5172413793103452,7.7241379310344822,7.931034482758621,8.137931034482758,8.3448275862068968,8.5517241379310356,8.7586206896551726,8.9655172413793096,9.1724137931034484,9.3793103448275872,9.5862068965517242,9.7931034482758612,10],"y":[67.197621767238942,69.883595311204303,79.862507087986998,73.455990232984945,74.784369710287493,83.747738727519845,78.511477581670135,70.916073137312154,74.841597809497898,77.082034977086423,86.465236573404198,83.178379480114401,84.417650356418534,84.001689441794568,81.703552946919274,94.451807063325745,89.040976529077227,77.753121113403537,92.127469162990835,87.291215375153442,85.350536642479568,90.634263357742995,87.628598448118979,90.148647301820176,91.702389867650254,87.428602411805173,101.08548694661056,98.697900071941191,93.274832556319566,106.26907460534963],"mode":"markers","marker":{"color":"#619CFF","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p class="caption">
 Figure 9.4: An illustration of strong positive correlation (<span class="math inline">\(r_{xy} \approx +1\)</span>).
 </p>
@@ -1032,8 +1051,8 @@ Figure 9.4: An illustration of strong positive correlation (<span class="math in
 strong negative correlation. (See figure <a href="simple-linear-regression.html#fig:exampleNegaticeCorr">9.5</a>)</li>
 </ul>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:exampleNegaticeCorr"></span>
-<div class="plotly html-widget html-fill-item" id="htmlwidget-d50b25c171ae19dae2fa" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-d50b25c171ae19dae2fa">{"x":{"visdat":{"17b41cf0e229":["function () ","plotlyVisDat"]},"cur_data":"17b41cf0e229","attrs":{"17b41cf0e229":{"x":{},"y":{},"mode":"markers","marker":{"color":"#619CFF","size":8},"name":"Data Points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of Negative Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[40,42.068965517241381,44.137931034482762,46.206896551724142,48.275862068965516,50.344827586206897,52.413793103448278,54.482758620689658,56.551724137931032,58.620689655172413,60.689655172413794,62.758620689655174,64.827586206896555,66.896551724137936,68.965517241379317,71.034482758620697,73.103448275862064,75.172413793103459,77.241379310344826,79.310344827586206,81.379310344827587,83.448275862068968,85.517241379310349,87.58620689655173,89.65517241379311,91.724137931034477,93.793103448275872,95.862068965517238,97.931034482758633,100],"y":[2.3879048706895576,2.3310136824312124,2.5773666628298249,2.1782807827625268,2.0972861184607607,2.3293143672396699,2.0000779780399456,1.5824307910533766,1.6309221125481241,1.6167499589211847,1.892543632215165,1.665369358818066,1.6227074816081719,1.516981904013766,1.338831773049185,1.7651496176518777,1.4674946239477347,0.93695179803187023,1.4349140374555942,1.1663112836718046,1.0152488181246648,1.1547521245063574,0.96415394904822938,0.99595403760633883,0.99037676181476386,0.7528869017612918,1.2337338794871402,1.0738400911932022,0.79349937316099073,1.2507629842139854],"mode":"markers","marker":{"color":"#619CFF","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data Points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-aeb060757a5f2ea445fa" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-aeb060757a5f2ea445fa">{"x":{"visdat":{"130a585fff75":["function () ","plotlyVisDat"]},"cur_data":"130a585fff75","attrs":{"130a585fff75":{"x":{},"y":{},"mode":"markers","marker":{"color":"#619CFF","size":8},"name":"Data Points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of Negative Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[40,42.068965517241381,44.137931034482762,46.206896551724142,48.275862068965516,50.344827586206897,52.413793103448278,54.482758620689658,56.551724137931032,58.620689655172413,60.689655172413794,62.758620689655174,64.827586206896555,66.896551724137936,68.965517241379317,71.034482758620697,73.103448275862064,75.172413793103459,77.241379310344826,79.310344827586206,81.379310344827587,83.448275862068968,85.517241379310349,87.58620689655173,89.65517241379311,91.724137931034477,93.793103448275872,95.862068965517238,97.931034482758633,100],"y":[2.3879048706895576,2.3310136824312124,2.5773666628298249,2.1782807827625268,2.0972861184607607,2.3293143672396699,2.0000779780399456,1.5824307910533766,1.6309221125481241,1.6167499589211847,1.892543632215165,1.665369358818066,1.6227074816081719,1.516981904013766,1.338831773049185,1.7651496176518777,1.4674946239477347,0.93695179803187023,1.4349140374555942,1.1663112836718046,1.0152488181246648,1.1547521245063574,0.96415394904822938,0.99595403760633883,0.99037676181476386,0.7528869017612918,1.2337338794871402,1.0738400911932022,0.79349937316099073,1.2507629842139854],"mode":"markers","marker":{"color":"#619CFF","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data Points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p class="caption">
 Figure 9.5: An illustration of strong negative correlation (<span class="math inline">\(r_{xy} \approx -1\)</span>).
 </p>
@@ -1045,8 +1064,8 @@ correlation between the two random variables. Note that if
 but other relationship may exist (See Figure <a href="simple-linear-regression.html#fig:exampleNoCorr">9.6</a>).</li>
 </ul>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:exampleNoCorr"></span>
-<div class="plotly html-widget html-fill-item" id="htmlwidget-5c1c5bfe020f28d5b160" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-5c1c5bfe020f28d5b160">{"x":{"visdat":{"17b4165397c3c":["function () ","plotlyVisDat"]},"cur_data":"17b4165397c3c","attrs":{"17b4165397c3c":{"x":{},"y":{},"mode":"markers","marker":{"color":"rgba(0, 100, 255, 0.7)","size":8},"name":"Data points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of No Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[0,0.27586206896551724,0.55172413793103448,0.82758620689655171,1.103448275862069,1.3793103448275863,1.6551724137931034,1.9310344827586206,2.2068965517241379,2.4827586206896552,2.7586206896551726,3.0344827586206895,3.3103448275862069,3.5862068965517242,3.8620689655172411,4.1379310344827589,4.4137931034482758,4.6896551724137927,4.9655172413793105,5.2413793103448274,5.5172413793103452,5.7931034482758621,6.068965517241379,6.3448275862068968,6.6206896551724137,6.8965517241379306,7.1724137931034484,7.4482758620689653,7.7241379310344822,8],"y":[94.395243534477871,97.698225105167197,115.58708314149123,100.70508391424576,101.29287735160946,117.15064986883282,104.60916205989203,87.349387653934656,93.131471481064736,95.543380299000418,112.24081797439462,103.59813827057364,104.00771450594053,101.1068271594512,94.441588652459245,117.86913136803078,104.97850478229239,80.333828433703616,107.01355901563686,95.272085922720663,89.321762940131549,97.820250853417051,89.739955516927608,92.711087707088595,93.749607321507426,83.133066892575869,108.37787044494524,101.53373117836516,88.618630629880528,112.53814921069926],"mode":"markers","marker":{"color":"rgba(0, 100, 255, 0.7)","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-eb4d5fd224dc82a52d6e" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-eb4d5fd224dc82a52d6e">{"x":{"visdat":{"130a51bf92a53":["function () ","plotlyVisDat"]},"cur_data":"130a51bf92a53","attrs":{"130a51bf92a53":{"x":{},"y":{},"mode":"markers","marker":{"color":"rgba(0, 100, 255, 0.7)","size":8},"name":"Data points","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"Example of No Correlation","xaxis":{"domain":[0,1],"automargin":true,"title":"X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Y"},"legend":{"x":0.050000000000000003,"y":0.94999999999999996},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[0,0.27586206896551724,0.55172413793103448,0.82758620689655171,1.103448275862069,1.3793103448275863,1.6551724137931034,1.9310344827586206,2.2068965517241379,2.4827586206896552,2.7586206896551726,3.0344827586206895,3.3103448275862069,3.5862068965517242,3.8620689655172411,4.1379310344827589,4.4137931034482758,4.6896551724137927,4.9655172413793105,5.2413793103448274,5.5172413793103452,5.7931034482758621,6.068965517241379,6.3448275862068968,6.6206896551724137,6.8965517241379306,7.1724137931034484,7.4482758620689653,7.7241379310344822,8],"y":[94.395243534477871,97.698225105167197,115.58708314149123,100.70508391424576,101.29287735160946,117.15064986883282,104.60916205989203,87.349387653934656,93.131471481064736,95.543380299000418,112.24081797439462,103.59813827057364,104.00771450594053,101.1068271594512,94.441588652459245,117.86913136803078,104.97850478229239,80.333828433703616,107.01355901563686,95.272085922720663,89.321762940131549,97.820250853417051,89.739955516927608,92.711087707088595,93.749607321507426,83.133066892575869,108.37787044494524,101.53373117836516,88.618630629880528,112.53814921069926],"mode":"markers","marker":{"color":"rgba(0, 100, 255, 0.7)","size":8,"line":{"color":"rgba(31,119,180,1)"}},"name":"Data points","type":"scatter","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p class="caption">
 Figure 9.6: An illustration of no correlation (<span class="math inline">\(r_{xy} \approx 0\)</span>).
 </p>
@@ -1070,7 +1089,7 @@ causes decrease in <span class="math inline">\(y\)</span>.</p></li>
 <li><p><span class="math inline">\(cor(x,y) = cor(y,x)\)</span>.</p></li>
 </ul>
 <div class="example">
-<p><span id="exm:unlabeled-div-98" class="example"><strong>Example 9.3  </strong></span>Five observations taken for two variables follow.</p>
+<p><span id="exm:unlabeled-div-99" class="example"><strong>Example 9.3  </strong></span>Five observations taken for two variables follow.</p>
 <div class="smalltbl">
 <table>
 <thead>
@@ -1154,7 +1173,7 @@ and the total sum of square (SST) are components of a model which are
 related to the variation in the data.</p>
 <p><strong>SSE (Sum of Squared Error)</strong></p>
 <div class="definition">
-<p><span id="def:unlabeled-div-99" class="definition"><strong>Definition 9.5  </strong></span>For any simple linear regression model, the sum of square errors SSE
+<p><span id="def:unlabeled-div-100" class="definition"><strong>Definition 9.5  </strong></span>For any simple linear regression model, the sum of square errors SSE
 measures the distance between observed data and estimated data, which is
 given by:
 <span class="math display">\[
@@ -1175,7 +1194,7 @@ Figure 9.7: An illustration of <span class="math inline">\(y_i - \hat{y}_{i}\)</
 </div>
 <p><strong>SSR (Sum Square Regression)</strong></p>
 <div class="definition">
-<p><span id="def:unlabeled-div-100" class="definition"><strong>Definition 9.6  </strong></span>For any simple linear regression, the distance between the mean of
+<p><span id="def:unlabeled-div-101" class="definition"><strong>Definition 9.6  </strong></span>For any simple linear regression, the distance between the mean of
 dependent value and estimated dependent value is called sum square
 regression (SSR), which is given by
 <span class="math display">\[
@@ -1194,7 +1213,7 @@ Figure 9.8: An illustration of the deviations <span class="math inline">\(\hat{y
 </div>
 <p><strong>SST (Total Sum of Squares)</strong></p>
 <div class="definition">
-<p><span id="def:unlabeled-div-101" class="definition"><strong>Definition 9.7  </strong></span>For any simple linear regression model, SST (Total sum of squares)
+<p><span id="def:unlabeled-div-102" class="definition"><strong>Definition 9.7  </strong></span>For any simple linear regression model, SST (Total sum of squares)
 measures the sum over all squared differences between the observations
 and their overall mean <span class="math inline">\(\bar{y}\)</span> is given by:
 <span class="math display">\[
@@ -1230,13 +1249,14 @@ is important in simple linear regression, that is coefficient of
 determination. It is proportion of variability in <span class="math inline">\(y\)</span> which is explained
 by <span class="math inline">\(x\)</span>.</p>
 <div class="definition">
-<p><span id="def:unlabeled-div-102" class="definition"><strong>Definition 9.8  </strong></span>We define the coefficient of determination as the sum of squares due to
+<p><span id="def:unlabeled-div-103" class="definition"><strong>Definition 9.8  </strong></span>We define the coefficient of determination as the sum of squares due to
 the regression divided by the total sum of squares.
 <span class="math display">\[r^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST}.\]</span> The coefficient of
 determination can be interpreted as the proportion of the variation in
 <span class="math inline">\(Y\)</span> that is explained by the regression relationship of <span class="math inline">\(Y\)</span> with <span class="math inline">\(X\)</span> (or
 the proportion of the total corrected sum of squares explained by the
 regression). Note that: <span class="math inline">\(0 \leq r^2 \leq 1.\)</span></p>
+</div>
 </div>
 </div>
 <div id="inference-for-simple-linear-regression" class="section level2 hasAnchor" number="9.2">
@@ -1276,7 +1296,7 @@ mean of zero and a constant variance.</p>
 The reason is that we are estimating 2 unknown parameters in the model (both <span class="math inline">\(\beta_0\)</span> and
 <span class="math inline">\(\beta_1\)</span> are unknown) and since the calculation of <span class="math inline">\(s^2\)</span> uses estimates of both parameters, we lose 2 degrees of freedom.</p>
 <div class="remark">
-<p><span id="unlabeled-div-103" class="remark"><em>Remark</em>. </span>We can use <span class="math inline">\(s{x}, \, s{y}, \, \bar{x}, \, \bar{y}\)</span> and <span class="math inline">\(r\)</span> to calculate the least square estimators using</p>
+<p><span id="unlabeled-div-104" class="remark"><em>Remark</em>. </span>We can use <span class="math inline">\(s{x}, \, s{y}, \, \bar{x}, \, \bar{y}\)</span> and <span class="math inline">\(r\)</span> to calculate the least square estimators using</p>
 <p><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_1 &amp; = r \frac{s_y}{s_x} \\
@@ -1286,7 +1306,7 @@ The reason is that we are estimating 2 unknown parameters in the model (both <sp
 \]</span></p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-104" class="example"><strong>Example 9.4  </strong></span>Suppose an appliance store conducts a 5-month experiment to determine
+<p><span id="exm:unlabeled-div-105" class="example"><strong>Example 9.4  </strong></span>Suppose an appliance store conducts a 5-month experiment to determine
 the effect of advertising on sales revenue. The results are shown in a
 table below. The relationship between sales revenue, <span class="math inline">\(y\)</span>, and
 advertising expenditure, <span class="math inline">\(x\)</span>, is hypothesized to follow a first-order
@@ -1390,7 +1410,7 @@ sampling distribution of <span class="math inline">\(\hat{\beta}_1\)</span> (est
 \quad = \quad
 \hat{\beta}_1 \pm t_{(n-2, \, \alpha/2)} \cdot \frac{s}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}}\]</span></p>
 <div class="example">
-<p><span id="exm:unlabeled-div-105" class="example"><strong>Example 9.5  </strong></span>Revisit the example on advertising and sales and construct a 95%
+<p><span id="exm:unlabeled-div-106" class="example"><strong>Example 9.5  </strong></span>Revisit the example on advertising and sales and construct a 95%
 confidence interval on the slope. Provide an interpretation of the CI.</p>
 <p>From earlier: <span class="math display">\[\hat{y} = -0.1 + 0.7x\]</span></p>
 <div class="center">
@@ -1529,7 +1549,7 @@ freedom.</p>
 <span class="math display">\[\text{test stat} = \frac{\text{statistic} - \text{hypothesized value}}{\text{SE(statistic)}}\]</span></p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-106" class="example"><strong>Example 9.6  </strong></span>For the advertising example, perform a two-sided hypothesis test on the
+<p><span id="exm:unlabeled-div-107" class="example"><strong>Example 9.6  </strong></span>For the advertising example, perform a two-sided hypothesis test on the
 slope.</p>
 <p><strong>Hypotheses:</strong> <span class="math display">\[H_0\!: \beta_1 = 0
 \qquad
@@ -1571,7 +1591,7 @@ H_a : \beta_1 &lt; 0 &amp; \quad \text{is } P(T &lt; t).
 \end{aligned}\]</span></p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-107" class="example"><strong>Example 9.7  </strong></span><span class="math display">\[\alpha = 0.05\]</span></p>
+<p><span id="exm:unlabeled-div-108" class="example"><strong>Example 9.7  </strong></span><span class="math display">\[\alpha = 0.05\]</span></p>
 <ol style="list-style-type: decimal">
 <li><p><span class="math inline">\(H_0: \beta_1 = 0 \quad \text{vs} \quad H_a: \beta_1 &gt; 0\)</span></p></li>
 <li><p><span class="math inline">\(t^* = \displaystyle\frac{\hat{\beta}_1}{SE(\hat{\beta}_1)} = \displaystyle\frac{0.7}{0.1914} = 3.6572\)</span></p></li>
@@ -1739,7 +1759,7 @@ structured table format.</p>
 <p><strong>Reference distribution:</strong> <span class="math inline">\(F\)</span> with numerator df = <span class="math inline">\(p\)</span>, denominator df
 = <span class="math inline">\(n - p - 1\)</span></p>
 <div class="example">
-<p><span id="exm:unlabeled-div-108" class="example"><strong>Example 9.8  </strong></span>We fitted a simple linear regression model using:</p>
+<p><span id="exm:unlabeled-div-109" class="example"><strong>Example 9.8  </strong></span>We fitted a simple linear regression model using:</p>
 <div class="tcolorbox">
 <pre><code>x = c(1,2,3,4,5);
 y = c(1,1,2,2,4);
@@ -1776,7 +1796,7 @@ conclude that <span class="math inline">\(x\)</span> has a statistically signifi
 with <span class="math inline">\(y\)</span>.</p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-109" class="example"><strong>Example 9.9  </strong></span>We consider data on apartments near UTM, with price (in thousands of
+<p><span id="exm:unlabeled-div-110" class="example"><strong>Example 9.9  </strong></span>We consider data on apartments near UTM, with price (in thousands of
 dollars), area (in 100 square feet), and number of beds and baths.</p>
 <div class="center">
 <table>
@@ -2293,7 +2313,7 @@ F-statistic: 10.78 on 1 and 7 DF,  p-value: 0.01341</code></pre>
 </div>
 </div>
 <div class="definition">
-<p><span id="def:unlabeled-div-110" class="definition"><strong>Definition 9.9  </strong></span></p>
+<p><span id="def:unlabeled-div-111" class="definition"><strong>Definition 9.9  </strong></span></p>
 <ul>
 <li><p><strong>Interpolation</strong> is calculating predicted values of <span class="math inline">\(y\)</span> using our
 linear model while working within the range of <span class="math inline">\(x\)</span> in which data was
@@ -2413,16 +2433,37 @@ Question 1
 </summary>
 <div class="content">
 <p><strong>(a)</strong>
-<span class="math display">\[\bar{x} = \frac{\sum x_i}{n} = \frac{200+250+300+350+400+450}{6} = \frac{1950}{6} = 325\]</span>
-<span class="math display">\[\bar{y} = \frac{\sum y_i}{n} = \frac{2.1+2.8+3.4+3.9+4.5+5.0}{6} = \frac{21.7}{6} \approx 3.617\]</span>
-<span class="math display">\[S_{xx} = \sum x_i^2 - n\bar{x}^2 = (200^2+250^2+300^2+350^2+400^2+450^2) - 6(325)^2 = 677{,}500 - 633{,}750 = 43{,}750\]</span>
-<span class="math display">\[S_{xy} = \sum x_i y_i - n\bar{x}\bar{y} = (420+700+1020+1365+1800+2250) - 6(325)(3.617) = 7{,}555 - 7{,}052.5 = 502.5\]</span></p>
+<span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{\sum x_i}{n} = \frac{200+250+300+350+400+450}{6} \\
+&amp;= \frac{1950}{6} = 325 \\[4pt]
+\bar{y} &amp;= \frac{\sum y_i}{n} = \frac{2.1+2.8+3.4+3.9+4.5+5.0}{6} \\
+&amp;= \frac{21.7}{6} \approx 3.617
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum x_i^2 - n\bar{x}^2 \\
+&amp;= (200^2+250^2+300^2 \\
+&amp;\qquad +350^2+400^2+450^2) - 6(325)^2 \\
+&amp;= 677{,}500 - 633{,}750 \\
+&amp;= 43{,}750
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= \sum x_i y_i - n\bar{x}\bar{y} \\
+&amp;= (420+700+1020+1365+1800+2250) \\
+&amp;\quad - 6(325)\left(\frac{21.7}{6}\right) \\
+&amp;= 7{,}555 - 7{,}052.5 = 502.5
+\end{aligned}\]</span></p>
 <p><strong>(b)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{502.5}{43{,}750} \approx 0.01149\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 3.617 - 0.01149(325) = 3.617 - 3.734 \approx -0.116\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 3.617 - 0.01149(325) \\
+&amp;= 3.617 - 3.734 \approx -0.116
+\end{aligned}\]</span>
 <span class="math display">\[\hat{y} = -0.116 + 0.01149\,x\]</span></p>
 <p><strong>(c)</strong>
-<span class="math display">\[\hat{y} = -0.116 + 0.01149(320) = -0.116 + 3.677 \approx 3.56 \text{ tonnes/ha}\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{y} &amp;= -0.116 + 0.01149(320) \\
+&amp;= -0.116 + 3.677 \approx 3.56 \text{ tonnes/ha}
+\end{aligned}\]</span></p>
 <p><strong>(d)</strong> For each additional mm of rainfall, the predicted wheat yield increases by approximately 0.0115 tonnes per hectare.</p>
 </div>
 </details>
@@ -2477,17 +2518,28 @@ Question 2
 ✅ Answer
 </summary>
 <div class="content">
-<p><span class="math inline">\(\bar{x} = \dfrac{1+3+5+7+9}{5} = 5\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{80+74+70+65+62}{5} = 70.2\)</span></p>
-<p><span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-4)^2+(-2)^2+0^2+2^2+4^2 = 16+4+0+4+16 = 40\]</span>
+<p><span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{1+3+5+7+9}{5} = 5 \\[4pt]
+\bar{y} &amp;= \frac{80+74+70+65+62}{5} = 70.2
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-4)^2+(-2)^2+0^2+2^2+4^2 \\
+&amp;= 16+4+0+4+16 = 40
+\end{aligned}\]</span>
 <span class="math display">\[\begin{aligned}
 S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
-&amp;= (-4)(9.8)+(-2)(3.8)+(0)(-0.2)+(2)(-5.2)+(4)(-8.2) \\
+&amp;= (-4)(9.8)+(-2)(3.8)+(0)(-0.2) \\
+&amp;\quad +(2)(-5.2)+(4)(-8.2) \\
 &amp;= -39.2-7.6+0-10.4-32.8 \\
 &amp;= -90
 \end{aligned}\]</span></p>
 <p><strong>(a)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-90}{40} = -2.25\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 70.2 - (-2.25)(5) = 70.2 + 11.25 = 81.45\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 70.2 - (-2.25)(5) \\
+&amp;= 70.2 + 11.25 = 81.45
+\end{aligned}\]</span>
 Fitted line: <span class="math inline">\(\hat{y} = 81.45 - 2.25x\)</span></p>
 <p><strong>(b)</strong></p>
 <table>
@@ -2495,7 +2547,7 @@ Fitted line: <span class="math inline">\(\hat{y} = 81.45 - 2.25x\)</span></p>
 <tr class="header">
 <th><span class="math inline">\(x\)</span></th>
 <th><span class="math inline">\(y\)</span></th>
-<th><span class="math inline">\(\hat{y} = 81.45 - 2.25x\)</span></th>
+<th><span class="math inline">\(\hat{y}_i\)</span></th>
 <th><span class="math inline">\(e_i = y_i - \hat{y}_i\)</span></th>
 </tr>
 </thead>
@@ -2572,7 +2624,10 @@ Question 3
 <p><strong>(a)</strong> <span class="math inline">\(\text{weight}_i = \beta_0 + \beta_1 \cdot \text{height}_i + \varepsilon_i\)</span>, <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span></p>
 <p><strong>(b)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{966}{280} = 3.45\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 136.73 - 3.45(65) = 136.73 - 224.25 \approx -87.52\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 136.73 - 3.45(65) \\
+&amp;= 136.73 - 224.25 \approx -87.52
+\end{aligned}\]</span></p>
 <p><strong>(c)</strong>
 <span class="math display">\[R^2 = 1 - \frac{\text{SSE}}{\text{SST}} = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{30.23}{3362.93} \approx 0.991\]</span></p>
 <p><strong>(d)</strong> About 99.1% of the variability in women’s weight is explained by the linear relationship with height — an excellent linear fit.</p>
@@ -2637,12 +2692,12 @@ predict(___, newdata = data.frame(___ = 3.5))
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb203"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb203-1"><a href="simple-linear-regression.html#cb203-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(waiting <span class="sc">~</span> eruptions, <span class="at">data =</span> faithful)</span>
-<span id="cb203-2"><a href="simple-linear-regression.html#cb203-2" tabindex="-1"></a><span class="fu">coef</span>(model)</span>
-<span id="cb203-3"><a href="simple-linear-regression.html#cb203-3" tabindex="-1"></a><span class="fu">plot</span>(faithful<span class="sc">$</span>eruptions, faithful<span class="sc">$</span>waiting,</span>
-<span id="cb203-4"><a href="simple-linear-regression.html#cb203-4" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Eruption Duration (min)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Waiting Time (min)&quot;</span>)</span>
-<span id="cb203-5"><a href="simple-linear-regression.html#cb203-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb203-6"><a href="simple-linear-regression.html#cb203-6" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">eruptions =</span> <span class="fl">3.5</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb197"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb197-1"><a href="simple-linear-regression.html#cb197-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(waiting <span class="sc">~</span> eruptions, <span class="at">data =</span> faithful)</span>
+<span id="cb197-2"><a href="simple-linear-regression.html#cb197-2" tabindex="-1"></a><span class="fu">coef</span>(model)</span>
+<span id="cb197-3"><a href="simple-linear-regression.html#cb197-3" tabindex="-1"></a><span class="fu">plot</span>(faithful<span class="sc">$</span>eruptions, faithful<span class="sc">$</span>waiting,</span>
+<span id="cb197-4"><a href="simple-linear-regression.html#cb197-4" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Eruption Duration (min)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Waiting Time (min)&quot;</span>)</span>
+<span id="cb197-5"><a href="simple-linear-regression.html#cb197-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb197-6"><a href="simple-linear-regression.html#cb197-6" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">eruptions =</span> <span class="fl">3.5</span>))</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(\hat{\beta}_0 \approx 33.47\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx 10.73\)</span>. For each additional minute of eruption duration, the predicted waiting time increases by about 10.73 minutes.</p>
 <p><strong>(b)</strong> <span class="math inline">\(\hat{y} = 33.47 + 10.73(3.5) \approx 71.0\)</span> minutes.</p>
 </div>
@@ -2683,7 +2738,10 @@ Question 5
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{2000}{400} = 5\]</span>
 <span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 150 - 5(8) = 150 - 40 = 110\]</span></p>
 <p><strong>(b)</strong>
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 12{,}500 - 5(2000) = 12{,}500 - 10{,}000 = 2500\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} = 12{,}500 - 5(2000) \\
+&amp;= 12{,}500 - 10{,}000 = 2500
+\end{aligned}\]</span>
 <span class="math display">\[\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{2500}{20-2} = \frac{2500}{18} \approx 138.9\]</span>
 <span class="math display">\[\hat{\sigma} = \sqrt{138.9} \approx 11.79\]</span></p>
 <p><strong>(c)</strong>
@@ -2691,7 +2749,11 @@ Question 5
 <span class="math display">\[|r| = \sqrt{R^2} = \sqrt{0.80} \approx 0.894\]</span></p>
 <p><strong>(d)</strong>
 <span class="math display">\[\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{11.79}{\sqrt{400}} = \frac{11.79}{20} \approx 0.589\]</span>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,18}\cdot\text{SE}(\hat{\beta}_1) = 5 \pm 2.101(0.589) = 5 \pm 1.238 = (3.762,\ 6.238)\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18}\cdot\text{SE}(\hat{\beta}_1) &amp;= 5 \pm 2.101(0.589) \\
+&amp;= 5 \pm 1.238 \\
+&amp;= (3.762,\ 6.238)
+\end{aligned}\]</span></p>
 </div>
 </details>
 <hr />
@@ -2758,18 +2820,18 @@ Question 6
 <div class="content">
 <p>From Q1: <span class="math inline">\(\hat{\beta}_1 = S_{xy}/S_{xx} = 502.5/43{,}750 \approx 0.01149\)</span>, <span class="math inline">\(S_{xy} = 502.5\)</span>, <span class="math inline">\(S_{yy} \approx 5.78833\)</span></p>
 <p><strong>(a)</strong>
-<span class="math display">\[\text{SSR} = \hat{\beta}_1 S_{xy} = \frac{502.5}{43{,}750} \times 502.5 = \frac{502.5^2}{43{,}750} \approx 5.77157 \approx 5.772\]</span>
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 5.78833 - 5.77157 \approx 0.01676 \approx 0.017\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSR} &amp;= \hat{\beta}_1 S_{xy} = \frac{502.5}{43{,}750} \times 502.5 \\
+&amp;= \frac{502.5^2}{43{,}750} \approx 5.77157 \approx 5.772
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} = 5.78833 - 5.77157 \\
+&amp;\approx 0.01676 \approx 0.017
+\end{aligned}\]</span>
 <span class="math display">\[\text{SST} = S_{yy} \approx 5.78833 \approx 5.788\]</span>
 Verify (using more decimal places): <span class="math inline">\(\text{SSR} + \text{SSE} = 5.77157 + 0.01676 = 5.78833 = \text{SST}\)</span> ✓. (With three decimals, <span class="math inline">\(5.772 + 0.017 = 5.789\)</span> differs from <span class="math inline">\(5.788\)</span> only because of rounding.)</p>
 <p><strong>(b)</strong></p>
 <table>
-<colgroup>
-<col width="38%" />
-<col width="19%" />
-<col width="19%" />
-<col width="23%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th>Source</th>
@@ -2783,13 +2845,13 @@ Verify (using more decimal places): <span class="math inline">\(\text{SSR} + \te
 <td>Regression</td>
 <td><span class="math inline">\(1\)</span></td>
 <td><span class="math inline">\(5.772\)</span></td>
-<td><span class="math inline">\(\text{SSR}/1 = 5.772\)</span></td>
+<td><span class="math inline">\(5.772/1 = 5.772\)</span></td>
 </tr>
 <tr class="even">
 <td>Error</td>
 <td><span class="math inline">\(n-2=4\)</span></td>
 <td><span class="math inline">\(0.017\)</span></td>
-<td><span class="math inline">\(\text{SSE}/(n-2) = 0.017/4 \approx 0.00425\)</span></td>
+<td><span class="math inline">\(0.017/4 \approx 0.00425\)</span></td>
 </tr>
 <tr class="odd">
 <td>Total</td>
@@ -2868,23 +2930,27 @@ plot(___, which = ___)
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb204"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb204-1"><a href="simple-linear-regression.html#cb204-1" tabindex="-1"></a><span class="fu">data</span>(pressure)</span>
-<span id="cb204-2"><a href="simple-linear-regression.html#cb204-2" tabindex="-1"></a></span>
-<span id="cb204-3"><a href="simple-linear-regression.html#cb204-3" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(pressure <span class="sc">~</span> temperature, <span class="at">data =</span> pressure)</span>
-<span id="cb204-4"><a href="simple-linear-regression.html#cb204-4" tabindex="-1"></a><span class="fu">summary</span>(m1)</span>
-<span id="cb204-5"><a href="simple-linear-regression.html#cb204-5" tabindex="-1"></a></span>
-<span id="cb204-6"><a href="simple-linear-regression.html#cb204-6" tabindex="-1"></a><span class="co"># Scatter plot with fitted line</span></span>
-<span id="cb204-7"><a href="simple-linear-regression.html#cb204-7" tabindex="-1"></a><span class="fu">plot</span>(pressure<span class="sc">$</span>temperature, pressure<span class="sc">$</span>pressure,</span>
-<span id="cb204-8"><a href="simple-linear-regression.html#cb204-8" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>,</span>
-<span id="cb204-9"><a href="simple-linear-regression.html#cb204-9" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Pressure (mm Hg)&quot;</span>)</span>
-<span id="cb204-10"><a href="simple-linear-regression.html#cb204-10" tabindex="-1"></a><span class="fu">abline</span>(m1, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb204-11"><a href="simple-linear-regression.html#cb204-11" tabindex="-1"></a></span>
-<span id="cb204-12"><a href="simple-linear-regression.html#cb204-12" tabindex="-1"></a><span class="co"># Residuals-vs-fitted plot</span></span>
-<span id="cb204-13"><a href="simple-linear-regression.html#cb204-13" tabindex="-1"></a><span class="fu">plot</span>(m1, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb198"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb198-1"><a href="simple-linear-regression.html#cb198-1" tabindex="-1"></a><span class="fu">data</span>(pressure)</span>
+<span id="cb198-2"><a href="simple-linear-regression.html#cb198-2" tabindex="-1"></a></span>
+<span id="cb198-3"><a href="simple-linear-regression.html#cb198-3" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(pressure <span class="sc">~</span> temperature, <span class="at">data =</span> pressure)</span>
+<span id="cb198-4"><a href="simple-linear-regression.html#cb198-4" tabindex="-1"></a><span class="fu">summary</span>(m1)</span>
+<span id="cb198-5"><a href="simple-linear-regression.html#cb198-5" tabindex="-1"></a></span>
+<span id="cb198-6"><a href="simple-linear-regression.html#cb198-6" tabindex="-1"></a><span class="co"># Scatter plot with fitted line</span></span>
+<span id="cb198-7"><a href="simple-linear-regression.html#cb198-7" tabindex="-1"></a><span class="fu">plot</span>(pressure<span class="sc">$</span>temperature, pressure<span class="sc">$</span>pressure,</span>
+<span id="cb198-8"><a href="simple-linear-regression.html#cb198-8" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>,</span>
+<span id="cb198-9"><a href="simple-linear-regression.html#cb198-9" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Pressure (mm Hg)&quot;</span>)</span>
+<span id="cb198-10"><a href="simple-linear-regression.html#cb198-10" tabindex="-1"></a><span class="fu">abline</span>(m1, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb198-11"><a href="simple-linear-regression.html#cb198-11" tabindex="-1"></a></span>
+<span id="cb198-12"><a href="simple-linear-regression.html#cb198-12" tabindex="-1"></a><span class="co"># Residuals-vs-fitted plot</span></span>
+<span id="cb198-13"><a href="simple-linear-regression.html#cb198-13" tabindex="-1"></a><span class="fu">plot</span>(m1, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
 <p><strong>(a)</strong> The fitted model is <span class="math inline">\(\hat{y} = -147.90 + 1.512\,x\)</span>. From the <code>summary()</code> output: <span class="math inline">\(R^2 \approx 0.574\)</span> and <span class="math inline">\(\hat{\sigma} \approx 150.8\)</span>. The scatter plot shows a non-linear pattern — points curve sharply upward at higher temperatures, suggesting that a straight-line model may not be appropriate for these data.</p>
 <p><strong>(b)</strong> The residuals-vs-fitted plot shows a clear curved pattern rather than random scatter, and the spread of residuals increases substantially at higher fitted values. Both the linearity assumption and the constant variance assumption appear to be violated — a straight-line model is not a good description of these data.</p>
 <p><strong>(c)</strong> From the <code>summary()</code> output: <span class="math inline">\(\hat{\sigma}^2 = 150.8^2 \approx 22{,}745\)</span>; <span class="math inline">\(\text{SE}(\hat{\beta}_1) \approx 0.316\)</span>.</p>
-<p><span class="math display">\[t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{1.512}{0.316} \approx 4.79, \quad df = n - 2 = 17, \quad \text{p-value} \approx 0.00017.\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+t &amp;= \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{1.512}{0.316} \approx 4.79 \\
+df &amp;= n - 2 = 17 \\
+\text{p-value} &amp;\approx 0.00017
+\end{aligned}\]</span></p>
 <p>Since p-value <span class="math inline">\(\approx 0.00017 &lt; 0.05\)</span>, we reject <span class="math inline">\(H_0: \beta_1 = 0\)</span>: within the fitted straight-line model, the slope is statistically significantly different from zero. However, the strong curvature and non-constant variance found in (a) and (b) show that a linear model is inappropriate for these data, so this result should not be read as evidence that the relationship between temperature and vapor pressure is linear. The significant positive slope only reflects that pressure tends to increase with temperature; an alternative model (for example, one based on a transformation such as <span class="math inline">\(\log(\text{pressure})\)</span>) should be considered.</p>
 </div>
 </details>
@@ -2949,8 +3015,14 @@ Question 8
 <div class="content">
 <p><strong>(a)</strong>
 <span class="math display">\[\text{SSE} = \text{SST} - \text{SSR} = 800 - 640 = 160\]</span>
-<span class="math display">\[df(\text{Error}) = n - 2 = 25 - 2 = 23, \qquad df(\text{Total}) = n - 1 = 25 - 1 = 24\]</span>
-<span class="math display">\[\text{MSR} = \frac{\text{SSR}}{1} = \frac{640}{1} = 640, \qquad \text{MSE} = \frac{\text{SSE}}{n-2} = \frac{160}{23} \approx 6.96\]</span></p>
+<span class="math display">\[\begin{aligned}
+df(\text{Error}) &amp;= n - 2 = 25 - 2 = 23 \\
+df(\text{Total}) &amp;= n - 1 = 25 - 1 = 24
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+\text{MSR} &amp;= \frac{\text{SSR}}{1} = \frac{640}{1} = 640 \\
+\text{MSE} &amp;= \frac{\text{SSE}}{n-2} = \frac{160}{23} \approx 6.96
+\end{aligned}\]</span></p>
 <table>
 <thead>
 <tr class="header">
@@ -3038,12 +3110,16 @@ summary(___)
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb205"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb205-1"><a href="simple-linear-regression.html#cb205-1" tabindex="-1"></a><span class="fu">data</span>(airquality)</span>
-<span id="cb205-2"><a href="simple-linear-regression.html#cb205-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Temp, <span class="at">data =</span> airquality)</span>
-<span id="cb205-3"><a href="simple-linear-regression.html#cb205-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div>
+<div class="sourceCode" id="cb199"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb199-1"><a href="simple-linear-regression.html#cb199-1" tabindex="-1"></a><span class="fu">data</span>(airquality)</span>
+<span id="cb199-2"><a href="simple-linear-regression.html#cb199-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Temp, <span class="at">data =</span> airquality)</span>
+<span id="cb199-3"><a href="simple-linear-regression.html#cb199-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span></p>
 <p><strong>(b)</strong> From the <code>summary()</code> output: <span class="math inline">\(\hat{\beta}_1 \approx 2.429\)</span> and <span class="math inline">\(\text{SE}(\hat{\beta}_1) \approx 0.233\)</span>.
-<span class="math display">\[t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{2.429}{0.233} \approx 10.42, \quad df = n - 2 = 114, \quad \text{p-value} &lt; 2 \times 10^{-16}\]</span></p>
+<span class="math display">\[\begin{aligned}
+t &amp;= \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{2.429}{0.233} \approx 10.42 \\
+df &amp;= n - 2 = 114 \\
+\text{p-value} &amp;&lt; 2 \times 10^{-16}
+\end{aligned}\]</span></p>
 <p><strong>(c)</strong> Reject <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>. There is very strong evidence that temperature is a significant predictor of ozone. Each 1°F increase in temperature is associated with an average increase of about 2.43 ppb in ozone concentration.</p>
 </div>
 </details>
@@ -3080,10 +3156,18 @@ Question 10
 <div class="content">
 <p><strong>(a)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{1496.64}{295.44} \approx 5.066\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 30.17 - 5.066(13.25) = 30.17 - 67.12 \approx -36.94\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 30.17 - 5.066(13.25) \\
+&amp;= 30.17 - 67.12 \approx -36.95
+\end{aligned}\]</span></p>
+<p>(Using the unrounded means <span class="math inline">\(\bar{x} = 13.2484\)</span> and <span class="math inline">\(\bar{y} = 30.1710\)</span> gives <span class="math inline">\(\hat{\beta}_0 \approx -36.94\)</span>, the value R reports in Question 11.)</p>
 <p><strong>(b)</strong>
 To avoid rounding error, the unrounded value <span class="math inline">\(\hat{\beta}_1 = 1496.64/295.44 \approx 5.065800\)</span> is used from here on.
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 8106.08 - 5.065800(1496.64) = 8106.08 - 7581.68 \approx 524.40\]</span></p>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} \\
+&amp;= 8106.08 - 5.065800(1496.64) \\
+&amp;= 8106.08 - 7581.68 \approx 524.40
+\end{aligned}\]</span></p>
 <p><strong>(c)</strong>
 <span class="math display">\[\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{524.40}{31-2} = \frac{524.40}{29} \approx 18.083\]</span>
 <span class="math display">\[\hat{\sigma} = \sqrt{18.083} \approx 4.252\]</span>
@@ -3146,10 +3230,10 @@ predict(___, newdata = data.frame(Girth = ___))
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb206"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb206-1"><a href="simple-linear-regression.html#cb206-1" tabindex="-1"></a><span class="fu">data</span>(trees)</span>
-<span id="cb206-2"><a href="simple-linear-regression.html#cb206-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Volume <span class="sc">~</span> Girth, <span class="at">data =</span> trees)</span>
-<span id="cb206-3"><a href="simple-linear-regression.html#cb206-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb206-4"><a href="simple-linear-regression.html#cb206-4" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">Girth =</span> <span class="dv">14</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb200"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb200-1"><a href="simple-linear-regression.html#cb200-1" tabindex="-1"></a><span class="fu">data</span>(trees)</span>
+<span id="cb200-2"><a href="simple-linear-regression.html#cb200-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Volume <span class="sc">~</span> Girth, <span class="at">data =</span> trees)</span>
+<span id="cb200-3"><a href="simple-linear-regression.html#cb200-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb200-4"><a href="simple-linear-regression.html#cb200-4" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">Girth =</span> <span class="dv">14</span>))</span></code></pre></div>
 <p><strong>(a)</strong> Output gives <span class="math inline">\(\hat{\beta}_0 \approx -36.94\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx 5.066\)</span>, <span class="math inline">\(R^2 \approx 0.935\)</span>. These agree with the Q10 manual calculations up to normal rounding.</p>
 <p><strong>(b)</strong> <span class="math inline">\(\hat{y} = -36.94 + 5.066(14) \approx 33.98\)</span> cubic feet.</p>
 <p><strong>(c)</strong> This is <strong>interpolation</strong> — <span class="math inline">\(x = 14\)</span> lies within the observed girth range of 8.3 to 20.6 inches, so the prediction is supported by the data.</p>
@@ -3213,19 +3297,40 @@ Question 12
 ✅ Answer
 </summary>
 <div class="content">
-<p><span class="math inline">\(\bar{x} = \dfrac{-2+(-1)+0+1+2+3+4+5}{8} = \dfrac{12}{8} = 1.5\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{18+15+13+10+8+6+4+2}{8} = \dfrac{76}{8} = 9.5\)</span></p>
-<p><span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-3.5)^2+(-2.5)^2+(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2+(2.5)^2+(3.5)^2 = 42\]</span>
+<p><span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{-2+(-1)+0+1+2+3+4+5}{8} = \frac{12}{8} = 1.5 \\[4pt]
+\bar{y} &amp;= \frac{18+15+13+10+8+6+4+2}{8} = \frac{76}{8} = 9.5
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-3.5)^2+(-2.5)^2+(-1.5)^2+(-0.5)^2 \\
+&amp;\quad +(0.5)^2+(1.5)^2+(2.5)^2+(3.5)^2 \\
+&amp;= 42
+\end{aligned}\]</span>
 <span class="math display">\[\begin{aligned}
 S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
-&amp;= (-3.5)(8.5)+(-2.5)(5.5)+(-1.5)(3.5)+(-0.5)(0.5) \\
-&amp;\quad +(0.5)(-1.5)+(1.5)(-3.5)+(2.5)(-5.5)+(3.5)(-7.5) \\
+&amp;= (-3.5)(8.5)+(-2.5)(5.5) \\
+&amp;\quad +(-1.5)(3.5)+(-0.5)(0.5) \\
+&amp;\quad +(0.5)(-1.5)+(1.5)(-3.5) \\
+&amp;\quad +(2.5)(-5.5)+(3.5)(-7.5) \\
 &amp;= -95
 \end{aligned}\]</span>
-<span class="math display">\[S_{yy} = \sum(y_i-\bar{y})^2 = 8.5^2+5.5^2+3.5^2+0.5^2+(-1.5)^2+(-3.5)^2+(-5.5)^2+(-7.5)^2 = 216\]</span></p>
+<span class="math display">\[\begin{aligned}
+S_{yy} &amp;= \sum(y_i-\bar{y})^2 \\
+&amp;= 8.5^2+5.5^2+3.5^2+0.5^2 \\
+&amp;\quad +(-1.5)^2+(-3.5)^2+(-5.5)^2+(-7.5)^2 \\
+&amp;= 216
+\end{aligned}\]</span></p>
 <p><strong>(a)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-95}{42} \approx -2.262\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 9.5 - (-2.262)(1.5) = 9.5 + 3.393 \approx 12.893\]</span>
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 216 - (-2.262)(-95) = 216 - 214.881 \approx 1.119\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 9.5 - (-2.262)(1.5) \\
+&amp;= 9.5 + 3.393 \approx 12.893
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} = 216 - \left(\frac{-95}{42}\right)(-95) \\
+&amp;= 216 - 214.881 \approx 1.119
+\end{aligned}\]</span>
 <span class="math display">\[R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{1.119}{216} \approx 0.995\]</span></p>
 <p><strong>(b)</strong>
 <span class="math display">\[\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{1.119}{8-2} = \frac{1.119}{6} \approx 0.187\]</span>
@@ -3234,7 +3339,11 @@ S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
 <span class="math display">\[t = \frac{\hat{\beta}_1 - 0}{\text{SE}(\hat{\beta}_1)} = \frac{-2.262}{0.0666} \approx -33.94\]</span>
 Since <span class="math inline">\(t = -33.94 &lt; -t_{0.01,\,6} = -3.143\)</span>, reject <span class="math inline">\(H_0\)</span>. Very strong evidence that warmer temperatures are associated with fewer glacier advance events.</p>
 <p><strong>(c)</strong>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.005,\,6}\cdot\text{SE}(\hat{\beta}_1) = -2.262 \pm 3.707(0.0666) = -2.262 \pm 0.247 = (-2.509,\ -2.015)\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.005,\,6}\cdot\text{SE}(\hat{\beta}_1) &amp;= -2.262 \pm 3.707(0.0666) \\
+&amp;= -2.262 \pm 0.247 \\
+&amp;= (-2.509,\ -2.015)
+\end{aligned}\]</span></p>
 <p><strong>(d)</strong> We are 99% confident that each 1°C increase in average temperature is associated with between 2.01 and 2.51 fewer glacier advance events per year, consistent with the effects of warming on glacier retreat.</p>
 </div>
 </details>
@@ -3303,19 +3412,19 @@ for (i in 1:4) {
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb207"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb207-1"><a href="simple-linear-regression.html#cb207-1" tabindex="-1"></a><span class="fu">data</span>(anscombe)</span>
-<span id="cb207-2"><a href="simple-linear-regression.html#cb207-2" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y1<span class="sc">~</span>x1, <span class="at">data=</span>anscombe); m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y2<span class="sc">~</span>x2, <span class="at">data=</span>anscombe)</span>
-<span id="cb207-3"><a href="simple-linear-regression.html#cb207-3" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y3<span class="sc">~</span>x3, <span class="at">data=</span>anscombe); m4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y4<span class="sc">~</span>x4, <span class="at">data=</span>anscombe)</span>
-<span id="cb207-4"><a href="simple-linear-regression.html#cb207-4" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(m1,m2,m3,m4), <span class="cf">function</span>(m)</span>
-<span id="cb207-5"><a href="simple-linear-regression.html#cb207-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">b0=</span><span class="fu">coef</span>(m)[<span class="dv">1</span>], <span class="at">b1=</span><span class="fu">coef</span>(m)[<span class="dv">2</span>], <span class="at">R2=</span><span class="fu">summary</span>(m)<span class="sc">$</span>r.squared, <span class="at">sigma=</span><span class="fu">summary</span>(m)<span class="sc">$</span>sigma))</span>
-<span id="cb207-6"><a href="simple-linear-regression.html#cb207-6" tabindex="-1"></a></span>
-<span id="cb207-7"><a href="simple-linear-regression.html#cb207-7" tabindex="-1"></a><span class="co"># (b) Scatter plots with fitted lines (2x2 grid)</span></span>
-<span id="cb207-8"><a href="simple-linear-regression.html#cb207-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
-<span id="cb207-9"><a href="simple-linear-regression.html#cb207-9" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
-<span id="cb207-10"><a href="simple-linear-regression.html#cb207-10" tabindex="-1"></a>  <span class="fu">plot</span>(anscombe[, i], anscombe[, i <span class="sc">+</span> <span class="dv">4</span>], <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;Dataset&quot;</span>, i),</span>
-<span id="cb207-11"><a href="simple-linear-regression.html#cb207-11" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="fu">paste0</span>(<span class="st">&quot;x&quot;</span>, i), <span class="at">ylab =</span> <span class="fu">paste0</span>(<span class="st">&quot;y&quot;</span>, i))</span>
-<span id="cb207-12"><a href="simple-linear-regression.html#cb207-12" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="fu">list</span>(m1, m2, m3, m4)[[i]], <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb207-13"><a href="simple-linear-regression.html#cb207-13" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb201"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb201-1"><a href="simple-linear-regression.html#cb201-1" tabindex="-1"></a><span class="fu">data</span>(anscombe)</span>
+<span id="cb201-2"><a href="simple-linear-regression.html#cb201-2" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y1<span class="sc">~</span>x1, <span class="at">data=</span>anscombe); m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y2<span class="sc">~</span>x2, <span class="at">data=</span>anscombe)</span>
+<span id="cb201-3"><a href="simple-linear-regression.html#cb201-3" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y3<span class="sc">~</span>x3, <span class="at">data=</span>anscombe); m4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(y4<span class="sc">~</span>x4, <span class="at">data=</span>anscombe)</span>
+<span id="cb201-4"><a href="simple-linear-regression.html#cb201-4" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(m1,m2,m3,m4), <span class="cf">function</span>(m)</span>
+<span id="cb201-5"><a href="simple-linear-regression.html#cb201-5" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">b0=</span><span class="fu">coef</span>(m)[<span class="dv">1</span>], <span class="at">b1=</span><span class="fu">coef</span>(m)[<span class="dv">2</span>], <span class="at">R2=</span><span class="fu">summary</span>(m)<span class="sc">$</span>r.squared, <span class="at">sigma=</span><span class="fu">summary</span>(m)<span class="sc">$</span>sigma))</span>
+<span id="cb201-6"><a href="simple-linear-regression.html#cb201-6" tabindex="-1"></a></span>
+<span id="cb201-7"><a href="simple-linear-regression.html#cb201-7" tabindex="-1"></a><span class="co"># (b) Scatter plots with fitted lines (2x2 grid)</span></span>
+<span id="cb201-8"><a href="simple-linear-regression.html#cb201-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb201-9"><a href="simple-linear-regression.html#cb201-9" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
+<span id="cb201-10"><a href="simple-linear-regression.html#cb201-10" tabindex="-1"></a>  <span class="fu">plot</span>(anscombe[, i], anscombe[, i <span class="sc">+</span> <span class="dv">4</span>], <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">&quot;Dataset&quot;</span>, i),</span>
+<span id="cb201-11"><a href="simple-linear-regression.html#cb201-11" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="fu">paste0</span>(<span class="st">&quot;x&quot;</span>, i), <span class="at">ylab =</span> <span class="fu">paste0</span>(<span class="st">&quot;y&quot;</span>, i))</span>
+<span id="cb201-12"><a href="simple-linear-regression.html#cb201-12" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="fu">list</span>(m1, m2, m3, m4)[[i]], <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb201-13"><a href="simple-linear-regression.html#cb201-13" tabindex="-1"></a>}</span></code></pre></div>
 <p><strong>(a)</strong> All four models give <span class="math inline">\(\hat{\beta}_0 \approx 3.0\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx 0.5\)</span>, <span class="math inline">\(R^2 \approx 0.667\)</span>, <span class="math inline">\(\hat{\sigma} \approx 1.24\)</span> — almost identical.</p>
 <p><strong>(b)</strong> The four scatter plots with their fitted lines should look similar to the reference plot below. Although all four fitted lines are essentially the same line, <span class="math inline">\(\hat{y} \approx 3 + 0.5x\)</span>, the point patterns are very different. In Dataset 1, the points scatter fairly evenly around the line. In Dataset 2, the points follow a smooth curve that rises and then falls, so the line misses the pattern. In Dataset 3, ten points lie almost exactly on a straight line, while one point (at <span class="math inline">\(x = 13\)</span>, <span class="math inline">\(y \approx 12.7\)</span>) sits well above it and pulls the fitted line upward. In Dataset 4, ten points share the same <span class="math inline">\(x\)</span>-value (<span class="math inline">\(x = 8\)</span>) and one point lies far to the right (at <span class="math inline">\(x = 19\)</span>, <span class="math inline">\(y = 12.5\)</span>); that single point determines the slope of the fitted line.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch9q13anscombe"></span>
@@ -3380,11 +3489,11 @@ plot(___, which = ___)
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb208"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb208-1"><a href="simple-linear-regression.html#cb208-1" tabindex="-1"></a><span class="fu">data</span>(airquality)</span>
-<span id="cb208-2"><a href="simple-linear-regression.html#cb208-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Solar.R, <span class="at">data =</span> airquality)</span>
-<span id="cb208-3"><a href="simple-linear-regression.html#cb208-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb208-4"><a href="simple-linear-regression.html#cb208-4" tabindex="-1"></a><span class="fu">confint</span>(model)</span>
-<span id="cb208-5"><a href="simple-linear-regression.html#cb208-5" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb202"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb202-1"><a href="simple-linear-regression.html#cb202-1" tabindex="-1"></a><span class="fu">data</span>(airquality)</span>
+<span id="cb202-2"><a href="simple-linear-regression.html#cb202-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Ozone <span class="sc">~</span> Solar.R, <span class="at">data =</span> airquality)</span>
+<span id="cb202-3"><a href="simple-linear-regression.html#cb202-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb202-4"><a href="simple-linear-regression.html#cb202-4" tabindex="-1"></a><span class="fu">confint</span>(model)</span>
+<span id="cb202-5"><a href="simple-linear-regression.html#cb202-5" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(\hat{\beta}_1 \approx 0.127\)</span>, <span class="math inline">\(R^2 \approx 0.121\)</span>, <span class="math inline">\(\hat{\sigma} \approx 31.3\)</span>, p-value <span class="math inline">\(\approx 0.00018\)</span>.</p>
 <p><strong>(b)</strong> 95% CI for <span class="math inline">\(\beta_1\)</span>: approximately <span class="math inline">\((0.062,\ 0.192)\)</span>.</p>
 <p><strong>(c)</strong> The residuals-vs-fitted plot shows the spread of residuals increasing with fitted values — wider at higher fitted values than at lower ones. The constant variance assumption does not appear satisfied; the linearity assumption is roughly tenable but the relationship is weak (<span class="math inline">\(R^2\)</span> only ~12%).</p>
@@ -3442,9 +3551,9 @@ summary(___)
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb209"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb209-1"><a href="simple-linear-regression.html#cb209-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Volume <span class="sc">~</span> Girth, <span class="at">data =</span> trees)</span>
-<span id="cb209-2"><a href="simple-linear-regression.html#cb209-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
-<span id="cb209-3"><a href="simple-linear-regression.html#cb209-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div>
+<div class="sourceCode" id="cb203"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb203-1"><a href="simple-linear-regression.html#cb203-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Volume <span class="sc">~</span> Girth, <span class="at">data =</span> trees)</span>
+<span id="cb203-2"><a href="simple-linear-regression.html#cb203-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
+<span id="cb203-3"><a href="simple-linear-regression.html#cb203-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span></p>
 <p><strong>(b)</strong> <span class="math inline">\(F \approx 419.4\)</span>, p-value <span class="math inline">\(&lt; 2 \times 10^{-16}\)</span></p>
 <p><strong>(c)</strong> Reject <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>. There is very strong evidence that tree girth is linearly associated with volume.</p>
@@ -3510,14 +3619,44 @@ Question 16
 ✅ Answer
 </summary>
 <div class="content">
-<p><span class="math inline">\(\bar{x} = \dfrac{18+20+22+24+26+28+30+32}{8} = \dfrac{200}{8} = 25\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{12+14+15+16+18+20+22+25}{8} = \dfrac{142}{8} = 17.75\)</span></p>
-<p><span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-7)^2+(-5)^2+(-3)^2+(-1)^2+1^2+3^2+5^2+7^2 = 49+25+9+1+1+9+25+49 = 168\]</span>
-<span class="math display">\[S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-7)(-5.75)+(-5)(-3.75)+(-3)(-2.75)+(-1)(-1.75)+(1)(0.25)+(3)(2.25)+(5)(4.25)+(7)(7.25) = 148\]</span>
-<span class="math display">\[S_{yy} = \sum(y_i-\bar{y})^2 = (-5.75)^2+(-3.75)^2+(-2.75)^2+(-1.75)^2+(0.25)^2+(2.25)^2+(4.25)^2+(7.25)^2 = 133.5\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{18+20+22+24+26+28+30+32}{8} \\
+&amp;= \frac{200}{8} = 25 \\[4pt]
+\bar{y} &amp;= \frac{12+14+15+16+18+20+22+25}{8} \\
+&amp;= \frac{142}{8} = 17.75
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-7)^2+(-5)^2+(-3)^2+(-1)^2 \\
+&amp;\quad +1^2+3^2+5^2+7^2 \\
+&amp;= 49+25+9+1+1+9+25+49 \\
+&amp;= 168
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&amp;= (-7)(-5.75)+(-5)(-3.75) \\
+&amp;\quad +(-3)(-2.75)+(-1)(-1.75) \\
+&amp;\quad +(1)(0.25)+(3)(2.25) \\
+&amp;\quad +(5)(4.25)+(7)(7.25) \\
+&amp;= 148
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{yy} &amp;= \sum(y_i-\bar{y})^2 \\
+&amp;= (-5.75)^2+(-3.75)^2+(-2.75)^2 \\
+&amp;\quad +(-1.75)^2+(0.25)^2+(2.25)^2 \\
+&amp;\quad +(4.25)^2+(7.25)^2 \\
+&amp;= 133.5
+\end{aligned}\]</span></p>
 <p><strong>(a)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{148}{168} \approx 0.881\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 17.75 - 0.881(25) = 17.75 - 22.025 \approx -4.274\]</span>
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 133.5 - 0.881(148) = 133.5 - 130.381 \approx 3.119\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 17.75 - \frac{148}{168}(25) \\
+&amp;= 17.75 - 22.024 \approx -4.274
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} = 133.5 - \frac{148}{168}(148) \\
+&amp;= 133.5 - 130.381 \approx 3.119
+\end{aligned}\]</span>
 <span class="math display">\[R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{3.119}{133.5} \approx 0.977\]</span></p>
 <p><strong>(b)</strong>
 <span class="math display">\[\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{3.119}{8-2} = \frac{3.119}{6} \approx 0.520\]</span>
@@ -3587,30 +3726,49 @@ Question 17
 ✅ Answer
 </summary>
 <div class="content">
-<p><span class="math inline">\(\bar{x} = \dfrac{5+10+15+20+25+30+35}{7} = \dfrac{140}{7} = 20\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{4.1+6.8+9.2+11.0+13.8+15.5+17.2}{7} = \dfrac{77.6}{7} \approx 11.086\)</span></p>
-<p><span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-15)^2+(-10)^2+(-5)^2+0^2+5^2+10^2+15^2 = 225+100+25+0+25+100+225 = 700\]</span>
-<span class="math display">\[S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-15)(-6.986)+(-10)(-4.286)+(-5)(-1.886)+(0)(-0.086)+(5)(2.714)+(10)(4.414)+(15)(6.114) = 306.5\]</span>
+<p><span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{5+10+15+20+25+30+35}{7} = \frac{140}{7} = 20 \\[4pt]
+\bar{y} &amp;= \frac{4.1+6.8+9.2+11.0+13.8+15.5+17.2}{7} \\
+&amp;= \frac{77.6}{7} \approx 11.086
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-15)^2+(-10)^2+(-5)^2+0^2 \\
+&amp;\quad +5^2+10^2+15^2 \\
+&amp;= 225+100+25+0+25+100+225 \\
+&amp;= 700
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&amp;= (-15)(-6.986)+(-10)(-4.286) \\
+&amp;\quad +(-5)(-1.886)+(0)(-0.086) \\
+&amp;\quad +(5)(2.714)+(10)(4.414) \\
+&amp;\quad +(15)(6.114) \\
+&amp;= 306.5
+\end{aligned}\]</span>
 <span class="math display">\[S_{yy} = \sum(y_i-\bar{y})^2 \approx 134.968571\]</span></p>
 <p><strong>(a)</strong>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{306.5}{700} \approx 0.4379\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = \frac{77.6}{7} - \frac{306.5}{700}(20) = 11.085714 - 8.757143 \approx 2.329\]</span>
-<span class="math display">\[\text{SSE} = S_{yy} - \hat{\beta}_1 S_{xy} = 134.9685714 - \frac{306.5}{700}(306.5) = 134.9685714 - 134.2032143 \approx 0.765357\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = \frac{77.6}{7} - \frac{306.5}{700}(20) \\
+&amp;= 11.085714 - 8.757143 \approx 2.329
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy} - \hat{\beta}_1 S_{xy} \\
+&amp;= 134.9685714 - \frac{306.5}{700}(306.5) \\
+&amp;= 134.9685714 - 134.2032143 \\
+&amp;\approx 0.765357
+\end{aligned}\]</span></p>
 <p>SSE is a small difference between two large numbers, so keep full precision here: rounding to <span class="math inline">\(S_{yy} \approx 134.97\)</span> and <span class="math inline">\(\hat{\beta}_1 \approx 0.4379\)</span> first would give <span class="math inline">\(134.97 - 134.2164 \approx 0.754\)</span> instead.
 <span class="math display">\[R^2 = 1 - \frac{\text{SSE}}{S_{yy}} = 1 - \frac{0.765357}{134.968571} \approx 0.994\]</span></p>
 <p><strong>(b)</strong></p>
-<p>To avoid rounding error in the residuals, the fitted values below use the unrounded coefficients <span class="math inline">\(\hat{\beta}_0 = 2.328571\)</span> and <span class="math inline">\(\hat{\beta}_1 = 306.5/700 = 0.437857\)</span>.</p>
+<p>To avoid rounding error in the residuals, the fitted values below use the unrounded coefficients <span class="math inline">\(\hat{\beta}_0 = 2.328571\)</span> and <span class="math inline">\(\hat{\beta}_1 = 306.5/700 = 0.437857\)</span>, so <span class="math inline">\(\hat{y}_i = 2.328571 + 0.437857x_i\)</span>.</p>
 <table>
-<colgroup>
-<col width="7%" />
-<col width="7%" />
-<col width="44%" />
-<col width="40%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th><span class="math inline">\(x\)</span></th>
 <th><span class="math inline">\(y\)</span></th>
-<th><span class="math inline">\(\hat{y} = 2.328571 + 0.437857x\)</span></th>
+<th><span class="math inline">\(\hat{y}_i\)</span></th>
 <th><span class="math inline">\(e_i = y_i - \hat{y}_i\)</span></th>
 </tr>
 </thead>
@@ -3659,12 +3817,19 @@ Question 17
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\(\sum e_i = -0.418+0.093+0.304-0.086+0.525+0.036-0.454 = 0\)</span> ✓</p>
+<p><span class="math display">\[\begin{aligned}
+\sum e_i &amp;= -0.418+0.093+0.304-0.086 \\
+&amp;\quad +0.525+0.036-0.454 = 0 \ \checkmark
+\end{aligned}\]</span></p>
 <p><strong>(c)</strong>
 <span class="math display">\[\hat{\sigma}^2 = \frac{\text{SSE}}{n-2} = \frac{0.765357}{7-2} = \frac{0.765357}{5} \approx 0.153071\]</span>
 <span class="math display">\[\hat{\sigma} = \sqrt{0.153071} \approx 0.3912\]</span>
 <span class="math display">\[\text{SE}(\hat{\beta}_1) = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} = \frac{0.3912}{\sqrt{700}} \approx \frac{0.3912}{26.458} \approx 0.014788\]</span>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) = 0.437857 \pm 2.571(0.014788) = 0.437857 \pm 0.038020 = (0.400,\ 0.476)\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,5}\cdot\text{SE}(\hat{\beta}_1) &amp;= 0.437857 \pm 2.571(0.014788) \\
+&amp;= 0.437857 \pm 0.038020 \\
+&amp;= (0.400,\ 0.476)
+\end{aligned}\]</span></p>
 <p><strong>(d)</strong>
 <span class="math display">\[\hat{y} = 2.329 + 0.4379(40) = 2.329 + 17.516 \approx 19.84 \text{ cm}\]</span>
 Since the oldest observed tree is 35 years, predicting at <span class="math inline">\(x = 40\)</span> is extrapolation — the result should be used with caution.</p>
@@ -3731,13 +3896,13 @@ plot(___, which = ___)
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb210"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb210-1"><a href="simple-linear-regression.html#cb210-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;heart_rate.csv&quot;</span>)</span>
-<span id="cb210-2"><a href="simple-linear-regression.html#cb210-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(heartrate <span class="sc">~</span> exercise, <span class="at">data =</span> df)</span>
-<span id="cb210-3"><a href="simple-linear-regression.html#cb210-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb210-4"><a href="simple-linear-regression.html#cb210-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>exercise, df<span class="sc">$</span>heartrate,</span>
-<span id="cb210-5"><a href="simple-linear-regression.html#cb210-5" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Weekly Exercise (hours)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Resting Heart Rate (bpm)&quot;</span>)</span>
-<span id="cb210-6"><a href="simple-linear-regression.html#cb210-6" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb210-7"><a href="simple-linear-regression.html#cb210-7" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb204"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb204-1"><a href="simple-linear-regression.html#cb204-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;heart_rate.csv&quot;</span>)</span>
+<span id="cb204-2"><a href="simple-linear-regression.html#cb204-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(heartrate <span class="sc">~</span> exercise, <span class="at">data =</span> df)</span>
+<span id="cb204-3"><a href="simple-linear-regression.html#cb204-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb204-4"><a href="simple-linear-regression.html#cb204-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>exercise, df<span class="sc">$</span>heartrate,</span>
+<span id="cb204-5"><a href="simple-linear-regression.html#cb204-5" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Weekly Exercise (hours)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Resting Heart Rate (bpm)&quot;</span>)</span>
+<span id="cb204-6"><a href="simple-linear-regression.html#cb204-6" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb204-7"><a href="simple-linear-regression.html#cb204-7" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(\hat{\beta}_0 \approx 85.36\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx -2.495\)</span>, <span class="math inline">\(R^2 \approx 0.903\)</span>, <span class="math inline">\(\hat{\sigma} \approx 2.19\)</span>, p-value <span class="math inline">\(\approx 3.9 \times 10^{-13}\)</span>.</p>
 <p><strong>(b)</strong> Each additional hour of aerobic exercise per week is associated with a decrease of approximately 2.50 bpm in resting heart rate, on average.</p>
 <p><strong>(c)</strong> The scatterplot shows a strong negative, approximately linear association between weekly exercise duration and resting heart rate — participants who exercise more tend to have noticeably lower resting heart rates.</p>
@@ -3848,20 +4013,37 @@ predict(___, newdata = data.frame(year_code = 12))
 </summary>
 <div class="content">
 <p><strong>(a)</strong>
-<span class="math display">\[\bar{x} = \frac{0+1+2+\cdots+9}{10} = \frac{45}{10} = 4.5\]</span>
-<span class="math display">\[\bar{y} = \frac{369.5+371.1+373.2+375.8+377.5+379.8+381.9+383.8+385.6+387.4}{10} = \frac{3785.6}{10} = 378.56\]</span>
-<span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-4.5)^2+(-3.5)^2+\cdots+(4.5)^2 = 2(20.25+12.25+6.25+2.25+0.25) = 82.5\]</span>
-<span class="math display">\[S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-4.5)(-9.06)+(-3.5)(-7.46)+\cdots+(4.5)(8.84) = 168.1\]</span>
+<span class="math display">\[\begin{aligned}
+\bar{x} &amp;= \frac{0+1+2+\cdots+9}{10} = \frac{45}{10} = 4.5 \\[4pt]
+\bar{y} &amp;= \tfrac{1}{10}(369.5+371.1+373.2+375.8+377.5 \\
+&amp;\qquad +379.8+381.9+383.8+385.6+387.4) \\
+&amp;= \frac{3785.6}{10} = 378.56
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-4.5)^2+(-3.5)^2+\cdots+(4.5)^2 \\
+&amp;= 2(20.25+12.25+6.25+2.25+0.25) \\
+&amp;= 82.5
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&amp;= (-4.5)(-9.06)+(-3.5)(-7.46) \\
+&amp;\quad +\cdots+(4.5)(8.84) \\
+&amp;= 168.1
+\end{aligned}\]</span>
 <span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{168.1}{82.5} \approx 2.038\]</span>
-<span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 378.56 - 2.038(4.5) = 378.56 - 9.171 \approx 369.39\]</span></p>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 378.56 - 2.038(4.5) \\
+&amp;= 378.56 - 9.171 \approx 369.39
+\end{aligned}\]</span></p>
 <p><span class="math inline">\(\hat{\beta}_0 \approx 369.39\)</span> ppm: the estimated CO<span class="math inline">\(_2\)</span> concentration in year 2000. <span class="math inline">\(\hat{\beta}_1 \approx 2.04\)</span> ppm/year: the estimated annual increase in CO<span class="math inline">\(_2\)</span>.</p>
 <p><strong>(b)</strong></p>
-<div class="sourceCode" id="cb211"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb211-1"><a href="simple-linear-regression.html#cb211-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;co2_annual.csv&quot;</span>)</span>
-<span id="cb211-2"><a href="simple-linear-regression.html#cb211-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(co2_ppm <span class="sc">~</span> year_code, <span class="at">data =</span> df)</span>
-<span id="cb211-3"><a href="simple-linear-regression.html#cb211-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb211-4"><a href="simple-linear-regression.html#cb211-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>year_code, df<span class="sc">$</span>co2_ppm, <span class="at">xlab =</span> <span class="st">&quot;Year (0 = 2000)&quot;</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(CO[<span class="dv">2</span>]<span class="sc">~</span><span class="st">&quot;(ppm)&quot;</span>))</span>
-<span id="cb211-5"><a href="simple-linear-regression.html#cb211-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb211-6"><a href="simple-linear-regression.html#cb211-6" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">year_code =</span> <span class="dv">12</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb205"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb205-1"><a href="simple-linear-regression.html#cb205-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;co2_annual.csv&quot;</span>)</span>
+<span id="cb205-2"><a href="simple-linear-regression.html#cb205-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(co2_ppm <span class="sc">~</span> year_code, <span class="at">data =</span> df)</span>
+<span id="cb205-3"><a href="simple-linear-regression.html#cb205-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb205-4"><a href="simple-linear-regression.html#cb205-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>year_code, df<span class="sc">$</span>co2_ppm, <span class="at">xlab =</span> <span class="st">&quot;Year (0 = 2000)&quot;</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(CO[<span class="dv">2</span>]<span class="sc">~</span><span class="st">&quot;(ppm)&quot;</span>))</span>
+<span id="cb205-5"><a href="simple-linear-regression.html#cb205-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb205-6"><a href="simple-linear-regression.html#cb205-6" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">year_code =</span> <span class="dv">12</span>))</span></code></pre></div>
 <p>R confirms <span class="math inline">\(\hat{\beta}_0 \approx 369.39\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx 2.038\)</span>.</p>
 <p>Point prediction at <span class="math inline">\(x = 12\)</span>: <span class="math inline">\(\hat{y} = 369.39 + 2.038(12) \approx 393.8\)</span> ppm.</p>
 <p>Since <span class="math inline">\(x = 12\)</span> lies <strong>outside</strong> the observed range of year codes <span class="math inline">\([0,\ 9]\)</span>, this is <strong>extrapolation</strong> — it assumes the linear trend continues beyond the data, which may not hold.</p>
@@ -3932,13 +4114,13 @@ predict(___, newdata = data.frame(size = 17))
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb212"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb212-1"><a href="simple-linear-regression.html#cb212-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;toronto_homes.csv&quot;</span>)</span>
-<span id="cb212-2"><a href="simple-linear-regression.html#cb212-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size, <span class="at">data =</span> df)</span>
-<span id="cb212-3"><a href="simple-linear-regression.html#cb212-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb212-4"><a href="simple-linear-regression.html#cb212-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>size, df<span class="sc">$</span>price, <span class="at">xlab =</span> <span class="st">&quot;Floor Area (100 sq ft)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Price ($1000s)&quot;</span>)</span>
-<span id="cb212-5"><a href="simple-linear-regression.html#cb212-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb212-6"><a href="simple-linear-regression.html#cb212-6" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span>
-<span id="cb212-7"><a href="simple-linear-regression.html#cb212-7" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">size =</span> <span class="dv">17</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb206"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb206-1"><a href="simple-linear-regression.html#cb206-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;toronto_homes.csv&quot;</span>)</span>
+<span id="cb206-2"><a href="simple-linear-regression.html#cb206-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size, <span class="at">data =</span> df)</span>
+<span id="cb206-3"><a href="simple-linear-regression.html#cb206-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb206-4"><a href="simple-linear-regression.html#cb206-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>size, df<span class="sc">$</span>price, <span class="at">xlab =</span> <span class="st">&quot;Floor Area (100 sq ft)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Price ($1000s)&quot;</span>)</span>
+<span id="cb206-5"><a href="simple-linear-regression.html#cb206-5" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb206-6"><a href="simple-linear-regression.html#cb206-6" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span>
+<span id="cb206-7"><a href="simple-linear-regression.html#cb206-7" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">size =</span> <span class="dv">17</span>))</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(\hat{\beta}_0 \approx 35.65\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx 15.34\)</span>, <span class="math inline">\(R^2 \approx 0.997\)</span>, <span class="math inline">\(\hat{\sigma} \approx 4.14\)</span>, p-value <span class="math inline">\(&lt; 2 \times 10^{-16}\)</span>.</p>
 <p><strong>(b)</strong> Each additional 100 sq ft of floor area is associated with an average price increase of approximately $15,340. The model explains about 99.7% of the variability in selling price — an excellent linear fit for this neighbourhood.</p>
 <p><strong>(d)</strong> <span class="math inline">\(\hat{y}^* = 35.65 + 15.34(17) \approx 296.4\)</span> ($1000s). Since <span class="math inline">\(x = 17\)</span> lies within the observed size range of 800–2500 sq ft (<span class="math inline">\(x = 8\)</span> to <span class="math inline">\(x = 25\)</span>), this is <strong>interpolation</strong>.</p>
@@ -3984,7 +4166,11 @@ Figure 9.13: Scatterplot of five observations. Which regression equation best fi
 <div class="content">
 <p><strong>(A) is correct:</strong> <span class="math inline">\(\hat{y} = 2.8 + 1.4x\)</span>.</p>
 <p><strong>Verification.</strong> From the five points: <span class="math inline">\(\bar{x} = 3\)</span> and <span class="math inline">\(\bar{y} = 7\)</span>.</p>
-<p><span class="math display">\[S_{xx} = 10, \quad S_{xy} = (-2)(-3)+(-1)(0)+(0)(-2)+(1)(2)+(2)(3) = 14\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx} &amp;= 10 \\
+S_{xy} &amp;= (-2)(-3)+(-1)(0)+(0)(-2) \\
+&amp;\quad +(1)(2)+(2)(3) = 14
+\end{aligned}\]</span></p>
 <p><span class="math display">\[\hat{\beta}_1 = 14/10 = 1.4, \qquad \hat{\beta}_0 = 7 - 1.4(3) = 2.8\]</span></p>
 <p><strong>Ruling out the others:</strong></p>
 <ul>
@@ -4047,9 +4233,19 @@ Question 22
 </summary>
 <div class="content">
 <p><strong>(a)</strong> <span class="math inline">\(\bar{x} = 5\)</span>, <span class="math inline">\(\bar{y} = 9\)</span>.</p>
-<p><span class="math display">\[s_x^2 = \frac{(-4)^2+(-2)^2+0^2+2^2+4^2}{4} = \frac{40}{4} = 10 \quad\Rightarrow\quad s_x = \sqrt{10} \approx 3.162\]</span></p>
-<p><span class="math display">\[s_y^2 = \frac{(-6)^2+(-2)^2+(-1)^2+2^2+7^2}{4} = \frac{94}{4} = 23.5 \quad\Rightarrow\quad s_y = \sqrt{23.5} \approx 4.848\]</span></p>
-<p><span class="math display">\[s_{xy} = \frac{(-4)(-6)+(-2)(-2)+(0)(-1)+(2)(2)+(4)(7)}{4} = \frac{60}{4} = 15\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+s_x^2 &amp;= \frac{(-4)^2+(-2)^2+0^2+2^2+4^2}{4} = \frac{40}{4} = 10 \\
+s_x &amp;= \sqrt{10} \approx 3.162
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+s_y^2 &amp;= \frac{(-6)^2+(-2)^2+(-1)^2+2^2+7^2}{4} = \frac{94}{4} = 23.5 \\
+s_y &amp;= \sqrt{23.5} \approx 4.848
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+s_{xy} &amp;= \tfrac{1}{4}\big[(-4)(-6)+(-2)(-2)+(0)(-1) \\
+&amp;\qquad +(2)(2)+(4)(7)\big] \\
+&amp;= \frac{60}{4} = 15
+\end{aligned}\]</span></p>
 <p><strong>(b)</strong> <span class="math inline">\(r_{xy} = 15/(\sqrt{10}\cdot\sqrt{23.5}) = 15/\sqrt{235} \approx 0.978\)</span>.</p>
 <p>There is a very strong positive linear association between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
 <p><strong>(c)</strong> <span class="math inline">\(\hat{\beta}_1 = 0.978 \times (4.848/3.162) \approx 0.978 \times 1.533 \approx 1.500\)</span>.</p>
@@ -4133,7 +4329,10 @@ Question 24
 <p><strong>(b)</strong></p>
 <p><span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-80}{100} = -0.80\]</span></p>
 <p>Verification using <span class="math inline">\(\hat{\beta}_1 = r\,(s_y/s_x)\)</span>:</p>
-<p><span class="math display">\[s_x = \sqrt{\frac{S_{xx}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}, \qquad s_y = \sqrt{\frac{S_{yy}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+s_x &amp;= \sqrt{\frac{S_{xx}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10} \\
+s_y &amp;= \sqrt{\frac{S_{yy}}{n-1}} = \sqrt{\frac{100}{10}} = \sqrt{10}
+\end{aligned}\]</span></p>
 <p><span class="math display">\[\hat{\beta}_1 = (-0.80) \times \frac{\sqrt{10}}{\sqrt{10}} = -0.80 \checkmark\]</span></p>
 <p><strong>(c)</strong></p>
 <p><span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 60 - (-0.80)(4) = 60 + 3.2 = 63.2\]</span></p>
@@ -4195,7 +4394,7 @@ lm(formula = yield ~ sunlight)
 
 Coefficients:
             Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)   0.4800     0.3120   1.538   0.1430
+(Intercept)   0.4800     0.3120   1.538   0.1436
 sunlight      0.5900     0.0475  12.421  1.25e-09 ***
 ---
 Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
@@ -4640,7 +4839,10 @@ Question 34
 <p><strong>(b)</strong> <span class="math inline">\(|t| = 4.00 &gt; t_{0.025,\,16} = 2.120\)</span>, so we reject <span class="math inline">\(H_0: \beta_1 = 0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
 <p>There is statistically significant evidence that weekly running distance is linearly associated with resting heart rate. The negative estimated slope indicates that participants who run more tend to have lower resting heart rates on average.</p>
 <p><strong>(c)</strong> 95% CI for <span class="math inline">\(\beta_1\)</span>:</p>
-<p><span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,16} \cdot \text{SE}(\hat{\beta}_1) = -0.80 \pm 2.120 \times 0.20 = -0.80 \pm 0.424\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,16} \cdot \text{SE}(\hat{\beta}_1) &amp;= -0.80 \pm 2.120 \times 0.20 \\
+&amp;= -0.80 \pm 0.424
+\end{aligned}\]</span></p>
 <p><span class="math display">\[\Rightarrow (-1.224,\; -0.376)\]</span></p>
 <p>We are 95% confident that each additional kilometre of weekly running is associated with a decrease in mean resting heart rate of between <span class="math inline">\(0.376\)</span> and <span class="math inline">\(1.224\)</span> bpm.</p>
 <p><strong>(d)</strong> The statement confuses <strong>correlation with causation</strong>. A significant p-value means we reject <span class="math inline">\(H_0: \beta_1 = 0\)</span> — it tells us the slope is unlikely to be zero, but it does <strong>not</strong> establish that running <em>causes</em> lower heart rates. Other variables (e.g., overall fitness, diet) may be associated with both running habits and heart health. Correlation does not imply causation.</p>
@@ -4716,7 +4918,10 @@ Question 35
 <div class="content">
 <p><strong>(a)</strong> <span class="math inline">\(\bar{x} = 3\)</span>, <span class="math inline">\(\bar{y} = 13\)</span></p>
 <p><span class="math display">\[S_{xx} = (-2)^2+(-1)^2+0^2+1^2+2^2 = 10\]</span>
-<span class="math display">\[S_{xy} = (-2)(7)+(-1)(3)+(0)(0)+(1)(-4)+(2)(-6) = -14-3+0-4-12 = -33\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= (-2)(7)+(-1)(3)+(0)(0)+(1)(-4)+(2)(-6) \\
+&amp;= -14-3+0-4-12 = -33
+\end{aligned}\]</span>
 <span class="math display">\[\hat{\beta}_1 = -33/10 = -3.3, \qquad \hat{\beta}_0 = 13-(-3.3)(3) = 22.9\]</span></p>
 <p>Fitted equation: <span class="math inline">\(\hat{y} = 22.9 - 3.3x\)</span></p>
 <p><strong>(b)</strong> For each 1°C increase in outdoor temperature, the predicted daily gas consumption decreases by 3.3 units on average. On warmer days, the heating system uses less gas.</p>
@@ -4926,7 +5131,10 @@ F-statistic: 36.0 on 1 and [B] DF,  p-value: 1.05e-05</code></pre>
 <p><strong>(b)</strong> <span class="math inline">\(\hat{\text{reaction}} = 457.50 - 18.00 \times \text{sleep}\)</span>. Each additional hour of nightly sleep is associated with an average decrease of 18 ms in reaction time — better-rested adults respond more quickly.</p>
 <p><strong>(c)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span>. The <span class="math inline">\(t\)</span>-statistic is <span class="math inline">\(-6.00\)</span>, with p-value <span class="math inline">\(= 1.05 \times 10^{-5} &lt; 0.01\)</span>. We <strong>reject</strong> <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>. There is very strong evidence that nightly sleep duration is a significant linear predictor of reaction time.</p>
 <p><strong>(d)</strong>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) = -18.00 \pm 2.101 \times 3.00 = -18.00 \pm 6.30\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) &amp;= -18.00 \pm 2.101 \times 3.00 \\
+&amp;= -18.00 \pm 6.30
+\end{aligned}\]</span>
 <span class="math display">\[95\%\ \text{CI for}\ \beta_1:\ (-24.30,\ -11.70)\]</span>
 We are 95% confident that each additional hour of sleep is associated with a decrease of between 11.70 and 24.30 ms in mean reaction time.</p>
 </div>
@@ -5059,7 +5267,10 @@ F-statistic: 81.0 on 1 and [C] DF,  p-value: 1.81e-09</code></pre>
 </summary>
 <div class="content">
 <p><strong>(a)</strong>
-<span class="math display">\[[\mathbf{A}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 70.60 - 0.45 \times 80 = 70.60 - 36.00 = 34.60\]</span>
+<span class="math display">\[\begin{aligned}
+[\mathbf{A}]\ \hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1\bar{x} = 70.60 - 0.45 \times 80 \\
+&amp;= 70.60 - 36.00 = 34.60
+\end{aligned}\]</span>
 <span class="math display">\[[\mathbf{B}]\ \text{SE}(\hat{\beta}_1) = \frac{\hat{\beta}_1}{t} = \frac{0.45}{9.00} = 0.050\]</span>
 <span class="math display">\[[\mathbf{C}]\ \text{df} = n - 2 = 28 - 2 = 26\]</span></p>
 <p><strong>[A]</strong> <span class="math inline">\(= 34.60\)</span>; <strong>[B]</strong> <span class="math inline">\(= 0.050\)</span>; <strong>[C]</strong> <span class="math inline">\(= 26\)</span>.</p>
@@ -5137,14 +5348,14 @@ predict(___, newdata = data.frame(___ = 50))
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb216"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb216-1"><a href="simple-linear-regression.html#cb216-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;marathon_training.csv&quot;</span>)</span>
-<span id="cb216-2"><a href="simple-linear-regression.html#cb216-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(finish_time <span class="sc">~</span> miles, <span class="at">data =</span> df)</span>
-<span id="cb216-3"><a href="simple-linear-regression.html#cb216-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb216-4"><a href="simple-linear-regression.html#cb216-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>miles, df<span class="sc">$</span>finish_time,</span>
-<span id="cb216-5"><a href="simple-linear-regression.html#cb216-5" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Weekly Training (miles)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Finish Time (min)&quot;</span>)</span>
-<span id="cb216-6"><a href="simple-linear-regression.html#cb216-6" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb216-7"><a href="simple-linear-regression.html#cb216-7" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span>
-<span id="cb216-8"><a href="simple-linear-regression.html#cb216-8" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">miles =</span> <span class="dv">50</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb210"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb210-1"><a href="simple-linear-regression.html#cb210-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;marathon_training.csv&quot;</span>)</span>
+<span id="cb210-2"><a href="simple-linear-regression.html#cb210-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(finish_time <span class="sc">~</span> miles, <span class="at">data =</span> df)</span>
+<span id="cb210-3"><a href="simple-linear-regression.html#cb210-3" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb210-4"><a href="simple-linear-regression.html#cb210-4" tabindex="-1"></a><span class="fu">plot</span>(df<span class="sc">$</span>miles, df<span class="sc">$</span>finish_time,</span>
+<span id="cb210-5"><a href="simple-linear-regression.html#cb210-5" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Weekly Training (miles)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Finish Time (min)&quot;</span>)</span>
+<span id="cb210-6"><a href="simple-linear-regression.html#cb210-6" tabindex="-1"></a><span class="fu">abline</span>(model, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb210-7"><a href="simple-linear-regression.html#cb210-7" tabindex="-1"></a><span class="fu">plot</span>(model, <span class="at">which =</span> <span class="dv">1</span>)</span>
+<span id="cb210-8"><a href="simple-linear-regression.html#cb210-8" tabindex="-1"></a><span class="fu">predict</span>(model, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">miles =</span> <span class="dv">50</span>))</span></code></pre></div>
 <p><strong>(a)</strong> <span class="math inline">\(\hat{\beta}_0 \approx 340.24\)</span>, <span class="math inline">\(\hat{\beta}_1 \approx -2.208\)</span>, <span class="math inline">\(R^2 \approx 0.992\)</span>, <span class="math inline">\(\hat{\sigma} \approx 2.71\)</span> minutes.</p>
 <p><strong>(b)</strong> Each additional mile per week of training is associated with an average decrease of about 2.21 minutes in marathon finish time. The negative sign is expected — more training improves fitness and leads to faster race times.</p>
 <p><strong>(c)</strong> The scatterplot shows a strong negative, approximately linear relationship: runners with higher weekly mileage tend to finish considerably faster.</p>
@@ -5200,14 +5411,20 @@ F-statistic: 100 on 1 and [C] DF,  p-value: 3.16e-09</code></pre>
 </summary>
 <div class="content">
 <p><strong>(a)</strong>
-<span class="math display">\[[\mathbf{A}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 67.20 - (-2.80)(10) = 67.20 + 28.00 = 95.20\]</span>
+<span class="math display">\[\begin{aligned}
+[\mathbf{A}]\ \hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1 \bar{x} = 67.20 - (-2.80)(10) \\
+&amp;= 67.20 + 28.00 = 95.20
+\end{aligned}\]</span>
 <span class="math display">\[[\mathbf{B}]\ t = \frac{\hat{\beta}_1}{\text{SE}(\hat{\beta}_1)} = \frac{-2.80}{0.28} = -10.0\]</span>
 <span class="math display">\[[\mathbf{C}]\ \text{df} = n - 2 = 22 - 2 = 20\]</span></p>
 <p><strong>[A]</strong> <span class="math inline">\(= 95.20\)</span>; <strong>[B]</strong> <span class="math inline">\(= -10.0\)</span>; <strong>[C]</strong> <span class="math inline">\(= 20\)</span>.</p>
 <p><strong>(b)</strong> <span class="math inline">\(\widehat{\text{efficiency}} = 95.20 - 2.80 \times \text{age}\)</span>. Each additional year of machine age is associated with an average decrease of 2.80 percentage points in efficiency rating. The negative sign makes sense — older machines tend to wear down and operate less efficiently.</p>
 <p><strong>(c)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span>. The <span class="math inline">\(t\)</span>-statistic <span class="math inline">\([\mathbf{B}] = -10.0\)</span>, with <span class="math inline">\(p &lt; 0.001 &lt; 0.01\)</span>. We <strong>reject</strong> <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>. There is very strong evidence that machine age is a significant linear predictor of efficiency.</p>
 <p><strong>(d)</strong>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,20} \times \text{SE}(\hat{\beta}_1) = -2.80 \pm 2.086 \times 0.28 = -2.80 \pm 0.584\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,20} \times \text{SE}(\hat{\beta}_1) &amp;= -2.80 \pm 2.086 \times 0.28 \\
+&amp;= -2.80 \pm 0.584
+\end{aligned}\]</span>
 <span class="math display">\[95\%\ \text{CI for}\ \beta_1:\ (-3.384,\ -2.216)\]</span></p>
 <p><strong>(e)</strong> <span class="math inline">\(\hat{y} = 95.20 - 2.80(12) = 95.20 - 33.60 = 61.60\%\)</span>.</p>
 </div>
@@ -5264,7 +5481,10 @@ F-statistic: 81.0 on 1 and [B] DF,  p-value: 3.39e-07</code></pre>
 <p><strong>[A]</strong> <span class="math inline">\(= 0.50\)</span>; <strong>[B]</strong> <span class="math inline">\(= 14\)</span>.</p>
 <p><strong>(b)</strong> <span class="math inline">\(\widehat{\text{heating\_bill}} = 280.00 - 4.50 \times \text{temperature}\)</span>. Each additional degree Celsius in average daily high temperature is associated with an average decrease of $4.50 in the monthly heating bill. The negative sign makes sense — warmer weather reduces the need for home heating.</p>
 <p><strong>(c)</strong> Using <span class="math inline">\(\text{SE}(\hat{\beta}_1) = [\mathbf{A}] = 0.50\)</span> from part (a), with <span class="math inline">\(t_{0.025,\,14} = 2.145\)</span>:
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,14} \times \text{SE}(\hat{\beta}_1) = -4.50 \pm 2.145 \times 0.50 = -4.50 \pm 1.073\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,14} \times \text{SE}(\hat{\beta}_1) &amp;= -4.50 \pm 2.145 \times 0.50 \\
+&amp;= -4.50 \pm 1.073
+\end{aligned}\]</span>
 <span class="math display">\[95\%\ \text{CI for}\ \beta_1:\ (-5.573,\ -3.427)\]</span></p>
 <p><strong>(d)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span>. The <span class="math inline">\(F\)</span>-statistic from the output is <span class="math inline">\(81.0 &gt; F_{0.01,\,1,\,14} = 8.86\)</span>, so we <strong>reject</strong> <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.01\)</span>. There is very strong evidence that temperature is a significant linear predictor of monthly heating costs.</p>
 <p><strong>(e)</strong> <span class="math inline">\(\hat{y} = 280.00 - 4.50(5) = 280.00 - 22.50 = \$257.50\)</span>.</p>
@@ -5318,11 +5538,17 @@ F-statistic: 36.0 on 1 and 18 DF,  p-value: 1.13e-05</code></pre>
 <div class="content">
 <p><strong>(a)</strong>
 <span class="math display">\[[\mathbf{A}]\ \hat{\beta}_1 = t \times \text{SE}(\hat{\beta}_1) = -6.00 \times 0.020 = -0.12\]</span>
-<span class="math display">\[[\mathbf{B}]\ \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} = 2.60 - (-0.12)(10) = 2.60 + 1.20 = 3.80\]</span></p>
+<span class="math display">\[\begin{aligned}
+[\mathbf{B}]\ \hat{\beta}_0 &amp;= \bar{y} - \hat{\beta}_1 \bar{x} = 2.60 - (-0.12)(10) \\
+&amp;= 2.60 + 1.20 = 3.80
+\end{aligned}\]</span></p>
 <p><strong>[A]</strong> <span class="math inline">\(= -0.12\)</span>; <strong>[B]</strong> <span class="math inline">\(= 3.80\)</span>.</p>
 <p><strong>(b)</strong> <span class="math inline">\(\widehat{\text{rent}} = 3.80 - 0.12 \times \text{distance}\)</span>. Each additional km from the city centre is associated with an average decrease of $120 in monthly rent. The negative sign makes sense — apartments farther from the city centre are generally less expensive due to reduced convenience and longer commute times.</p>
 <p><strong>(c)</strong>
-<span class="math display">\[\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) = -0.12 \pm 2.101 \times 0.020 = -0.12 \pm 0.042\]</span>
+<span class="math display">\[\begin{aligned}
+\hat{\beta}_1 \pm t_{0.025,\,18} \times \text{SE}(\hat{\beta}_1) &amp;= -0.12 \pm 2.101 \times 0.020 \\
+&amp;= -0.12 \pm 0.042
+\end{aligned}\]</span>
 <span class="math display">\[95\%\ \text{CI for}\ \beta_1:\ (-0.162,\ -0.078)\]</span></p>
 <p><strong>(d)</strong> <span class="math inline">\(H_0: \beta_1 = 0\)</span> vs <span class="math inline">\(H_1: \beta_1 \neq 0\)</span>. The <span class="math inline">\(t\)</span>-statistic is <span class="math inline">\(-6.00\)</span> with <span class="math inline">\(p &lt; 0.001 &lt; 0.05\)</span>. We <strong>reject</strong> <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>. There is strong evidence that distance from the city centre is a significant linear predictor of monthly rent.</p>
 <p><strong>(e)</strong> <span class="math inline">\(\hat{y} = 3.80 - 0.12(25) = 3.80 - 3.00 = 0.80\)</span> ($1000s), i.e., $800/month.</p>
@@ -5379,9 +5605,22 @@ Question 44
 </summary>
 <div class="content">
 <p><strong>(a)</strong> <span class="math inline">\(\bar{x} = \dfrac{10+20+30+40+50}{5} = 30\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{25+20+17+12+11}{5} = \dfrac{85}{5} = 17\)</span></p>
-<p><span class="math display">\[S_{xx} = \sum(x_i-\bar{x})^2 = (-20)^2+(-10)^2+0^2+10^2+20^2 = 400+100+0+100+400 = 1000\]</span>
-<span class="math display">\[S_{xy} = \sum(x_i-\bar{x})(y_i-\bar{y}) = (-20)(8)+(-10)(3)+(0)(0)+(10)(-5)+(20)(-6) = -160-30+0-50-120 = -360\]</span></p>
-<p><span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-360}{1000} = -0.36, \qquad \hat{\beta}_0 = \bar{y}-\hat{\beta}_1\bar{x} = 17-(-0.36)(30) = 17+10.8 = 27.8\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+S_{xx} &amp;= \sum(x_i-\bar{x})^2 \\
+&amp;= (-20)^2+(-10)^2+0^2+10^2+20^2 \\
+&amp;= 400+100+0+100+400 = 1000
+\end{aligned}\]</span>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= \sum(x_i-\bar{x})(y_i-\bar{y}) \\
+&amp;= (-20)(8)+(-10)(3)+(0)(0) \\
+&amp;\quad +(10)(-5)+(20)(-6) \\
+&amp;= -160-30+0-50-120 = -360
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\hat{\beta}_1 &amp;= \frac{S_{xy}}{S_{xx}} = \frac{-360}{1000} = -0.36 \\
+\hat{\beta}_0 &amp;= \bar{y}-\hat{\beta}_1\bar{x} = 17-(-0.36)(30) \\
+&amp;= 17+10.8 = 27.8
+\end{aligned}\]</span></p>
 <p>Fitted equation: <span class="math inline">\(\hat{y} = 27.8 - 0.36x\)</span></p>
 <p><strong>(b)</strong> Two convenient points on the fitted line: at <span class="math inline">\(x=10\)</span>, <span class="math inline">\(\hat{y}=27.8-0.36(10)=24.2\)</span>; at <span class="math inline">\(x=50\)</span>, <span class="math inline">\(\hat{y}=27.8-0.36(50)=9.8\)</span>. Plotting the five data points and drawing a straight line through <span class="math inline">\((10,\,24.2)\)</span> and <span class="math inline">\((50,\,9.8)\)</span> should produce a sketch similar to the reference plot below. The relationship is <strong>negative and approximately linear</strong>: as burning time increases, candle height decreases fairly steadily, with the points scattered closely but not exactly on the line.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ch9q45sketch"></span>
@@ -5451,14 +5690,25 @@ Question 45
 <div class="content">
 <p><strong>(a)</strong> <span class="math inline">\(\bar{x} = \dfrac{1+2+3+4+5}{5} = 3\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{20+17+15+11+10}{5} = \dfrac{73}{5} = 14.6\)</span></p>
 <p><span class="math display">\[S_{xx} = (-2)^2+(-1)^2+0^2+1^2+2^2 = 10\]</span>
-<span class="math display">\[S_{xy} = (-2)(5.4)+(-1)(2.4)+(0)(0.4)+(1)(-3.6)+(2)(-4.6) = -10.8-2.4+0-3.6-9.2 = -26\]</span></p>
-<p><span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{-26}{10} = -2.6, \qquad \hat{\beta}_0 = \bar{y}-\hat{\beta}_1\bar{x} = 14.6-(-2.6)(3) = 14.6+7.8 = 22.4\]</span></p>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= (-2)(5.4)+(-1)(2.4)+(0)(0.4) \\
+&amp;\quad +(1)(-3.6)+(2)(-4.6) \\
+&amp;= -10.8-2.4+0-3.6-9.2 = -26
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\hat{\beta}_1 &amp;= \frac{S_{xy}}{S_{xx}} = \frac{-26}{10} = -2.6 \\
+\hat{\beta}_0 &amp;= \bar{y}-\hat{\beta}_1\bar{x} = 14.6-(-2.6)(3) \\
+&amp;= 14.6+7.8 = 22.4
+\end{aligned}\]</span></p>
 <p>Fitted equation: <span class="math inline">\(\hat{y} = 22.4 - 2.6x\)</span></p>
 <p><strong>(b)</strong> Each additional year of age is associated with an average <strong>decrease</strong> of $2,600 in the resale value of a car of this type.</p>
 <p><strong>(c)</strong> <span class="math inline">\(\hat{y} = 22.4-2.6(7) = 22.4-18.2 = 4.2\)</span> ($1000s), i.e. $4,200.</p>
 <p>Since <span class="math inline">\(x=7\)</span> lies <strong>outside</strong> the observed range <span class="math inline">\([1,5]\)</span>, this is <strong>extrapolation</strong> — the prediction assumes the linear decline continues at the same rate, which may not hold once a car is old enough to have negligible resale value.</p>
 <p><strong>(d)</strong>
-<span class="math display">\[\text{SSE} = S_{yy}-\hat{\beta}_1 S_{xy} = 69.2-(-2.6)(-26) = 69.2-67.6 = 1.6\]</span>
+<span class="math display">\[\begin{aligned}
+\text{SSE} &amp;= S_{yy}-\hat{\beta}_1 S_{xy} = 69.2-(-2.6)(-26) \\
+&amp;= 69.2-67.6 = 1.6
+\end{aligned}\]</span>
 <span class="math display">\[R^2 = 1-\frac{\text{SSE}}{S_{yy}} = 1-\frac{1.6}{69.2} \approx 0.977\]</span></p>
 <p>About 97.7% of the variability in resale value is explained by the linear relationship with age. This indicates a very strong, <strong>negative</strong> linear relationship: resale value declines consistently and predictably as a car gets older.</p>
 </div>
@@ -5518,8 +5768,15 @@ Question 46
 <div class="content">
 <p><strong>(a)</strong> <span class="math inline">\(\bar{x} = 3\)</span>, <span class="math inline">\(\quad\bar{y} = \dfrac{23+29+45+35+41}{5} = \dfrac{173}{5} = 34.6\)</span></p>
 <p><span class="math display">\[S_{xx} = 10\]</span>
-<span class="math display">\[S_{xy} = (-2)(-11.6)+(-1)(-5.6)+(0)(10.4)+(1)(0.4)+(2)(6.4) = 23.2+5.6+0+0.4+12.8 = 42\]</span></p>
-<p><span class="math display">\[\hat{\beta}_1 = \frac{42}{10} = 4.2, \qquad \hat{\beta}_0 = 34.6-4.2(3) = 34.6-12.6 = 22.0\]</span></p>
+<span class="math display">\[\begin{aligned}
+S_{xy} &amp;= (-2)(-11.6)+(-1)(-5.6)+(0)(10.4) \\
+&amp;\quad +(1)(0.4)+(2)(6.4) \\
+&amp;= 23.2+5.6+0+0.4+12.8 = 42
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\hat{\beta}_1 &amp;= \frac{42}{10} = 4.2 \\
+\hat{\beta}_0 &amp;= 34.6-4.2(3) = 34.6-12.6 = 22.0
+\end{aligned}\]</span></p>
 <p>Fitted equation: <span class="math inline">\(\hat{y} = 22.0+4.2x\)</span></p>
 <p><strong>(b)</strong></p>
 <table>
@@ -5674,6 +5931,7 @@ Figure 9.21: Four residual plots illustrating different diagnostic patterns.
 </div>
 </details>
 
+</div>
 </div>
             </section>
 

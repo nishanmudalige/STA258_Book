@@ -231,30 +231,30 @@ body { counter-reset: note; }
   font-family: inherit;
 }
 
-.param-table td {
+.param-table pd {
   padding: 0.5em;
   vertical-align: middle;
 }
 
 /* Horizontal rules between rows */
-.param-table tr + tr td {
+.param-table pd + tr pd {
   border-top: 1px solid #ddd;
 }
 
 /* Column widths and text alignment */
-.param-table td.term {
+.param-table pd.term {
   width: 45%;
   text-align: right;
   padding-right: 1em;
 }
 
-.param-table td.sep {
+.param-table pd.sep {
   width: 10%;
   text-align: center;
   white-space: nowrap;
 }
 
-.param-table td.alt {
+.param-table pd.alt {
   width: 45%;
   text-align: left;
   padding-left: 1em;
@@ -267,7 +267,7 @@ body { counter-reset: note; }
   background-color: transparent !important;
 }
 
-.param-table td {
+.param-table pd {
   background: transparent !important;
 }
 
@@ -453,6 +453,7 @@ details[data-type="hint"] summary {
 }
 details[data-type="hint"][open] summary { border-radius: 6px 6px 0 0; }
 details[data-type="hint"] .content {
+  overflow-x: auto;                     /* wide formulas scroll instead of being clipped */
   background: #fffde7;
   border: 1px solid #f9a825;
   border-top: none;
@@ -473,6 +474,7 @@ details[data-type="answer"] summary {
 }
 details[data-type="answer"][open] summary { border-radius: 6px 6px 0 0; }
 details[data-type="answer"] .content {
+  overflow-x: auto;                     /* wide formulas scroll instead of being clipped */
   background: #f1f8f1;
   border: 1px solid #43a047;
   border-top: none;

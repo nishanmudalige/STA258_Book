@@ -12,16 +12,19 @@ statistics from a sample.
 
 The main goal of hypothesis testing is to assess the strength of evidence against a null hypothesis, which is a statement of no effect or no difference. The alternative hypothesis represents the research hypothesis or the condition we are interested in testing.
 
-One of the steps in hypothesis testing is to calculate a p-value, which quantifies the evidence against the null hypothesis. The p-value is the probability, computed assuming that the null hypothesis $H_0$ is true, of obtaining a test statistic at least as extreme as the one observed, where "extreme" is measured in the direction (or directions) specified by the alternative hypothesis $H_a$.
+One of the steps in hypothesis testing is to calculate a p-value, which quantifies the evidence against the null hypothesis. The p-value is the probability of observing a test statistic at least as extreme as the one calculated from the sample data, assuming that the null hypothesis is true.
 
 ::: {.definition}
-The p-value of a hypothesis test is the probability, computed assuming that the null hypothesis $H_0$ is true, of obtaining a test statistic at least as extreme as the one calculated in Step 3, where "extreme" is measured in the direction (or directions) specified by the alternative hypothesis $H_a$.
+The p-value of a hypothesis test is the probability of observing a test statistic at least as extreme as the one calculated in step 3, assuming that the null hypothesis is true by pure chance alone.
 :::
 
 
 The procedure to conduct any hypothesis often follows a standard sequence of steps.
 
 ##### Steps {.unnumbered .unlisted}
+
+**[ [Reorder and start with checking assumptions first?] ]{style="color: red"}**
+
 
 1.  Decide on a level of significance ($\alpha$).
 
@@ -51,17 +54,17 @@ We will use the following notation for describing the null and alternative hypot
 
 <table class="param-table">
   <tr>
-    <td class="term">$\Theta$</td>
-    <td class="sep"> : </td>
-    <td class="alt">Parameter of interest.</td>
+    <pd class="term">$\Theta$</td>
+    <pd class="sep"> : </pd>
+    <pd class="alt">Parameter of interest.</pd>
   </tr>
 </table>
 
 <table class="param-table">
   <tr>
-    <td class="term">$\Theta_0$</td>
-    <td class="sep"> : </td>
-    <td class="alt">Numerical value hypothesized under the null hypothesis.</td>
+    <pd class="term">$\Theta_0$</td>
+    <pd class="sep"> : </pd>
+    <pd class="alt">Numerical value hypothesized under the null hypothesis.</pd>
   </tr>
 </table>
 
@@ -413,10 +416,10 @@ p
 
 **Step 5: Compare *p*-value to level of significance $\alpha$ and make a conclusion**
 
-- If the *p*-value $\leq \alpha$, we say there is sufficient evidence against $H_0$ and the hypothesis test rejects $H_0$
+- If the *p*-value $< \alpha$, we say there is sufficient evidence against $H_0$ and the hypothesis test rejects $H_0$
   in favor of $H_a$.
 
-- If the *p*-value $> \alpha$, then we say there is insufficient evidence against $H_0$ and we do not reject $H_0$ 
+- If the *p*-value $> \alpha$, thenwe say there is insufficient evidence against $H_0$ and we do not reject $H_0$ 
   (in this situation we can also say fail to reject $H_0$).
 
 <!-- **Note:** It is not good practice to give conclusions in the context of -->
@@ -430,11 +433,9 @@ p
 - It is not the probability that $H_0$ (null hypothesis: current belief)
   is true.
 
-- It is the conditional probability, given that $H_0$ is true, of
-  obtaining a test statistic as extreme as or more extreme than the
-  observed value, in the direction (or directions) specified by $H_a$.
-  We condition on $H_0$ because $H_0$ gives the parameter values needed
-  to compute this probability.
+- It is: P(observed statistic value --- $H_0$).
+  Given $H_0$ (the null hypothesis), because $H_0$ gives the parameter
+  values that we need to find required probability.
 
 - The p-value serves as a measure of the strength of the evidence against
   the null hypothesis (but it should not serve as a hard and fast rule
@@ -2096,25 +2097,25 @@ We will use the notation
 
 <table class="param-table">
   <tr>
-    <td class="term">$\Theta_1$</td>
-    <td class="sep"> : </td>
-    <td class="alt">Parameter of interest from Population 1.</td>
+    <pd class="term">$\Theta_1$</td>
+    <pd class="sep"> : </pd>
+    <pd class="alt">Parameter of interest from Population 1.</pd>
   </tr>
 </table>
 
 <table class="param-table">
   <tr>
-    <td class="term">$\Theta_2$</td>
-    <td class="sep"> : </td>
-    <td class="alt">Parameter of interest from Population 2.</td>
+    <pd class="term">$\Theta_2$</td>
+    <pd class="sep"> : </pd>
+    <pd class="alt">Parameter of interest from Population 2.</pd>
   </tr>
 </table>
 
 <table class="param-table">
   <tr>
-    <td class="term">$\Theta_0$</td>
-    <td class="sep"> : </td>
-    <td class="alt">Numerical value hypothesized under the null hypothesis.</td>
+    <pd class="term">$\Theta_0$</td>
+    <pd class="sep"> : </pd>
+    <pd class="alt">Numerical value hypothesized under the null hypothesis.</pd>
   </tr>
 </table>
 
@@ -4749,7 +4750,7 @@ result <- t.test(treated, control,
                  alternative = "greater")
 result
 # Paired t-test
-# t = 7.6215, df = 9, p-value = 0.00002
+# t = 7.6217, df = 9, p-value = 1.626e-05
 # alternative hypothesis: true mean difference is greater than 0
 # sample estimates:
 # mean difference
@@ -5884,7 +5885,7 @@ $$129-138=-9,\ \ 128-142=-14,\ \ 128-148=-20,\ \ 108-136=-28$$
 
 So the eight differences are $-6,\ -7,\ -7,\ -8,\ -9,\ -14,\ -20,\ -28$ (mg/dL).
 
-**(c)** The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, $-28$ and $-20$, sit below the reference line ($-28$ strongly so), while $-14$ lies approximately near the line rather than clearly below it. The middle differences ($-9$, $-8$, $-7$) sit above the line, and the two least negative differences ($-7$ and $-6$) curve back down toward the line at the top. This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only $n=8$ pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.
+**(c)** The Q-Q plot displays systematic curvature consistent with negative skew: the most negative differences fall below the reference line, the central observations tend to lie above or near it, and the upper tail is comparatively short. Specifically, the two most negative differences, $-28$ and $-20$, sit below the reference line ($-28$ strongly so), while $-14$ lies approximately near the line rather than clearly below it. The middle differences ($-9$, $-8$, $-7$) sit above the line, and the two least negative differences ($-7$ and $-6$) bend back down and fall below the line at the top ($-6$ lies about 4 mg/dL below it). This asymmetric shape — a long lower tail together with a short, compressed upper tail — is evidence of negative skew, though with only $n=8$ pairs this evidence should be interpreted cautiously rather than as definitive proof of the population shape.
 
 **(d)** Several features point towards skewness. The lower-tail departure involves more than a single value: among the three most negative differences — $-14$, $-20$, and $-28$ — the gaps widen ($-14$ to $-20$ is a gap of 6; $-20$ to $-28$ is a gap of 8), with $-20$ and $-28$ both below the reference line and $-28$ considerably more so. The upper tail is also compressed ($-7$ and $-6$ bend back below the line rather than continuing to track it). A single isolated outlier would instead look like one value breaking sharply away while the other points stayed close to a straight line. On the other hand, most of the lower-tail departure comes from just two pairs (pairs 7 and 8, $d = -20$ and $-28$), so the same plot could also be read as one or two unusually negative observations. With only $n = 8$ pairs, the plot cannot clearly separate these explanations: the pattern is more consistent with negative skew, possibly together with unusually negative values, than with random scatter, but neither reading is certain.
 

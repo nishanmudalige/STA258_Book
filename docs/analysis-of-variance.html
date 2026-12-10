@@ -584,7 +584,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.1.1" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#sec:LeastSquaresMethod"><i class="fa fa-check"></i><b>9.1.1</b> Least Squares Method</a></li>
 <li class="chapter" data-level="9.1.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#estimating-parameters-for-the-simple-linear-model"><i class="fa fa-check"></i><b>9.1.2</b> Estimating Parameters for the Simple Linear Model</a></li>
+<li class="chapter" data-level="9.1.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#measures-of-linear-relationship"><i class="fa fa-check"></i><b>9.1.3</b> Measures of Linear Relationship</a></li>
+<li class="chapter" data-level="9.1.4" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#sse-ssr-and-sst"><i class="fa fa-check"></i><b>9.1.4</b> SSE, SSR and SST</a></li>
 </ul></li>
+<li class="chapter" data-level="9.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#inference-for-simple-linear-regression"><i class="fa fa-check"></i><b>9.2</b> Inference for Simple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#estimating-variance-in-linear-regression"><i class="fa fa-check"></i><b>9.2.1</b> Estimating Variance in Linear Regression</a></li>
+<li class="chapter" data-level="9.2.2" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#confidence-intervals-and-hypothesis-tests"><i class="fa fa-check"></i><b>9.2.2</b> Confidence Intervals and Hypothesis Tests</a></li>
+<li class="chapter" data-level="9.2.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#anova-table-for-simple-linear-regression"><i class="fa fa-check"></i><b>9.2.3</b> ANOVA Table for Simple Linear Regression</a></li>
+<li class="chapter" data-level="9.2.4" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#residual-plots"><i class="fa fa-check"></i><b>9.2.4</b> Residual Plots</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="simple-linear-regression.html"><a href="simple-linear-regression.html#exercises-1"><i class="fa fa-check"></i><b>9.3</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html"><i class="fa fa-check"></i><b>10</b> Analysis of Categorical Data</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#multinomial-response-model"><i class="fa fa-check"></i><b>10.1</b> Multinomial Response Model</a></li>
+<li class="chapter" data-level="10.2" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#the-chi-square-test-for-goodness-of-fit"><i class="fa fa-check"></i><b>10.2</b> The Chi-square Test for Goodness of fit</a></li>
+<li class="chapter" data-level="10.3" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#sample-size-assumption"><i class="fa fa-check"></i><b>10.3</b> Sample Size Assumption</a></li>
+<li class="chapter" data-level="10.4" data-path="analysis-of-categorical-data.html"><a href="analysis-of-categorical-data.html#sec:ch10exercises"><i class="fa fa-check"></i><b>10.4</b> Exercises</a></li>
 </ul></li>
 </ul>
 
@@ -1058,36 +1075,36 @@ H_{a}: \mu_{C O L 1}, \mu_{C O L 2}, \mu_{C O L 3}, \text { are NOT all equal }
 <p>So for this one-factor ANOVA model, <span class="math inline">\(F_{*}=5.1428\)</span>.</p>
 <p><strong>Conclusion</strong></p>
 <p>If the null hypothesis is true, then the F-statistic should be a value from the <span class="math inline">\(F_{2,9}\)</span> distribution. Referring to the table that contains the upper 0.05 cut-off points of F distributions, we see that <span class="math inline">\(F_{(2,9), 0.05}=4.256\)</span>. Since 5.1428 is greater than 4.256 , this tells us that the F -statistic is in the upper 0.05 of the <span class="math inline">\(F_{2,9}\)</span> distribution. Therefore we reject the null hypothesis at the 0.05 significance level, and we conclude that the country means are not all the same. Thus, the prediction for the next sale in a known country is the mean of all the previous sales in that country.</p>
-<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="analysis-of-variance.html#cb141-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
-<span id="cb141-2"><a href="analysis-of-variance.html#cb141-2" tabindex="-1"></a>salesA<span class="ot">=</span><span class="fu">c</span>(<span class="dv">6</span>,<span class="dv">10</span>,<span class="dv">7</span>,<span class="dv">9</span>);</span>
-<span id="cb141-3"><a href="analysis-of-variance.html#cb141-3" tabindex="-1"></a>salesB<span class="ot">=</span><span class="fu">c</span> (<span class="dv">10</span>, <span class="dv">8</span>,<span class="dv">12</span>,<span class="dv">10</span>);</span>
-<span id="cb141-4"><a href="analysis-of-variance.html#cb141-4" tabindex="-1"></a>salesC<span class="ot">=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">13</span>,<span class="dv">11</span>,<span class="dv">10</span>);</span>
-<span id="cb141-5"><a href="analysis-of-variance.html#cb141-5" tabindex="-1"></a>sales<span class="ot">=</span><span class="fu">c</span>(salesA,salesB,salesC);</span>
-<span id="cb141-6"><a href="analysis-of-variance.html#cb141-6" tabindex="-1"></a>country<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">4</span>));</span>
-<span id="cb141-7"><a href="analysis-of-variance.html#cb141-7" tabindex="-1"></a><span class="fu">oneway.test</span>(sales<span class="sc">~</span>country,<span class="at">var.equal=</span><span class="cn">TRUE</span>);</span></code></pre></div>
-<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="analysis-of-variance.html#cb142-1" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb142-2"><a href="analysis-of-variance.html#cb142-2" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
-<span id="cb142-3"><a href="analysis-of-variance.html#cb142-3" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb142-4"><a href="analysis-of-variance.html#cb142-4" tabindex="-1"></a><span class="do">## data: sales and country</span></span>
-<span id="cb142-5"><a href="analysis-of-variance.html#cb142-5" tabindex="-1"></a><span class="do">## F = 5.1429, num df = 2, denom df = 9, p-value =</span></span>
-<span id="cb142-6"><a href="analysis-of-variance.html#cb142-6" tabindex="-1"></a><span class="do">## 0.0324</span></span></code></pre></div>
-<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="analysis-of-variance.html#cb143-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
-<span id="cb143-2"><a href="analysis-of-variance.html#cb143-2" tabindex="-1"></a><span class="co"># Another way: using lm;</span></span>
-<span id="cb143-3"><a href="analysis-of-variance.html#cb143-3" tabindex="-1"></a>salesA<span class="ot">=</span><span class="fu">c</span>(<span class="dv">6</span>,<span class="dv">10</span>,<span class="dv">7</span>,<span class="dv">9</span>);</span>
-<span id="cb143-4"><a href="analysis-of-variance.html#cb143-4" tabindex="-1"></a>salesB<span class="ot">=</span><span class="fu">c</span> (<span class="dv">10</span>, <span class="dv">8</span>,<span class="dv">12</span>,<span class="dv">10</span>);</span>
-<span id="cb143-5"><a href="analysis-of-variance.html#cb143-5" tabindex="-1"></a>salesC<span class="ot">=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">13</span>,<span class="dv">11</span>,<span class="dv">10</span>);</span>
-<span id="cb143-6"><a href="analysis-of-variance.html#cb143-6" tabindex="-1"></a>sales<span class="ot">=</span><span class="fu">c</span>(salesA,salesB,salesC);</span>
-<span id="cb143-7"><a href="analysis-of-variance.html#cb143-7" tabindex="-1"></a>country<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">4</span>));</span>
-<span id="cb143-8"><a href="analysis-of-variance.html#cb143-8" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(sales<span class="sc">~</span><span class="fu">factor</span>(country)));</span></code></pre></div>
-<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="analysis-of-variance.html#cb144-1" tabindex="-1"></a><span class="do">## Analysis of Variance Table</span></span>
-<span id="cb144-2"><a href="analysis-of-variance.html#cb144-2" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb144-3"><a href="analysis-of-variance.html#cb144-3" tabindex="-1"></a><span class="do">## Response: sales</span></span>
-<span id="cb144-4"><a href="analysis-of-variance.html#cb144-4" tabindex="-1"></a><span class="do">## Df Sum Sq Mean Sq F value Pr(&gt;F)</span></span>
-<span id="cb144-5"><a href="analysis-of-variance.html#cb144-5" tabindex="-1"></a><span class="do">## factor(country) 2 32 16.0000 5.1429 0.0324 *</span></span>
-<span id="cb144-6"><a href="analysis-of-variance.html#cb144-6" tabindex="-1"></a><span class="do">## Residuals 9 28 3.1111</span></span>
-<span id="cb144-7"><a href="analysis-of-variance.html#cb144-7" tabindex="-1"></a><span class="do">## ---</span></span>
-<span id="cb144-8"><a href="analysis-of-variance.html#cb144-8" tabindex="-1"></a><span class="do">## Signif. codes:</span></span>
-<span id="cb144-9"><a href="analysis-of-variance.html#cb144-9" tabindex="-1"></a><span class="do">## 0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="analysis-of-variance.html#cb135-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
+<span id="cb135-2"><a href="analysis-of-variance.html#cb135-2" tabindex="-1"></a>salesA<span class="ot">=</span><span class="fu">c</span>(<span class="dv">6</span>,<span class="dv">10</span>,<span class="dv">7</span>,<span class="dv">9</span>);</span>
+<span id="cb135-3"><a href="analysis-of-variance.html#cb135-3" tabindex="-1"></a>salesB<span class="ot">=</span><span class="fu">c</span> (<span class="dv">10</span>, <span class="dv">8</span>,<span class="dv">12</span>,<span class="dv">10</span>);</span>
+<span id="cb135-4"><a href="analysis-of-variance.html#cb135-4" tabindex="-1"></a>salesC<span class="ot">=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">13</span>,<span class="dv">11</span>,<span class="dv">10</span>);</span>
+<span id="cb135-5"><a href="analysis-of-variance.html#cb135-5" tabindex="-1"></a>sales<span class="ot">=</span><span class="fu">c</span>(salesA,salesB,salesC);</span>
+<span id="cb135-6"><a href="analysis-of-variance.html#cb135-6" tabindex="-1"></a>country<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">4</span>));</span>
+<span id="cb135-7"><a href="analysis-of-variance.html#cb135-7" tabindex="-1"></a><span class="fu">oneway.test</span>(sales<span class="sc">~</span>country,<span class="at">var.equal=</span><span class="cn">TRUE</span>);</span></code></pre></div>
+<div class="sourceCode" id="cb136"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb136-1"><a href="analysis-of-variance.html#cb136-1" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb136-2"><a href="analysis-of-variance.html#cb136-2" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
+<span id="cb136-3"><a href="analysis-of-variance.html#cb136-3" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb136-4"><a href="analysis-of-variance.html#cb136-4" tabindex="-1"></a><span class="do">## data: sales and country</span></span>
+<span id="cb136-5"><a href="analysis-of-variance.html#cb136-5" tabindex="-1"></a><span class="do">## F = 5.1429, num df = 2, denom df = 9, p-value =</span></span>
+<span id="cb136-6"><a href="analysis-of-variance.html#cb136-6" tabindex="-1"></a><span class="do">## 0.0324</span></span></code></pre></div>
+<div class="sourceCode" id="cb137"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb137-1"><a href="analysis-of-variance.html#cb137-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
+<span id="cb137-2"><a href="analysis-of-variance.html#cb137-2" tabindex="-1"></a><span class="co"># Another way: using lm;</span></span>
+<span id="cb137-3"><a href="analysis-of-variance.html#cb137-3" tabindex="-1"></a>salesA<span class="ot">=</span><span class="fu">c</span>(<span class="dv">6</span>,<span class="dv">10</span>,<span class="dv">7</span>,<span class="dv">9</span>);</span>
+<span id="cb137-4"><a href="analysis-of-variance.html#cb137-4" tabindex="-1"></a>salesB<span class="ot">=</span><span class="fu">c</span> (<span class="dv">10</span>, <span class="dv">8</span>,<span class="dv">12</span>,<span class="dv">10</span>);</span>
+<span id="cb137-5"><a href="analysis-of-variance.html#cb137-5" tabindex="-1"></a>salesC<span class="ot">=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">13</span>,<span class="dv">11</span>,<span class="dv">10</span>);</span>
+<span id="cb137-6"><a href="analysis-of-variance.html#cb137-6" tabindex="-1"></a>sales<span class="ot">=</span><span class="fu">c</span>(salesA,salesB,salesC);</span>
+<span id="cb137-7"><a href="analysis-of-variance.html#cb137-7" tabindex="-1"></a>country<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">4</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">4</span>));</span>
+<span id="cb137-8"><a href="analysis-of-variance.html#cb137-8" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(sales<span class="sc">~</span><span class="fu">factor</span>(country)));</span></code></pre></div>
+<div class="sourceCode" id="cb138"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb138-1"><a href="analysis-of-variance.html#cb138-1" tabindex="-1"></a><span class="do">## Analysis of Variance Table</span></span>
+<span id="cb138-2"><a href="analysis-of-variance.html#cb138-2" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb138-3"><a href="analysis-of-variance.html#cb138-3" tabindex="-1"></a><span class="do">## Response: sales</span></span>
+<span id="cb138-4"><a href="analysis-of-variance.html#cb138-4" tabindex="-1"></a><span class="do">## Df Sum Sq Mean Sq F value Pr(&gt;F)</span></span>
+<span id="cb138-5"><a href="analysis-of-variance.html#cb138-5" tabindex="-1"></a><span class="do">## factor(country) 2 32 16.0000 5.1429 0.0324 *</span></span>
+<span id="cb138-6"><a href="analysis-of-variance.html#cb138-6" tabindex="-1"></a><span class="do">## Residuals 9 28 3.1111</span></span>
+<span id="cb138-7"><a href="analysis-of-variance.html#cb138-7" tabindex="-1"></a><span class="do">## ---</span></span>
+<span id="cb138-8"><a href="analysis-of-variance.html#cb138-8" tabindex="-1"></a><span class="do">## Signif. codes:</span></span>
+<span id="cb138-9"><a href="analysis-of-variance.html#cb138-9" tabindex="-1"></a><span class="do">## 0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
 <p>Officially, to use the predictions from an ANOVA model, three assumptions about the populations from which the sample was taken must be satisfied:</p>
 <ol style="list-style-type: decimal">
 <li>Each population has a Normal distribution.</li>
@@ -1698,24 +1715,24 @@ F&gt;F_{0.05,2,15}=3.682
 \]</span></p>
 <p>Step 4. Conclusion.</p>
 <p>We found the value of the test statistic to be <span class="math inline">\(F=1.70\)</span>. Since <span class="math inline">\(F=1.70&lt;F_{0.05,2,15}=3.682\)</span>, we can’t reject <span class="math inline">\(H_{0}\)</span>. Thus, there is <strong>not</strong> evidence to infer that the average differences differ between the three brands.</p>
-<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="analysis-of-variance.html#cb145-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
-<span id="cb145-2"><a href="analysis-of-variance.html#cb145-2" tabindex="-1"></a>brand1<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>);</span>
-<span id="cb145-3"><a href="analysis-of-variance.html#cb145-3" tabindex="-1"></a>brand2<span class="ot">=</span><span class="fu">c</span> (<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">0</span>,<span class="dv">4</span>);</span>
-<span id="cb145-4"><a href="analysis-of-variance.html#cb145-4" tabindex="-1"></a>brand3<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>);</span>
-<span id="cb145-5"><a href="analysis-of-variance.html#cb145-5" tabindex="-1"></a>differences<span class="ot">=</span><span class="fu">c</span>(brand1,brand2,brand3);</span>
-<span id="cb145-6"><a href="analysis-of-variance.html#cb145-6" tabindex="-1"></a>brand<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">6</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">6</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">6</span>));</span>
-<span id="cb145-7"><a href="analysis-of-variance.html#cb145-7" tabindex="-1"></a><span class="fu">oneway.test</span>(differences<span class="sc">~</span>brand,<span class="at">var.equal=</span><span class="cn">TRUE</span>);</span></code></pre></div>
-<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="analysis-of-variance.html#cb146-1" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb146-2"><a href="analysis-of-variance.html#cb146-2" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
-<span id="cb146-3"><a href="analysis-of-variance.html#cb146-3" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb146-4"><a href="analysis-of-variance.html#cb146-4" tabindex="-1"></a><span class="do">## data: differences and brand</span></span>
-<span id="cb146-5"><a href="analysis-of-variance.html#cb146-5" tabindex="-1"></a><span class="do">## F = 1.6864, num df = 2, denom df = 15, p-value</span></span>
-<span id="cb146-6"><a href="analysis-of-variance.html#cb146-6" tabindex="-1"></a><span class="do">## = 0.2185</span></span>
-<span id="cb146-7"><a href="analysis-of-variance.html#cb146-7" tabindex="-1"></a><span class="do">##</span></span></code></pre></div>
+<div class="sourceCode" id="cb139"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb139-1"><a href="analysis-of-variance.html#cb139-1" tabindex="-1"></a><span class="co"># R Code;</span></span>
+<span id="cb139-2"><a href="analysis-of-variance.html#cb139-2" tabindex="-1"></a>brand1<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>);</span>
+<span id="cb139-3"><a href="analysis-of-variance.html#cb139-3" tabindex="-1"></a>brand2<span class="ot">=</span><span class="fu">c</span> (<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">0</span>,<span class="dv">4</span>);</span>
+<span id="cb139-4"><a href="analysis-of-variance.html#cb139-4" tabindex="-1"></a>brand3<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>);</span>
+<span id="cb139-5"><a href="analysis-of-variance.html#cb139-5" tabindex="-1"></a>differences<span class="ot">=</span><span class="fu">c</span>(brand1,brand2,brand3);</span>
+<span id="cb139-6"><a href="analysis-of-variance.html#cb139-6" tabindex="-1"></a>brand<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">6</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">6</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">6</span>));</span>
+<span id="cb139-7"><a href="analysis-of-variance.html#cb139-7" tabindex="-1"></a><span class="fu">oneway.test</span>(differences<span class="sc">~</span>brand,<span class="at">var.equal=</span><span class="cn">TRUE</span>);</span></code></pre></div>
+<div class="sourceCode" id="cb140"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb140-1"><a href="analysis-of-variance.html#cb140-1" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb140-2"><a href="analysis-of-variance.html#cb140-2" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
+<span id="cb140-3"><a href="analysis-of-variance.html#cb140-3" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb140-4"><a href="analysis-of-variance.html#cb140-4" tabindex="-1"></a><span class="do">## data: differences and brand</span></span>
+<span id="cb140-5"><a href="analysis-of-variance.html#cb140-5" tabindex="-1"></a><span class="do">## F = 1.6864, num df = 2, denom df = 15, p-value</span></span>
+<span id="cb140-6"><a href="analysis-of-variance.html#cb140-6" tabindex="-1"></a><span class="do">## = 0.2185</span></span>
+<span id="cb140-7"><a href="analysis-of-variance.html#cb140-7" tabindex="-1"></a><span class="do">##</span></span></code></pre></div>
 <p>Margarine example</p>
-<div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="analysis-of-variance.html#cb147-1" tabindex="-1"></a><span class="sc">&gt;</span> brand <span class="ot">=</span> <span class="fu">as.factor</span>(brand)</span>
-<span id="cb147-2"><a href="analysis-of-variance.html#cb147-2" tabindex="-1"></a><span class="sc">&gt;</span> anova_model <span class="ot">=</span> <span class="fu">aov</span>(differences <span class="sc">~</span> brand)</span>
-<span id="cb147-3"><a href="analysis-of-variance.html#cb147-3" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">anova</span>(anova_model)</span></code></pre></div>
+<div class="sourceCode" id="cb141"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb141-1"><a href="analysis-of-variance.html#cb141-1" tabindex="-1"></a><span class="sc">&gt;</span> brand <span class="ot">=</span> <span class="fu">as.factor</span>(brand)</span>
+<span id="cb141-2"><a href="analysis-of-variance.html#cb141-2" tabindex="-1"></a><span class="sc">&gt;</span> anova_model <span class="ot">=</span> <span class="fu">aov</span>(differences <span class="sc">~</span> brand)</span>
+<span id="cb141-3"><a href="analysis-of-variance.html#cb141-3" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">anova</span>(anova_model)</span></code></pre></div>
 <table>
 <thead>
 <tr class="header">
@@ -1750,39 +1767,39 @@ F&gt;F_{0.05,2,15}=3.682
 <p>The friendly folks a the Internal Revenue Service (IRS) in the United States and Canada Revenue Agency (CRA) are always looking for ways to improve the wording and format of its tax return forms. Three new forms have been developed recently. To determine which, if any, are superior to the current form, 120 individuals were asked to participate in an experiment. Each of the three new forms and the currently used form were filled out by 30 different people. The amount of time (in minutes) taken by each person to complete the task was recorded.
 What conclusions can be drawn from these data?</p>
 <p>R Code</p>
-<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="analysis-of-variance.html#cb148-1" tabindex="-1"></a></span>
-<span id="cb148-2"><a href="analysis-of-variance.html#cb148-2" tabindex="-1"></a><span class="co"># Step 1. Import the tax return forms data</span></span>
-<span id="cb148-3"><a href="analysis-of-variance.html#cb148-3" tabindex="-1"></a>forms_url <span class="ot">=</span> <span class="st">&quot;https://mcs.utm.utoronto.ca/~nosedal/data/tax-forms.txt&quot;</span></span>
-<span id="cb148-4"><a href="analysis-of-variance.html#cb148-4" tabindex="-1"></a></span>
-<span id="cb148-5"><a href="analysis-of-variance.html#cb148-5" tabindex="-1"></a>forms_data <span class="ot">=</span> <span class="fu">read.table</span>(forms_url, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb148-6"><a href="analysis-of-variance.html#cb148-6" tabindex="-1"></a></span>
-<span id="cb148-7"><a href="analysis-of-variance.html#cb148-7" tabindex="-1"></a><span class="fu">names</span>(forms_data)</span>
-<span id="cb148-8"><a href="analysis-of-variance.html#cb148-8" tabindex="-1"></a>forms_data[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb142"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb142-1"><a href="analysis-of-variance.html#cb142-1" tabindex="-1"></a></span>
+<span id="cb142-2"><a href="analysis-of-variance.html#cb142-2" tabindex="-1"></a><span class="co"># Step 1. Import the tax return forms data</span></span>
+<span id="cb142-3"><a href="analysis-of-variance.html#cb142-3" tabindex="-1"></a>forms_url <span class="ot">=</span> <span class="st">&quot;https://mcs.utm.utoronto.ca/~nosedal/data/tax-forms.txt&quot;</span></span>
+<span id="cb142-4"><a href="analysis-of-variance.html#cb142-4" tabindex="-1"></a></span>
+<span id="cb142-5"><a href="analysis-of-variance.html#cb142-5" tabindex="-1"></a>forms_data <span class="ot">=</span> <span class="fu">read.table</span>(forms_url, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb142-6"><a href="analysis-of-variance.html#cb142-6" tabindex="-1"></a></span>
+<span id="cb142-7"><a href="analysis-of-variance.html#cb142-7" tabindex="-1"></a><span class="fu">names</span>(forms_data)</span>
+<span id="cb142-8"><a href="analysis-of-variance.html#cb142-8" tabindex="-1"></a>forms_data[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, ]</span></code></pre></div>
 <p>R Code</p>
-<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="analysis-of-variance.html#cb149-1" tabindex="-1"></a><span class="do">## [1] &quot;Form1&quot; &quot;Form2&quot; &quot;Form3&quot; &quot;Form4&quot;</span></span>
-<span id="cb149-2"><a href="analysis-of-variance.html#cb149-2" tabindex="-1"></a><span class="do">##   Form1 Form2 Form3 Form4</span></span>
-<span id="cb149-3"><a href="analysis-of-variance.html#cb149-3" tabindex="-1"></a><span class="do">## 1    23    88   116   103</span></span>
-<span id="cb149-4"><a href="analysis-of-variance.html#cb149-4" tabindex="-1"></a><span class="do">## 2    59   114   123   122</span></span>
-<span id="cb149-5"><a href="analysis-of-variance.html#cb149-5" tabindex="-1"></a><span class="do">## 3    68    81    64   105</span></span>
-<span id="cb149-6"><a href="analysis-of-variance.html#cb149-6" tabindex="-1"></a><span class="do">## 4   122    41   136    73</span></span></code></pre></div>
+<div class="sourceCode" id="cb143"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb143-1"><a href="analysis-of-variance.html#cb143-1" tabindex="-1"></a><span class="do">## [1] &quot;Form1&quot; &quot;Form2&quot; &quot;Form3&quot; &quot;Form4&quot;</span></span>
+<span id="cb143-2"><a href="analysis-of-variance.html#cb143-2" tabindex="-1"></a><span class="do">##   Form1 Form2 Form3 Form4</span></span>
+<span id="cb143-3"><a href="analysis-of-variance.html#cb143-3" tabindex="-1"></a><span class="do">## 1    23    88   116   103</span></span>
+<span id="cb143-4"><a href="analysis-of-variance.html#cb143-4" tabindex="-1"></a><span class="do">## 2    59   114   123   122</span></span>
+<span id="cb143-5"><a href="analysis-of-variance.html#cb143-5" tabindex="-1"></a><span class="do">## 3    68    81    64   105</span></span>
+<span id="cb143-6"><a href="analysis-of-variance.html#cb143-6" tabindex="-1"></a><span class="do">## 4   122    41   136    73</span></span></code></pre></div>
 <p>R Code</p>
-<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="analysis-of-variance.html#cb150-1" tabindex="-1"></a><span class="co">#Step 2. ANOVA;</span></span>
-<span id="cb150-2"><a href="analysis-of-variance.html#cb150-2" tabindex="-1"></a>time1<span class="ot">=</span>forms_data<span class="sc">$</span>Form1;</span>
-<span id="cb150-3"><a href="analysis-of-variance.html#cb150-3" tabindex="-1"></a>time2<span class="ot">=</span>forms_data<span class="sc">$</span>Form2;</span>
-<span id="cb150-4"><a href="analysis-of-variance.html#cb150-4" tabindex="-1"></a>time3<span class="ot">=</span>forms_data<span class="sc">$</span>Form3;</span>
-<span id="cb150-5"><a href="analysis-of-variance.html#cb150-5" tabindex="-1"></a>time4<span class="ot">=</span>forms_data<span class="sc">$</span>Form4;</span>
-<span id="cb150-6"><a href="analysis-of-variance.html#cb150-6" tabindex="-1"></a><span class="fu">length</span>(forms_data<span class="sc">$</span>Form1);</span>
-<span id="cb150-7"><a href="analysis-of-variance.html#cb150-7" tabindex="-1"></a>times<span class="ot">=</span><span class="fu">c</span>(time1,time2,time3,time4);</span>
-<span id="cb150-8"><a href="analysis-of-variance.html#cb150-8" tabindex="-1"></a>forms<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">4</span>,<span class="dv">30</span>));</span>
-<span id="cb150-9"><a href="analysis-of-variance.html#cb150-9" tabindex="-1"></a><span class="fu">oneway.test</span>(times<span class="sc">~</span>forms,<span class="at">var.equal=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb144"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb144-1"><a href="analysis-of-variance.html#cb144-1" tabindex="-1"></a><span class="co">#Step 2. ANOVA;</span></span>
+<span id="cb144-2"><a href="analysis-of-variance.html#cb144-2" tabindex="-1"></a>time1<span class="ot">=</span>forms_data<span class="sc">$</span>Form1;</span>
+<span id="cb144-3"><a href="analysis-of-variance.html#cb144-3" tabindex="-1"></a>time2<span class="ot">=</span>forms_data<span class="sc">$</span>Form2;</span>
+<span id="cb144-4"><a href="analysis-of-variance.html#cb144-4" tabindex="-1"></a>time3<span class="ot">=</span>forms_data<span class="sc">$</span>Form3;</span>
+<span id="cb144-5"><a href="analysis-of-variance.html#cb144-5" tabindex="-1"></a>time4<span class="ot">=</span>forms_data<span class="sc">$</span>Form4;</span>
+<span id="cb144-6"><a href="analysis-of-variance.html#cb144-6" tabindex="-1"></a><span class="fu">length</span>(forms_data<span class="sc">$</span>Form1);</span>
+<span id="cb144-7"><a href="analysis-of-variance.html#cb144-7" tabindex="-1"></a>times<span class="ot">=</span><span class="fu">c</span>(time1,time2,time3,time4);</span>
+<span id="cb144-8"><a href="analysis-of-variance.html#cb144-8" tabindex="-1"></a>forms<span class="ot">=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">30</span>),<span class="fu">rep</span>(<span class="dv">4</span>,<span class="dv">30</span>));</span>
+<span id="cb144-9"><a href="analysis-of-variance.html#cb144-9" tabindex="-1"></a><span class="fu">oneway.test</span>(times<span class="sc">~</span>forms,<span class="at">var.equal=</span><span class="cn">TRUE</span>)</span></code></pre></div>
 <p>R Code</p>
-<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="analysis-of-variance.html#cb151-1" tabindex="-1"></a><span class="do">## [1] 30</span></span>
-<span id="cb151-2"><a href="analysis-of-variance.html#cb151-2" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb151-3"><a href="analysis-of-variance.html#cb151-3" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
-<span id="cb151-4"><a href="analysis-of-variance.html#cb151-4" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb151-5"><a href="analysis-of-variance.html#cb151-5" tabindex="-1"></a><span class="do">## data: times and forms</span></span>
-<span id="cb151-6"><a href="analysis-of-variance.html#cb151-6" tabindex="-1"></a><span class="do">## F = 2.9358, num df = 3, denom df = 116, p-value</span></span>
-<span id="cb151-7"><a href="analysis-of-variance.html#cb151-7" tabindex="-1"></a><span class="do">## = 0.03632</span></span></code></pre></div>
+<div class="sourceCode" id="cb145"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb145-1"><a href="analysis-of-variance.html#cb145-1" tabindex="-1"></a><span class="do">## [1] 30</span></span>
+<span id="cb145-2"><a href="analysis-of-variance.html#cb145-2" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb145-3"><a href="analysis-of-variance.html#cb145-3" tabindex="-1"></a><span class="do">## One-way analysis of means</span></span>
+<span id="cb145-4"><a href="analysis-of-variance.html#cb145-4" tabindex="-1"></a><span class="do">##</span></span>
+<span id="cb145-5"><a href="analysis-of-variance.html#cb145-5" tabindex="-1"></a><span class="do">## data: times and forms</span></span>
+<span id="cb145-6"><a href="analysis-of-variance.html#cb145-6" tabindex="-1"></a><span class="do">## F = 2.9358, num df = 3, denom df = 116, p-value</span></span>
+<span id="cb145-7"><a href="analysis-of-variance.html#cb145-7" tabindex="-1"></a><span class="do">## = 0.03632</span></span></code></pre></div>
 </div>
 </div>
 <div id="assumptions-of-one-way-anova" class="section level2 hasAnchor" number="8.6">
@@ -1890,18 +1907,18 @@ Y_{ij} = \mu_i + \epsilon_{ij} \quad \text{with} \quad \epsilon_{ij} \sim \mathc
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="analysis-of-variance.html#cb152-1" tabindex="-1"></a>cost_bumper1 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">610</span>, <span class="dv">354</span>, <span class="dv">234</span>, <span class="dv">399</span>, <span class="dv">278</span>, <span class="dv">358</span>, <span class="dv">379</span>, <span class="dv">548</span>, <span class="dv">196</span>, <span class="dv">444</span>)</span>
-<span id="cb152-2"><a href="analysis-of-variance.html#cb152-2" tabindex="-1"></a>cost_bumper2 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">404</span>, <span class="dv">663</span>, <span class="dv">521</span>, <span class="dv">518</span>, <span class="dv">499</span>, <span class="dv">374</span>, <span class="dv">562</span>, <span class="dv">505</span>, <span class="dv">375</span>, <span class="dv">438</span>)</span>
-<span id="cb152-3"><a href="analysis-of-variance.html#cb152-3" tabindex="-1"></a>cost_bumper3 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">599</span>, <span class="dv">426</span>, <span class="dv">429</span>, <span class="dv">621</span>, <span class="dv">426</span>, <span class="dv">414</span>, <span class="dv">332</span>, <span class="dv">460</span>, <span class="dv">494</span>, <span class="dv">637</span>)</span>
-<span id="cb152-4"><a href="analysis-of-variance.html#cb152-4" tabindex="-1"></a>cost_bumper4 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">272</span>, <span class="dv">405</span>, <span class="dv">197</span>, <span class="dv">363</span>, <span class="dv">297</span>, <span class="dv">538</span>, <span class="dv">181</span>, <span class="dv">318</span>, <span class="dv">412</span>, <span class="dv">499</span>)</span>
-<span id="cb152-5"><a href="analysis-of-variance.html#cb152-5" tabindex="-1"></a>bumper_data <span class="ot">=</span> <span class="fu">rbind</span>(</span>
-<span id="cb152-6"><a href="analysis-of-variance.html#cb152-6" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper1, <span class="at">type =</span> <span class="st">&quot;Bumper 1&quot;</span>),</span>
-<span id="cb152-7"><a href="analysis-of-variance.html#cb152-7" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper2, <span class="at">type =</span> <span class="st">&quot;Bumper 2&quot;</span>),</span>
-<span id="cb152-8"><a href="analysis-of-variance.html#cb152-8" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper3, <span class="at">type =</span> <span class="st">&quot;Bumper 3&quot;</span>),</span>
-<span id="cb152-9"><a href="analysis-of-variance.html#cb152-9" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper4, <span class="at">type =</span> <span class="st">&quot;Bumper 4&quot;</span>)</span>
-<span id="cb152-10"><a href="analysis-of-variance.html#cb152-10" tabindex="-1"></a>)</span>
-<span id="cb152-11"><a href="analysis-of-variance.html#cb152-11" tabindex="-1"></a><span class="co"># data in long form at</span></span>
-<span id="cb152-12"><a href="analysis-of-variance.html#cb152-12" tabindex="-1"></a>bumper_data</span></code></pre></div>
+<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="analysis-of-variance.html#cb146-1" tabindex="-1"></a>cost_bumper1 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">610</span>, <span class="dv">354</span>, <span class="dv">234</span>, <span class="dv">399</span>, <span class="dv">278</span>, <span class="dv">358</span>, <span class="dv">379</span>, <span class="dv">548</span>, <span class="dv">196</span>, <span class="dv">444</span>)</span>
+<span id="cb146-2"><a href="analysis-of-variance.html#cb146-2" tabindex="-1"></a>cost_bumper2 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">404</span>, <span class="dv">663</span>, <span class="dv">521</span>, <span class="dv">518</span>, <span class="dv">499</span>, <span class="dv">374</span>, <span class="dv">562</span>, <span class="dv">505</span>, <span class="dv">375</span>, <span class="dv">438</span>)</span>
+<span id="cb146-3"><a href="analysis-of-variance.html#cb146-3" tabindex="-1"></a>cost_bumper3 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">599</span>, <span class="dv">426</span>, <span class="dv">429</span>, <span class="dv">621</span>, <span class="dv">426</span>, <span class="dv">414</span>, <span class="dv">332</span>, <span class="dv">460</span>, <span class="dv">494</span>, <span class="dv">637</span>)</span>
+<span id="cb146-4"><a href="analysis-of-variance.html#cb146-4" tabindex="-1"></a>cost_bumper4 <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">272</span>, <span class="dv">405</span>, <span class="dv">197</span>, <span class="dv">363</span>, <span class="dv">297</span>, <span class="dv">538</span>, <span class="dv">181</span>, <span class="dv">318</span>, <span class="dv">412</span>, <span class="dv">499</span>)</span>
+<span id="cb146-5"><a href="analysis-of-variance.html#cb146-5" tabindex="-1"></a>bumper_data <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb146-6"><a href="analysis-of-variance.html#cb146-6" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper1, <span class="at">type =</span> <span class="st">&quot;Bumper 1&quot;</span>),</span>
+<span id="cb146-7"><a href="analysis-of-variance.html#cb146-7" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper2, <span class="at">type =</span> <span class="st">&quot;Bumper 2&quot;</span>),</span>
+<span id="cb146-8"><a href="analysis-of-variance.html#cb146-8" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper3, <span class="at">type =</span> <span class="st">&quot;Bumper 3&quot;</span>),</span>
+<span id="cb146-9"><a href="analysis-of-variance.html#cb146-9" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">cost =</span> cost_bumper4, <span class="at">type =</span> <span class="st">&quot;Bumper 4&quot;</span>)</span>
+<span id="cb146-10"><a href="analysis-of-variance.html#cb146-10" tabindex="-1"></a>)</span>
+<span id="cb146-11"><a href="analysis-of-variance.html#cb146-11" tabindex="-1"></a><span class="co"># data in long form at</span></span>
+<span id="cb146-12"><a href="analysis-of-variance.html#cb146-12" tabindex="-1"></a>bumper_data</span></code></pre></div>
 <pre><code>##    cost     type
 ## 1   610 Bumper 1
 ## 2   354 Bumper 1
@@ -1943,11 +1960,11 @@ Y_{ij} = \mu_i + \epsilon_{ij} \quad \text{with} \quad \epsilon_{ij} \sim \mathc
 ## 38  318 Bumper 4
 ## 39  412 Bumper 4
 ## 40  499 Bumper 4</code></pre>
-<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="analysis-of-variance.html#cb154-1" tabindex="-1"></a><span class="fu">library</span>(mosaic)</span>
-<span id="cb154-2"><a href="analysis-of-variance.html#cb154-2" tabindex="-1"></a>result <span class="ot">=</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(cost_bumper1, cost_bumper2,</span>
-<span id="cb154-3"><a href="analysis-of-variance.html#cb154-3" tabindex="-1"></a>    cost_bumper3, cost_bumper4), fav_stats))</span>
-<span id="cb154-4"><a href="analysis-of-variance.html#cb154-4" tabindex="-1"></a><span class="fu">rownames</span>(result) <span class="ot">=</span> <span class="fu">paste</span>(<span class="st">&quot;Bumper&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
-<span id="cb154-5"><a href="analysis-of-variance.html#cb154-5" tabindex="-1"></a>result</span></code></pre></div>
+<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="analysis-of-variance.html#cb148-1" tabindex="-1"></a><span class="fu">library</span>(mosaic)</span>
+<span id="cb148-2"><a href="analysis-of-variance.html#cb148-2" tabindex="-1"></a>result <span class="ot">=</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(cost_bumper1, cost_bumper2,</span>
+<span id="cb148-3"><a href="analysis-of-variance.html#cb148-3" tabindex="-1"></a>    cost_bumper3, cost_bumper4), fav_stats))</span>
+<span id="cb148-4"><a href="analysis-of-variance.html#cb148-4" tabindex="-1"></a><span class="fu">rownames</span>(result) <span class="ot">=</span> <span class="fu">paste</span>(<span class="st">&quot;Bumper&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb148-5"><a href="analysis-of-variance.html#cb148-5" tabindex="-1"></a>result</span></code></pre></div>
 <table style="width:100%;">
 <colgroup>
 <col width="10%" />
@@ -2026,11 +2043,11 @@ Y_{ij} = \mu_i + \epsilon_{ij} \quad \text{with} \quad \epsilon_{ij} \sim \mathc
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="analysis-of-variance.html#cb155-1" tabindex="-1"></a><span class="co"># Create ANOVA model</span></span>
-<span id="cb155-2"><a href="analysis-of-variance.html#cb155-2" tabindex="-1"></a>bumper_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(cost <span class="sc">~</span> type, <span class="at">data =</span> bumper_data)</span>
-<span id="cb155-3"><a href="analysis-of-variance.html#cb155-3" tabindex="-1"></a></span>
-<span id="cb155-4"><a href="analysis-of-variance.html#cb155-4" tabindex="-1"></a><span class="co"># Display ANOVA table</span></span>
-<span id="cb155-5"><a href="analysis-of-variance.html#cb155-5" tabindex="-1"></a><span class="fu">anova</span>(bumper_model)</span></code></pre></div>
+<div class="sourceCode" id="cb149"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb149-1"><a href="analysis-of-variance.html#cb149-1" tabindex="-1"></a><span class="co"># Create ANOVA model</span></span>
+<span id="cb149-2"><a href="analysis-of-variance.html#cb149-2" tabindex="-1"></a>bumper_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(cost <span class="sc">~</span> type, <span class="at">data =</span> bumper_data)</span>
+<span id="cb149-3"><a href="analysis-of-variance.html#cb149-3" tabindex="-1"></a></span>
+<span id="cb149-4"><a href="analysis-of-variance.html#cb149-4" tabindex="-1"></a><span class="co"># Display ANOVA table</span></span>
+<span id="cb149-5"><a href="analysis-of-variance.html#cb149-5" tabindex="-1"></a><span class="fu">anova</span>(bumper_model)</span></code></pre></div>
 <pre><code>## Analysis of Variance Table
 ## 
 ## Response: cost
@@ -2162,8 +2179,8 @@ If we perform the LSD procedure with the Bonferroni adjustment, the number of pa
 <span class="math display">\[
 t_{\alpha/2,\, n-k} = t_{0.00415, 36} = 2.7935 \quad \text{(using R)}
 \]</span></p>
-<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="analysis-of-variance.html#cb157-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.00415</span>, <span class="dv">36</span>)</span>
-<span id="cb157-2"><a href="analysis-of-variance.html#cb157-2" tabindex="-1"></a><span class="do">## [1] 2.793555</span></span></code></pre></div>
+<div class="sourceCode" id="cb151"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb151-1"><a href="analysis-of-variance.html#cb151-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.00415</span>, <span class="dv">36</span>)</span>
+<span id="cb151-2"><a href="analysis-of-variance.html#cb151-2" tabindex="-1"></a><span class="do">## [1] 2.793555</span></span></code></pre></div>
 <p><span class="math display">\[
 LSD = t_{\alpha/2} \sqrt{ MSE \left( \frac{1}{n_i} + \frac{1}{n_j} \right) }
 \approx 2.7935 \cdot \sqrt{ 12399 \left( \frac{1}{10} + \frac{1}{10} \right) }
@@ -2172,11 +2189,11 @@ LSD = t_{\alpha/2} \sqrt{ MSE \left( \frac{1}{n_i} + \frac{1}{n_j} \right) }
 <p>Now no pair of means differ because all the absolute values of the differences between sample means are less than 139.1095.
 The drawback to the LSD procedure is that we increase the probability of at least one Type I error. The Bonferroni adjustment corrects this problem.</p>
 <p>Bumper example</p>
-<div class="sourceCode" id="cb158"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb158-1"><a href="analysis-of-variance.html#cb158-1" tabindex="-1"></a><span class="fu">library</span>(mosaic)</span>
-<span id="cb158-2"><a href="analysis-of-variance.html#cb158-2" tabindex="-1"></a>result <span class="ot">=</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(cost_bumper1, cost_bumper2,</span>
-<span id="cb158-3"><a href="analysis-of-variance.html#cb158-3" tabindex="-1"></a>    cost_bumper3, cost_bumper4), fav_stats))</span>
-<span id="cb158-4"><a href="analysis-of-variance.html#cb158-4" tabindex="-1"></a><span class="fu">rownames</span>(result) <span class="ot">=</span> <span class="fu">paste</span>(<span class="st">&quot;Bumper&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
-<span id="cb158-5"><a href="analysis-of-variance.html#cb158-5" tabindex="-1"></a>result</span></code></pre></div>
+<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="analysis-of-variance.html#cb152-1" tabindex="-1"></a><span class="fu">library</span>(mosaic)</span>
+<span id="cb152-2"><a href="analysis-of-variance.html#cb152-2" tabindex="-1"></a>result <span class="ot">=</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">list</span>(cost_bumper1, cost_bumper2,</span>
+<span id="cb152-3"><a href="analysis-of-variance.html#cb152-3" tabindex="-1"></a>    cost_bumper3, cost_bumper4), fav_stats))</span>
+<span id="cb152-4"><a href="analysis-of-variance.html#cb152-4" tabindex="-1"></a><span class="fu">rownames</span>(result) <span class="ot">=</span> <span class="fu">paste</span>(<span class="st">&quot;Bumper&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb152-5"><a href="analysis-of-variance.html#cb152-5" tabindex="-1"></a>result</span></code></pre></div>
 <table>
 <colgroup>
 <col width="4%" />
@@ -2274,8 +2291,8 @@ Figure 8.2: 95% Confidence Intervals for Mean Cost by Bumper Group
 (380 - 485.9) \pm t_{(36,\ 0.025)} \cdot \sqrt{12399 \left( \frac{1}{10} + \frac{1}{10} \right)}
 \]</span></p>
 <p>From R:</p>
-<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="analysis-of-variance.html#cb159-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.025</span>, <span class="dv">36</span>)</span>
-<span id="cb159-2"><a href="analysis-of-variance.html#cb159-2" tabindex="-1"></a><span class="do">## [1] 2.028</span></span></code></pre></div>
+<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="analysis-of-variance.html#cb153-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.025</span>, <span class="dv">36</span>)</span>
+<span id="cb153-2"><a href="analysis-of-variance.html#cb153-2" tabindex="-1"></a><span class="do">## [1] 2.028</span></span></code></pre></div>
 <p><span class="math display">\[
 = -105.9 \pm 2.028 \cdot \sqrt{12399 \cdot \left( \frac{1}{10} + \frac{1}{10} \right)}
 \]</span></p>
@@ -2304,8 +2321,8 @@ Fisher’s LSD suggests <span class="math inline">\(\mu_2 &gt; \mu_1\)</span></p
 \alpha/2m = \frac{0.05}{2 \times 6} = 0.004167
 \]</span></p>
 <p>From R:</p>
-<div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="analysis-of-variance.html#cb160-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.004167</span>, <span class="dv">36</span>)</span>
-<span id="cb160-2"><a href="analysis-of-variance.html#cb160-2" tabindex="-1"></a><span class="do">## [1] 2.79197</span></span></code></pre></div>
+<div class="sourceCode" id="cb154"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb154-1"><a href="analysis-of-variance.html#cb154-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.004167</span>, <span class="dv">36</span>)</span>
+<span id="cb154-2"><a href="analysis-of-variance.html#cb154-2" tabindex="-1"></a><span class="do">## [1] 2.79197</span></span></code></pre></div>
 <p><span class="math display">\[
 = -105.9 \pm 2.79197 \cdot \sqrt{12399 \left( \frac{1}{10} + \frac{1}{10} \right)}
 = -105.9 \pm 139.0338
@@ -2329,9 +2346,9 @@ Figure 8.3: Comparison of LSD and Bonferroni Confidence Intervals for <span clas
 </div>
 <p>Using <code>DescTools::PostHocTest()</code> for Fisher’s LSD</p>
 <p>We perform Fisher’s LSD post-hoc test using the <code>DescTools</code> package:</p>
-<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="analysis-of-variance.html#cb161-1" tabindex="-1"></a><span class="fu">library</span>(DescTools)</span>
-<span id="cb161-2"><a href="analysis-of-variance.html#cb161-2" tabindex="-1"></a></span>
-<span id="cb161-3"><a href="analysis-of-variance.html#cb161-3" tabindex="-1"></a><span class="fu">PostHocTest</span>(bumper_model, <span class="at">method =</span> <span class="st">&quot;lsd&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="analysis-of-variance.html#cb155-1" tabindex="-1"></a><span class="fu">library</span>(DescTools)</span>
+<span id="cb155-2"><a href="analysis-of-variance.html#cb155-2" tabindex="-1"></a></span>
+<span id="cb155-3"><a href="analysis-of-variance.html#cb155-3" tabindex="-1"></a><span class="fu">PostHocTest</span>(bumper_model, <span class="at">method =</span> <span class="st">&quot;lsd&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##   Posthoc multiple comparisons of means : Fisher LSD 
 ##     95% family-wise confidence level
@@ -2407,8 +2424,8 @@ Figure 8.3: Comparison of LSD and Bonferroni Confidence Intervals for <span clas
 <p>Signif. codes: 0 ‘<em><strong>’ 0.001 ‘</strong>’ 0.01 ‘</em>’ 0.05 ‘.’ 0.1 ‘ ’ 1</p>
 <p>Using <code>DescTools::PostHocTest()</code> for Bonferroni Correction</p>
 <p>We perform a Bonferroni-adjusted post-hoc test using the <code>DescTools</code> package:</p>
-<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="analysis-of-variance.html#cb163-1" tabindex="-1"></a><span class="fu">library</span>(DescTools)</span>
-<span id="cb163-2"><a href="analysis-of-variance.html#cb163-2" tabindex="-1"></a><span class="fu">PostHocTest</span>(bumper_model, <span class="at">method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="analysis-of-variance.html#cb157-1" tabindex="-1"></a><span class="fu">library</span>(DescTools)</span>
+<span id="cb157-2"><a href="analysis-of-variance.html#cb157-2" tabindex="-1"></a><span class="fu">PostHocTest</span>(bumper_model, <span class="at">method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span></code></pre></div>
 <p>This returns the following multiple comparisons of means:</p>
 <p>95% Family-wise Confidence Level – Bonferroni</p>
 <table>
@@ -2509,7 +2526,7 @@ Figure 8.3: Comparison of LSD and Bonferroni Confidence Intervals for <span clas
 <p>An apple juice manufacturer has developed a new product - a liquid concentrate that, when mixed with water, produces 1 liter of apple juice. The product has several attractive features. First, it is more convenient that canned apple juice. Second, because the apple juice that is sold in cans is actually made from concentrate, the quality of the new product is at least as high as canned apple juice. Third, the cost of the new product is slightly lower than canned apple juice. The marketing manager has to decide how to market the new product. She can create advertising that emphasizes convenience, quality, or price.</p>
 <p>To facilitate a decision, she conducts an experiment. In three different cities that are similar in size and demographic makeup, she launches the product with advertising stressing the convenience of the liquid concentrate in one city. In the second city, the advertisements emphasize the quality of the product. Advertising that highlights the relatively low cost of the liquid concentrate is used in the third city. The number of packages sold weekly is recorded for the 20 weeks following the beginning of the campaign.</p>
 <p>These data are available at:</p>
-<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="analysis-of-variance.html#cb164-1" tabindex="-1"></a>ad_url <span class="ot">&lt;-</span> <span class="st">&quot;https://mcs.utm.utoronto.ca/~nosedal/data/ad-strategies.txt&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb158"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb158-1"><a href="analysis-of-variance.html#cb158-1" tabindex="-1"></a>ad_url <span class="ot">&lt;-</span> <span class="st">&quot;https://mcs.utm.utoronto.ca/~nosedal/data/ad-strategies.txt&quot;</span></span></code></pre></div>
 <p>The marketing manager wants to know if differences in sales exist between the three advertising strategies.</p>
 <p>To illustrate Fisher’s LSD method and the Bonferroni adjustment, consider the dataset described above and assume we tested to determine whether population means differ using a <span class="math inline">\(5 \%\)</span> significance level. The three sample means are: <span class="math inline">\(577.55,653.0\)</span>, and 608.65 .
 The pair-wise absolute differences are</p>
@@ -2521,8 +2538,8 @@ The pair-wise absolute differences are</p>
 \end{aligned}
 \]</span></p>
 <p>If we conduct the LSD procedure with <span class="math inline">\(\alpha=0.05\)</span> we find <span class="math inline">\(\left|t_{\alpha / 2, n-k}\right|=\left|t_{0.025,57}\right|=|-2.0024655|=2.0024655\)</span></p>
-<div class="sourceCode" id="cb165"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb165-1"><a href="analysis-of-variance.html#cb165-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.025</span>, <span class="dv">57</span>)</span>
-<span id="cb165-2"><a href="analysis-of-variance.html#cb165-2" tabindex="-1"></a><span class="do">## [1] -2.002465</span></span></code></pre></div>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="analysis-of-variance.html#cb159-1" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.025</span>, <span class="dv">57</span>)</span>
+<span id="cb159-2"><a href="analysis-of-variance.html#cb159-2" tabindex="-1"></a><span class="do">## [1] -2.002465</span></span></code></pre></div>
 <p><span class="math display">\[
 \text{LSD} = t_{\alpha / 2} \cdot \sqrt{MSE \left( \frac{1}{n_i} + \frac{1}{n_j} \right)}
 \approx 2.002 \cdot \sqrt{8894 \left( \frac{1}{20} + \frac{1}{20} \right)} = 59.71
@@ -3126,13 +3143,13 @@ Question 12
 <div class="content">
 <p>Since p-value <span class="math inline">\(= 0.2185 &gt; \alpha = 0.05\)</span>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>.</p>
 <p>There is <strong>not</strong> sufficient evidence to conclude that the mean shortfall differs among the three margarine brands. The observed difference in sample means could easily be due to random variation.</p>
-<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="analysis-of-variance.html#cb166-1" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb166-2"><a href="analysis-of-variance.html#cb166-2" tabindex="-1"></a>b2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">4</span>)</span>
-<span id="cb166-3"><a href="analysis-of-variance.html#cb166-3" tabindex="-1"></a>b3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb166-4"><a href="analysis-of-variance.html#cb166-4" tabindex="-1"></a>differences <span class="ot">&lt;-</span> <span class="fu">c</span>(b1, b2, b3)</span>
-<span id="cb166-5"><a href="analysis-of-variance.html#cb166-5" tabindex="-1"></a>brand <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Brand1&quot;</span>,<span class="st">&quot;Brand2&quot;</span>,<span class="st">&quot;Brand3&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>))</span>
-<span id="cb166-6"><a href="analysis-of-variance.html#cb166-6" tabindex="-1"></a><span class="fu">oneway.test</span>(differences <span class="sc">~</span> brand, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb166-7"><a href="analysis-of-variance.html#cb166-7" tabindex="-1"></a><span class="co"># F = 1.6864, p-value = 0.2185</span></span></code></pre></div>
+<div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="analysis-of-variance.html#cb160-1" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb160-2"><a href="analysis-of-variance.html#cb160-2" tabindex="-1"></a>b2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">4</span>)</span>
+<span id="cb160-3"><a href="analysis-of-variance.html#cb160-3" tabindex="-1"></a>b3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb160-4"><a href="analysis-of-variance.html#cb160-4" tabindex="-1"></a>differences <span class="ot">&lt;-</span> <span class="fu">c</span>(b1, b2, b3)</span>
+<span id="cb160-5"><a href="analysis-of-variance.html#cb160-5" tabindex="-1"></a>brand <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Brand1&quot;</span>,<span class="st">&quot;Brand2&quot;</span>,<span class="st">&quot;Brand3&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>))</span>
+<span id="cb160-6"><a href="analysis-of-variance.html#cb160-6" tabindex="-1"></a><span class="fu">oneway.test</span>(differences <span class="sc">~</span> brand, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb160-7"><a href="analysis-of-variance.html#cb160-7" tabindex="-1"></a><span class="co"># F = 1.6864, p-value = 0.2185</span></span></code></pre></div>
 </div>
 </details>
 <hr />
@@ -3464,13 +3481,13 @@ sales</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="analysis-of-variance.html#cb168-1" tabindex="-1"></a>salesA <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span>
-<span id="cb168-2"><a href="analysis-of-variance.html#cb168-2" tabindex="-1"></a>salesB <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">10</span>)</span>
-<span id="cb168-3"><a href="analysis-of-variance.html#cb168-3" tabindex="-1"></a>salesC <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">13</span>, <span class="dv">11</span>, <span class="dv">10</span>)</span>
-<span id="cb168-4"><a href="analysis-of-variance.html#cb168-4" tabindex="-1"></a></span>
-<span id="cb168-5"><a href="analysis-of-variance.html#cb168-5" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">c</span>(salesA, salesB, salesC)</span>
-<span id="cb168-6"><a href="analysis-of-variance.html#cb168-6" tabindex="-1"></a>sales</span>
-<span id="cb168-7"><a href="analysis-of-variance.html#cb168-7" tabindex="-1"></a><span class="co"># [1]  6 10  7  9 10  8 12 10 14 13 11 10</span></span></code></pre></div>
+<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="analysis-of-variance.html#cb162-1" tabindex="-1"></a>salesA <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span>
+<span id="cb162-2"><a href="analysis-of-variance.html#cb162-2" tabindex="-1"></a>salesB <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">10</span>)</span>
+<span id="cb162-3"><a href="analysis-of-variance.html#cb162-3" tabindex="-1"></a>salesC <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">13</span>, <span class="dv">11</span>, <span class="dv">10</span>)</span>
+<span id="cb162-4"><a href="analysis-of-variance.html#cb162-4" tabindex="-1"></a></span>
+<span id="cb162-5"><a href="analysis-of-variance.html#cb162-5" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">c</span>(salesA, salesB, salesC)</span>
+<span id="cb162-6"><a href="analysis-of-variance.html#cb162-6" tabindex="-1"></a>sales</span>
+<span id="cb162-7"><a href="analysis-of-variance.html#cb162-7" tabindex="-1"></a><span class="co"># [1]  6 10  7  9 10  8 12 10 14 13 11 10</span></span></code></pre></div>
 </div>
 </details>
 <hr />
@@ -3515,10 +3532,10 @@ country</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="analysis-of-variance.html#cb169-1" tabindex="-1"></a>country <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">&quot;A&quot;</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">&quot;B&quot;</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">&quot;C&quot;</span>, <span class="dv">4</span>)))</span>
-<span id="cb169-2"><a href="analysis-of-variance.html#cb169-2" tabindex="-1"></a>country</span>
-<span id="cb169-3"><a href="analysis-of-variance.html#cb169-3" tabindex="-1"></a><span class="co"># [1] A A A A B B B B C C C C</span></span>
-<span id="cb169-4"><a href="analysis-of-variance.html#cb169-4" tabindex="-1"></a><span class="co"># Levels: A B C</span></span></code></pre></div>
+<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="analysis-of-variance.html#cb163-1" tabindex="-1"></a>country <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">&quot;A&quot;</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">&quot;B&quot;</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">&quot;C&quot;</span>, <span class="dv">4</span>)))</span>
+<span id="cb163-2"><a href="analysis-of-variance.html#cb163-2" tabindex="-1"></a>country</span>
+<span id="cb163-3"><a href="analysis-of-variance.html#cb163-3" tabindex="-1"></a><span class="co"># [1] A A A A B B B B C C C C</span></span>
+<span id="cb163-4"><a href="analysis-of-variance.html#cb163-4" tabindex="-1"></a><span class="co"># Levels: A B C</span></span></code></pre></div>
 </div>
 </details>
 <hr />
@@ -3567,9 +3584,9 @@ tapply(___, ___, ___)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="analysis-of-variance.html#cb170-1" tabindex="-1"></a><span class="fu">tapply</span>(sales, country, mean)</span>
-<span id="cb170-2"><a href="analysis-of-variance.html#cb170-2" tabindex="-1"></a><span class="co">#  A  B  C</span></span>
-<span id="cb170-3"><a href="analysis-of-variance.html#cb170-3" tabindex="-1"></a><span class="co">#  8 10 12</span></span></code></pre></div>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="analysis-of-variance.html#cb164-1" tabindex="-1"></a><span class="fu">tapply</span>(sales, country, mean)</span>
+<span id="cb164-2"><a href="analysis-of-variance.html#cb164-2" tabindex="-1"></a><span class="co">#  A  B  C</span></span>
+<span id="cb164-3"><a href="analysis-of-variance.html#cb164-3" tabindex="-1"></a><span class="co">#  8 10 12</span></span></code></pre></div>
 <p>Country A has the lowest mean (8), Country C the highest (12).</p>
 </div>
 </details>
@@ -3618,8 +3635,8 @@ mean(___)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb171"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb171-1"><a href="analysis-of-variance.html#cb171-1" tabindex="-1"></a><span class="fu">mean</span>(sales)</span>
-<span id="cb171-2"><a href="analysis-of-variance.html#cb171-2" tabindex="-1"></a><span class="co"># [1] 10</span></span></code></pre></div>
+<div class="sourceCode" id="cb165"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb165-1"><a href="analysis-of-variance.html#cb165-1" tabindex="-1"></a><span class="fu">mean</span>(sales)</span>
+<span id="cb165-2"><a href="analysis-of-variance.html#cb165-2" tabindex="-1"></a><span class="co"># [1] 10</span></span></code></pre></div>
 <p>The grand mean is <span class="math inline">\(\bar{x} = 10\)</span>, equal to the average of the three group means <span class="math inline">\((8 + 10 + 12)/3 = 10\)</span> because the group sizes are equal.</p>
 </div>
 </details>
@@ -3669,9 +3686,9 @@ tapply(sales, country, ___)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="analysis-of-variance.html#cb172-1" tabindex="-1"></a><span class="fu">tapply</span>(sales, country, var)</span>
-<span id="cb172-2"><a href="analysis-of-variance.html#cb172-2" tabindex="-1"></a><span class="co">#        A        B        C</span></span>
-<span id="cb172-3"><a href="analysis-of-variance.html#cb172-3" tabindex="-1"></a><span class="co"># 3.333333 2.666667 3.333333</span></span></code></pre></div>
+<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="analysis-of-variance.html#cb166-1" tabindex="-1"></a><span class="fu">tapply</span>(sales, country, var)</span>
+<span id="cb166-2"><a href="analysis-of-variance.html#cb166-2" tabindex="-1"></a><span class="co">#        A        B        C</span></span>
+<span id="cb166-3"><a href="analysis-of-variance.html#cb166-3" tabindex="-1"></a><span class="co"># 3.333333 2.666667 3.333333</span></span></code></pre></div>
 <p>Countries A and C have sample variance <span class="math inline">\(\approx 3.33\)</span> and Country B has <span class="math inline">\(\approx 2.67\)</span>. These values are similar in this small sample and do not show an obvious variance difference, supporting the equal-variance assumption. Note that similar-looking sample variances do not prove that the population variances are equal; the assumption should be checked with additional diagnostic tools (e.g., Levene’s test) in practice.</p>
 </div>
 </details>
@@ -3723,13 +3740,13 @@ anova(model)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="analysis-of-variance.html#cb173-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(sales <span class="sc">~</span> country)</span>
-<span id="cb173-2"><a href="analysis-of-variance.html#cb173-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
-<span id="cb173-3"><a href="analysis-of-variance.html#cb173-3" tabindex="-1"></a><span class="co"># Analysis of Variance Table</span></span>
-<span id="cb173-4"><a href="analysis-of-variance.html#cb173-4" tabindex="-1"></a><span class="co"># Response: sales</span></span>
-<span id="cb173-5"><a href="analysis-of-variance.html#cb173-5" tabindex="-1"></a><span class="co">#           Df Sum Sq Mean Sq F value  Pr(&gt;F)</span></span>
-<span id="cb173-6"><a href="analysis-of-variance.html#cb173-6" tabindex="-1"></a><span class="co"># country    2     32  16.000  5.1429 0.03240 *</span></span>
-<span id="cb173-7"><a href="analysis-of-variance.html#cb173-7" tabindex="-1"></a><span class="co"># Residuals  9     28   3.111</span></span></code></pre></div>
+<div class="sourceCode" id="cb167"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb167-1"><a href="analysis-of-variance.html#cb167-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(sales <span class="sc">~</span> country)</span>
+<span id="cb167-2"><a href="analysis-of-variance.html#cb167-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
+<span id="cb167-3"><a href="analysis-of-variance.html#cb167-3" tabindex="-1"></a><span class="co"># Analysis of Variance Table</span></span>
+<span id="cb167-4"><a href="analysis-of-variance.html#cb167-4" tabindex="-1"></a><span class="co"># Response: sales</span></span>
+<span id="cb167-5"><a href="analysis-of-variance.html#cb167-5" tabindex="-1"></a><span class="co">#           Df Sum Sq Mean Sq F value  Pr(&gt;F)</span></span>
+<span id="cb167-6"><a href="analysis-of-variance.html#cb167-6" tabindex="-1"></a><span class="co"># country    2     32  16.000  5.1429 0.03240 *</span></span>
+<span id="cb167-7"><a href="analysis-of-variance.html#cb167-7" tabindex="-1"></a><span class="co"># Residuals  9     28   3.111</span></span></code></pre></div>
 <p><span class="math inline">\(F^* = 5.1429\)</span>, p-value <span class="math inline">\(= 0.0324 &lt; 0.05\)</span> → reject <span class="math inline">\(H_0\)</span>. Not all country means are equal.</p>
 </div>
 </details>
@@ -3781,9 +3798,9 @@ oneway.test(sales ~ country, var.equal = ___)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="analysis-of-variance.html#cb174-1" tabindex="-1"></a><span class="fu">oneway.test</span>(sales <span class="sc">~</span> country, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb174-2"><a href="analysis-of-variance.html#cb174-2" tabindex="-1"></a><span class="co"># One-way analysis of means</span></span>
-<span id="cb174-3"><a href="analysis-of-variance.html#cb174-3" tabindex="-1"></a><span class="co"># F = 5.1429, num df = 2, denom df = 9, p-value = 0.0324</span></span></code></pre></div>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="analysis-of-variance.html#cb168-1" tabindex="-1"></a><span class="fu">oneway.test</span>(sales <span class="sc">~</span> country, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb168-2"><a href="analysis-of-variance.html#cb168-2" tabindex="-1"></a><span class="co"># One-way analysis of means</span></span>
+<span id="cb168-3"><a href="analysis-of-variance.html#cb168-3" tabindex="-1"></a><span class="co"># F = 5.1429, num df = 2, denom df = 9, p-value = 0.0324</span></span></code></pre></div>
 <p>Same result as <code>aov()</code>: <span class="math inline">\(F = 5.1429\)</span>, p-value <span class="math inline">\(= 0.0324\)</span>. Both functions implement the same classical ANOVA when <code>var.equal = TRUE</code>.</p>
 </div>
 </details>
@@ -3836,12 +3853,12 @@ anova(model)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="analysis-of-variance.html#cb175-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(sales <span class="sc">~</span> country)   <span class="co"># response ~ group</span></span>
-<span id="cb175-2"><a href="analysis-of-variance.html#cb175-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
-<span id="cb175-3"><a href="analysis-of-variance.html#cb175-3" tabindex="-1"></a><span class="co"># Response: sales</span></span>
-<span id="cb175-4"><a href="analysis-of-variance.html#cb175-4" tabindex="-1"></a><span class="co">#           Df Sum Sq Mean Sq F value Pr(&gt;F)</span></span>
-<span id="cb175-5"><a href="analysis-of-variance.html#cb175-5" tabindex="-1"></a><span class="co"># country    2     32      16  5.1429 0.0324 *</span></span>
-<span id="cb175-6"><a href="analysis-of-variance.html#cb175-6" tabindex="-1"></a><span class="co"># Residuals  9     28       3</span></span></code></pre></div>
+<div class="sourceCode" id="cb169"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb169-1"><a href="analysis-of-variance.html#cb169-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(sales <span class="sc">~</span> country)   <span class="co"># response ~ group</span></span>
+<span id="cb169-2"><a href="analysis-of-variance.html#cb169-2" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
+<span id="cb169-3"><a href="analysis-of-variance.html#cb169-3" tabindex="-1"></a><span class="co"># Response: sales</span></span>
+<span id="cb169-4"><a href="analysis-of-variance.html#cb169-4" tabindex="-1"></a><span class="co">#           Df Sum Sq Mean Sq F value Pr(&gt;F)</span></span>
+<span id="cb169-5"><a href="analysis-of-variance.html#cb169-5" tabindex="-1"></a><span class="co"># country    2     32      16  5.1429 0.0324 *</span></span>
+<span id="cb169-6"><a href="analysis-of-variance.html#cb169-6" tabindex="-1"></a><span class="co"># Residuals  9     28       3</span></span></code></pre></div>
 <p>The response variable (<code>sales</code>) must appear on the <strong>left</strong> of <code>~</code> and the grouping factor (<code>country</code>) on the <strong>right</strong>.</p>
 </div>
 </details>
@@ -3895,11 +3912,11 @@ boxplot(____ ~ ____,
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="analysis-of-variance.html#cb176-1" tabindex="-1"></a><span class="fu">boxplot</span>(sales <span class="sc">~</span> country,</span>
-<span id="cb176-2"><a href="analysis-of-variance.html#cb176-2" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Sales by Country&quot;</span>,</span>
-<span id="cb176-3"><a href="analysis-of-variance.html#cb176-3" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Country&quot;</span>,</span>
-<span id="cb176-4"><a href="analysis-of-variance.html#cb176-4" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Sales&quot;</span>)</span></code></pre></div>
-<p>The boxplot shows three increasing medians: <span class="math inline">\(\tilde{x}_A = 8\)</span> (sorted: 6, 7, <strong>(7+9)/2</strong> = 8), <span class="math inline">\(\tilde{x}_B = 10\)</span> (sorted: 8, 10, <strong>(10+10)/2</strong> = 10), <span class="math inline">\(\tilde{x}_C = 12\)</span> (sorted: 10, 11, <strong>(11+13)/2</strong> = 12). Country C has the highest median and Country A the lowest, consistent with the ANOVA result that group means differ.</p>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="analysis-of-variance.html#cb170-1" tabindex="-1"></a><span class="fu">boxplot</span>(sales <span class="sc">~</span> country,</span>
+<span id="cb170-2"><a href="analysis-of-variance.html#cb170-2" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Sales by Country&quot;</span>,</span>
+<span id="cb170-3"><a href="analysis-of-variance.html#cb170-3" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Country&quot;</span>,</span>
+<span id="cb170-4"><a href="analysis-of-variance.html#cb170-4" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Sales&quot;</span>)</span></code></pre></div>
+<p>The boxplot shows three increasing medians: <span class="math inline">\(\tilde{x}_A = 8\)</span> (sorted: 6, 7, 9, 10; median <strong>(7+9)/2</strong> = 8), <span class="math inline">\(\tilde{x}_B = 10\)</span> (sorted: 8, 10, 10, 12; median <strong>(10+10)/2</strong> = 10), <span class="math inline">\(\tilde{x}_C = 12\)</span> (sorted: 10, 11, 13, 14; median <strong>(11+13)/2</strong> = 12). Country C has the highest median and Country A the lowest, consistent with the ANOVA result that group means differ.</p>
 </div>
 </details>
 <hr />
@@ -4519,41 +4536,41 @@ pairwise.t.test(study$score, study$method,
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb178"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb178-1"><a href="analysis-of-variance.html#cb178-1" tabindex="-1"></a>study <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-study-methods.csv&quot;</span>)</span>
-<span id="cb178-2"><a href="analysis-of-variance.html#cb178-2" tabindex="-1"></a></span>
-<span id="cb178-3"><a href="analysis-of-variance.html#cb178-3" tabindex="-1"></a><span class="co"># (b)</span></span>
-<span id="cb178-4"><a href="analysis-of-variance.html#cb178-4" tabindex="-1"></a><span class="fu">table</span>(study<span class="sc">$</span>method)</span>
-<span id="cb178-5"><a href="analysis-of-variance.html#cb178-5" tabindex="-1"></a><span class="co"># Group Lecture  Online SelfStudy    Tutor</span></span>
-<span id="cb178-6"><a href="analysis-of-variance.html#cb178-6" tabindex="-1"></a><span class="co">#    12       8      10        11        9</span></span>
-<span id="cb178-7"><a href="analysis-of-variance.html#cb178-7" tabindex="-1"></a></span>
-<span id="cb178-8"><a href="analysis-of-variance.html#cb178-8" tabindex="-1"></a><span class="co"># (c)</span></span>
-<span id="cb178-9"><a href="analysis-of-variance.html#cb178-9" tabindex="-1"></a><span class="fu">tapply</span>(study<span class="sc">$</span>score, study<span class="sc">$</span>method, mean)</span>
-<span id="cb178-10"><a href="analysis-of-variance.html#cb178-10" tabindex="-1"></a><span class="co">#    Group  Lecture   Online SelfStudy    Tutor</span></span>
-<span id="cb178-11"><a href="analysis-of-variance.html#cb178-11" tabindex="-1"></a><span class="co"># 81.6667  72.1250  76.9000   74.0909  86.6667</span></span>
-<span id="cb178-12"><a href="analysis-of-variance.html#cb178-12" tabindex="-1"></a></span>
-<span id="cb178-13"><a href="analysis-of-variance.html#cb178-13" tabindex="-1"></a><span class="co"># (d)</span></span>
-<span id="cb178-14"><a href="analysis-of-variance.html#cb178-14" tabindex="-1"></a><span class="fu">boxplot</span>(score <span class="sc">~</span> method,</span>
-<span id="cb178-15"><a href="analysis-of-variance.html#cb178-15" tabindex="-1"></a>        <span class="at">data  =</span> study,</span>
-<span id="cb178-16"><a href="analysis-of-variance.html#cb178-16" tabindex="-1"></a>        <span class="at">main  =</span> <span class="st">&quot;Final Exam Scores by Study Method&quot;</span>,</span>
-<span id="cb178-17"><a href="analysis-of-variance.html#cb178-17" tabindex="-1"></a>        <span class="at">xlab  =</span> <span class="st">&quot;Study Method&quot;</span>,</span>
-<span id="cb178-18"><a href="analysis-of-variance.html#cb178-18" tabindex="-1"></a>        <span class="at">ylab  =</span> <span class="st">&quot;Final Exam Score&quot;</span>)</span>
-<span id="cb178-19"><a href="analysis-of-variance.html#cb178-19" tabindex="-1"></a></span>
-<span id="cb178-20"><a href="analysis-of-variance.html#cb178-20" tabindex="-1"></a><span class="co"># (e)</span></span>
-<span id="cb178-21"><a href="analysis-of-variance.html#cb178-21" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(score <span class="sc">~</span> method, <span class="at">data =</span> study)</span>
-<span id="cb178-22"><a href="analysis-of-variance.html#cb178-22" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
-<span id="cb178-23"><a href="analysis-of-variance.html#cb178-23" tabindex="-1"></a><span class="co"># Response: score</span></span>
-<span id="cb178-24"><a href="analysis-of-variance.html#cb178-24" tabindex="-1"></a><span class="co">#           Df  Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
-<span id="cb178-25"><a href="analysis-of-variance.html#cb178-25" tabindex="-1"></a><span class="co"># method     4 1284.83  321.21  39.134 4.129e-14 ***</span></span>
-<span id="cb178-26"><a href="analysis-of-variance.html#cb178-26" tabindex="-1"></a><span class="co"># Residuals 45  369.35    8.21</span></span>
-<span id="cb178-27"><a href="analysis-of-variance.html#cb178-27" tabindex="-1"></a></span>
-<span id="cb178-28"><a href="analysis-of-variance.html#cb178-28" tabindex="-1"></a><span class="co"># (g)</span></span>
-<span id="cb178-29"><a href="analysis-of-variance.html#cb178-29" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(study<span class="sc">$</span>score, study<span class="sc">$</span>method,</span>
-<span id="cb178-30"><a href="analysis-of-variance.html#cb178-30" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span>
-<span id="cb178-31"><a href="analysis-of-variance.html#cb178-31" tabindex="-1"></a><span class="co">#           Group   Lecture Online  SelfStudy</span></span>
-<span id="cb178-32"><a href="analysis-of-variance.html#cb178-32" tabindex="-1"></a><span class="co"># Lecture   3.7e-08 -       -       -</span></span>
-<span id="cb178-33"><a href="analysis-of-variance.html#cb178-33" tabindex="-1"></a><span class="co"># Online    0.0033  0.0102  -       -</span></span>
-<span id="cb178-34"><a href="analysis-of-variance.html#cb178-34" tabindex="-1"></a><span class="co"># SelfStudy 9.9e-07 1.0000  0.2979  -</span></span>
-<span id="cb178-35"><a href="analysis-of-variance.html#cb178-35" tabindex="-1"></a><span class="co"># Tutor     0.0027  1.3e-12 2.4e-08 1.1e-11</span></span></code></pre></div>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="analysis-of-variance.html#cb172-1" tabindex="-1"></a>study <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-study-methods.csv&quot;</span>)</span>
+<span id="cb172-2"><a href="analysis-of-variance.html#cb172-2" tabindex="-1"></a></span>
+<span id="cb172-3"><a href="analysis-of-variance.html#cb172-3" tabindex="-1"></a><span class="co"># (b)</span></span>
+<span id="cb172-4"><a href="analysis-of-variance.html#cb172-4" tabindex="-1"></a><span class="fu">table</span>(study<span class="sc">$</span>method)</span>
+<span id="cb172-5"><a href="analysis-of-variance.html#cb172-5" tabindex="-1"></a><span class="co"># Group Lecture  Online SelfStudy    Tutor</span></span>
+<span id="cb172-6"><a href="analysis-of-variance.html#cb172-6" tabindex="-1"></a><span class="co">#    12       8      10        11        9</span></span>
+<span id="cb172-7"><a href="analysis-of-variance.html#cb172-7" tabindex="-1"></a></span>
+<span id="cb172-8"><a href="analysis-of-variance.html#cb172-8" tabindex="-1"></a><span class="co"># (c)</span></span>
+<span id="cb172-9"><a href="analysis-of-variance.html#cb172-9" tabindex="-1"></a><span class="fu">tapply</span>(study<span class="sc">$</span>score, study<span class="sc">$</span>method, mean)</span>
+<span id="cb172-10"><a href="analysis-of-variance.html#cb172-10" tabindex="-1"></a><span class="co">#    Group  Lecture   Online SelfStudy    Tutor</span></span>
+<span id="cb172-11"><a href="analysis-of-variance.html#cb172-11" tabindex="-1"></a><span class="co"># 81.6667  72.1250  76.9000   74.0909  86.6667</span></span>
+<span id="cb172-12"><a href="analysis-of-variance.html#cb172-12" tabindex="-1"></a></span>
+<span id="cb172-13"><a href="analysis-of-variance.html#cb172-13" tabindex="-1"></a><span class="co"># (d)</span></span>
+<span id="cb172-14"><a href="analysis-of-variance.html#cb172-14" tabindex="-1"></a><span class="fu">boxplot</span>(score <span class="sc">~</span> method,</span>
+<span id="cb172-15"><a href="analysis-of-variance.html#cb172-15" tabindex="-1"></a>        <span class="at">data  =</span> study,</span>
+<span id="cb172-16"><a href="analysis-of-variance.html#cb172-16" tabindex="-1"></a>        <span class="at">main  =</span> <span class="st">&quot;Final Exam Scores by Study Method&quot;</span>,</span>
+<span id="cb172-17"><a href="analysis-of-variance.html#cb172-17" tabindex="-1"></a>        <span class="at">xlab  =</span> <span class="st">&quot;Study Method&quot;</span>,</span>
+<span id="cb172-18"><a href="analysis-of-variance.html#cb172-18" tabindex="-1"></a>        <span class="at">ylab  =</span> <span class="st">&quot;Final Exam Score&quot;</span>)</span>
+<span id="cb172-19"><a href="analysis-of-variance.html#cb172-19" tabindex="-1"></a></span>
+<span id="cb172-20"><a href="analysis-of-variance.html#cb172-20" tabindex="-1"></a><span class="co"># (e)</span></span>
+<span id="cb172-21"><a href="analysis-of-variance.html#cb172-21" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(score <span class="sc">~</span> method, <span class="at">data =</span> study)</span>
+<span id="cb172-22"><a href="analysis-of-variance.html#cb172-22" tabindex="-1"></a><span class="fu">anova</span>(model)</span>
+<span id="cb172-23"><a href="analysis-of-variance.html#cb172-23" tabindex="-1"></a><span class="co"># Response: score</span></span>
+<span id="cb172-24"><a href="analysis-of-variance.html#cb172-24" tabindex="-1"></a><span class="co">#           Df  Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
+<span id="cb172-25"><a href="analysis-of-variance.html#cb172-25" tabindex="-1"></a><span class="co"># method     4 1284.83  321.21  39.134 4.129e-14 ***</span></span>
+<span id="cb172-26"><a href="analysis-of-variance.html#cb172-26" tabindex="-1"></a><span class="co"># Residuals 45  369.35    8.21</span></span>
+<span id="cb172-27"><a href="analysis-of-variance.html#cb172-27" tabindex="-1"></a></span>
+<span id="cb172-28"><a href="analysis-of-variance.html#cb172-28" tabindex="-1"></a><span class="co"># (g)</span></span>
+<span id="cb172-29"><a href="analysis-of-variance.html#cb172-29" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(study<span class="sc">$</span>score, study<span class="sc">$</span>method,</span>
+<span id="cb172-30"><a href="analysis-of-variance.html#cb172-30" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span>
+<span id="cb172-31"><a href="analysis-of-variance.html#cb172-31" tabindex="-1"></a><span class="co">#           Group   Lecture Online  SelfStudy</span></span>
+<span id="cb172-32"><a href="analysis-of-variance.html#cb172-32" tabindex="-1"></a><span class="co"># Lecture   3.7e-08 -       -       -</span></span>
+<span id="cb172-33"><a href="analysis-of-variance.html#cb172-33" tabindex="-1"></a><span class="co"># Online    0.0033  0.0102  -       -</span></span>
+<span id="cb172-34"><a href="analysis-of-variance.html#cb172-34" tabindex="-1"></a><span class="co"># SelfStudy 9.9e-07 1.0000  0.2979  -</span></span>
+<span id="cb172-35"><a href="analysis-of-variance.html#cb172-35" tabindex="-1"></a><span class="co"># Tutor     0.0027  1.3e-12 2.4e-08 1.1e-11</span></span></code></pre></div>
 <p><strong>(f) Interpretation:</strong> p-value <span class="math inline">\(= 4.13 \times 10^{-14} \ll 0.05\)</span> → <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is overwhelming evidence that at least two study methods have different mean exam scores.</p>
 <p><strong>(g) Bonferroni result:</strong> The Tutor group differs significantly from all other groups (all adjusted p <span class="math inline">\(&lt; 0.05\)</span>). Lecture and SelfStudy do not differ from each other (<span class="math inline">\(p = 1.00\)</span>), but both differ from Group and Tutor. Online differs from Group (<span class="math inline">\(p = 0.0033\)</span>), Lecture (<span class="math inline">\(p = 0.0102\)</span>), and Tutor, but not from SelfStudy (<span class="math inline">\(p = 0.298\)</span>). In total, 8 of the 10 pairs differ significantly at the 5% level; only Lecture–SelfStudy and Online–SelfStudy do not.</p>
 <blockquote>
@@ -4630,37 +4647,37 @@ anova(delivery_model)</textarea>
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb179"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb179-1"><a href="analysis-of-variance.html#cb179-1" tabindex="-1"></a>delivery <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-delivery-times.csv&quot;</span>)</span>
-<span id="cb179-2"><a href="analysis-of-variance.html#cb179-2" tabindex="-1"></a></span>
-<span id="cb179-3"><a href="analysis-of-variance.html#cb179-3" tabindex="-1"></a><span class="co"># (b)</span></span>
-<span id="cb179-4"><a href="analysis-of-variance.html#cb179-4" tabindex="-1"></a><span class="fu">table</span>(delivery<span class="sc">$</span>company)</span>
-<span id="cb179-5"><a href="analysis-of-variance.html#cb179-5" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
-<span id="cb179-6"><a href="analysis-of-variance.html#cb179-6" tabindex="-1"></a><span class="co">#        7        9        8       10</span></span>
-<span id="cb179-7"><a href="analysis-of-variance.html#cb179-7" tabindex="-1"></a></span>
-<span id="cb179-8"><a href="analysis-of-variance.html#cb179-8" tabindex="-1"></a><span class="co"># (c)</span></span>
-<span id="cb179-9"><a href="analysis-of-variance.html#cb179-9" tabindex="-1"></a><span class="fu">tapply</span>(delivery<span class="sc">$</span>time, delivery<span class="sc">$</span>company, mean)</span>
-<span id="cb179-10"><a href="analysis-of-variance.html#cb179-10" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
-<span id="cb179-11"><a href="analysis-of-variance.html#cb179-11" tabindex="-1"></a><span class="co">#     41.0     57.0     48.0     64.9</span></span>
-<span id="cb179-12"><a href="analysis-of-variance.html#cb179-12" tabindex="-1"></a></span>
-<span id="cb179-13"><a href="analysis-of-variance.html#cb179-13" tabindex="-1"></a><span class="co"># (d)</span></span>
-<span id="cb179-14"><a href="analysis-of-variance.html#cb179-14" tabindex="-1"></a><span class="fu">tapply</span>(delivery<span class="sc">$</span>time, delivery<span class="sc">$</span>company, var)</span>
-<span id="cb179-15"><a href="analysis-of-variance.html#cb179-15" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
-<span id="cb179-16"><a href="analysis-of-variance.html#cb179-16" tabindex="-1"></a><span class="co">#    4.667    7.500    4.000    6.767</span></span>
-<span id="cb179-17"><a href="analysis-of-variance.html#cb179-17" tabindex="-1"></a></span>
-<span id="cb179-18"><a href="analysis-of-variance.html#cb179-18" tabindex="-1"></a><span class="co"># (e)</span></span>
-<span id="cb179-19"><a href="analysis-of-variance.html#cb179-19" tabindex="-1"></a><span class="fu">boxplot</span>(time <span class="sc">~</span> company,</span>
-<span id="cb179-20"><a href="analysis-of-variance.html#cb179-20" tabindex="-1"></a>        <span class="at">data =</span> delivery,</span>
-<span id="cb179-21"><a href="analysis-of-variance.html#cb179-21" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Delivery Times by Company&quot;</span>,</span>
-<span id="cb179-22"><a href="analysis-of-variance.html#cb179-22" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Company&quot;</span>,</span>
-<span id="cb179-23"><a href="analysis-of-variance.html#cb179-23" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Delivery Time (min)&quot;</span>)</span>
-<span id="cb179-24"><a href="analysis-of-variance.html#cb179-24" tabindex="-1"></a></span>
-<span id="cb179-25"><a href="analysis-of-variance.html#cb179-25" tabindex="-1"></a><span class="co"># (f)</span></span>
-<span id="cb179-26"><a href="analysis-of-variance.html#cb179-26" tabindex="-1"></a>delivery_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(time <span class="sc">~</span> company, <span class="at">data =</span> delivery)</span>
-<span id="cb179-27"><a href="analysis-of-variance.html#cb179-27" tabindex="-1"></a><span class="fu">anova</span>(delivery_model)</span>
-<span id="cb179-28"><a href="analysis-of-variance.html#cb179-28" tabindex="-1"></a><span class="co"># Response: time</span></span>
-<span id="cb179-29"><a href="analysis-of-variance.html#cb179-29" tabindex="-1"></a><span class="co">#           Df  Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
-<span id="cb179-30"><a href="analysis-of-variance.html#cb179-30" tabindex="-1"></a><span class="co"># company    3 2739.84  913.28  154.88 &lt; 2.2e-16 ***</span></span>
-<span id="cb179-31"><a href="analysis-of-variance.html#cb179-31" tabindex="-1"></a><span class="co"># Residuals 30  176.90    5.90</span></span></code></pre></div>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="analysis-of-variance.html#cb173-1" tabindex="-1"></a>delivery <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-delivery-times.csv&quot;</span>)</span>
+<span id="cb173-2"><a href="analysis-of-variance.html#cb173-2" tabindex="-1"></a></span>
+<span id="cb173-3"><a href="analysis-of-variance.html#cb173-3" tabindex="-1"></a><span class="co"># (b)</span></span>
+<span id="cb173-4"><a href="analysis-of-variance.html#cb173-4" tabindex="-1"></a><span class="fu">table</span>(delivery<span class="sc">$</span>company)</span>
+<span id="cb173-5"><a href="analysis-of-variance.html#cb173-5" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
+<span id="cb173-6"><a href="analysis-of-variance.html#cb173-6" tabindex="-1"></a><span class="co">#        7        9        8       10</span></span>
+<span id="cb173-7"><a href="analysis-of-variance.html#cb173-7" tabindex="-1"></a></span>
+<span id="cb173-8"><a href="analysis-of-variance.html#cb173-8" tabindex="-1"></a><span class="co"># (c)</span></span>
+<span id="cb173-9"><a href="analysis-of-variance.html#cb173-9" tabindex="-1"></a><span class="fu">tapply</span>(delivery<span class="sc">$</span>time, delivery<span class="sc">$</span>company, mean)</span>
+<span id="cb173-10"><a href="analysis-of-variance.html#cb173-10" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
+<span id="cb173-11"><a href="analysis-of-variance.html#cb173-11" tabindex="-1"></a><span class="co">#     41.0     57.0     48.0     64.9</span></span>
+<span id="cb173-12"><a href="analysis-of-variance.html#cb173-12" tabindex="-1"></a></span>
+<span id="cb173-13"><a href="analysis-of-variance.html#cb173-13" tabindex="-1"></a><span class="co"># (d)</span></span>
+<span id="cb173-14"><a href="analysis-of-variance.html#cb173-14" tabindex="-1"></a><span class="fu">tapply</span>(delivery<span class="sc">$</span>time, delivery<span class="sc">$</span>company, var)</span>
+<span id="cb173-15"><a href="analysis-of-variance.html#cb173-15" tabindex="-1"></a><span class="co"># CompanyA CompanyB CompanyC CompanyD</span></span>
+<span id="cb173-16"><a href="analysis-of-variance.html#cb173-16" tabindex="-1"></a><span class="co">#    4.667    7.500    4.000    6.767</span></span>
+<span id="cb173-17"><a href="analysis-of-variance.html#cb173-17" tabindex="-1"></a></span>
+<span id="cb173-18"><a href="analysis-of-variance.html#cb173-18" tabindex="-1"></a><span class="co"># (e)</span></span>
+<span id="cb173-19"><a href="analysis-of-variance.html#cb173-19" tabindex="-1"></a><span class="fu">boxplot</span>(time <span class="sc">~</span> company,</span>
+<span id="cb173-20"><a href="analysis-of-variance.html#cb173-20" tabindex="-1"></a>        <span class="at">data =</span> delivery,</span>
+<span id="cb173-21"><a href="analysis-of-variance.html#cb173-21" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Delivery Times by Company&quot;</span>,</span>
+<span id="cb173-22"><a href="analysis-of-variance.html#cb173-22" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Company&quot;</span>,</span>
+<span id="cb173-23"><a href="analysis-of-variance.html#cb173-23" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Delivery Time (min)&quot;</span>)</span>
+<span id="cb173-24"><a href="analysis-of-variance.html#cb173-24" tabindex="-1"></a></span>
+<span id="cb173-25"><a href="analysis-of-variance.html#cb173-25" tabindex="-1"></a><span class="co"># (f)</span></span>
+<span id="cb173-26"><a href="analysis-of-variance.html#cb173-26" tabindex="-1"></a>delivery_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(time <span class="sc">~</span> company, <span class="at">data =</span> delivery)</span>
+<span id="cb173-27"><a href="analysis-of-variance.html#cb173-27" tabindex="-1"></a><span class="fu">anova</span>(delivery_model)</span>
+<span id="cb173-28"><a href="analysis-of-variance.html#cb173-28" tabindex="-1"></a><span class="co"># Response: time</span></span>
+<span id="cb173-29"><a href="analysis-of-variance.html#cb173-29" tabindex="-1"></a><span class="co">#           Df  Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
+<span id="cb173-30"><a href="analysis-of-variance.html#cb173-30" tabindex="-1"></a><span class="co"># company    3 2739.84  913.28  154.88 &lt; 2.2e-16 ***</span></span>
+<span id="cb173-31"><a href="analysis-of-variance.html#cb173-31" tabindex="-1"></a><span class="co"># Residuals 30  176.90    5.90</span></span></code></pre></div>
 <p><strong>(g)</strong> p-value <span class="math inline">\(&lt; 2.2 \times 10^{-16} \ll 0.05\)</span> → <strong>reject <span class="math inline">\(H_0\)</span></strong>. There is overwhelming evidence that at least two companies have different mean delivery times.</p>
 <p><strong>(h)</strong> <strong>Company A</strong> is fastest: <span class="math inline">\(\bar{x}_A = 41.0\)</span> min, the smallest mean.</p>
 <blockquote>
@@ -4733,35 +4750,35 @@ pairwise.t.test(fert$yield, fert$fertilizer,
 ✅ Answer
 </summary>
 <div class="content">
-<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="analysis-of-variance.html#cb180-1" tabindex="-1"></a>fert <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-fertilizer-yield.csv&quot;</span>)</span>
-<span id="cb180-2"><a href="analysis-of-variance.html#cb180-2" tabindex="-1"></a></span>
-<span id="cb180-3"><a href="analysis-of-variance.html#cb180-3" tabindex="-1"></a><span class="co"># (b)</span></span>
-<span id="cb180-4"><a href="analysis-of-variance.html#cb180-4" tabindex="-1"></a><span class="fu">table</span>(fert<span class="sc">$</span>fertilizer)</span>
-<span id="cb180-5"><a href="analysis-of-variance.html#cb180-5" tabindex="-1"></a><span class="co"># F1 F2 F3 F4</span></span>
-<span id="cb180-6"><a href="analysis-of-variance.html#cb180-6" tabindex="-1"></a><span class="co">#  8 10 12  9</span></span>
-<span id="cb180-7"><a href="analysis-of-variance.html#cb180-7" tabindex="-1"></a></span>
-<span id="cb180-8"><a href="analysis-of-variance.html#cb180-8" tabindex="-1"></a><span class="co"># (c)</span></span>
-<span id="cb180-9"><a href="analysis-of-variance.html#cb180-9" tabindex="-1"></a><span class="fu">boxplot</span>(yield <span class="sc">~</span> fertilizer,</span>
-<span id="cb180-10"><a href="analysis-of-variance.html#cb180-10" tabindex="-1"></a>        <span class="at">data =</span> fert,</span>
-<span id="cb180-11"><a href="analysis-of-variance.html#cb180-11" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Crop Yield by Fertilizer&quot;</span>,</span>
-<span id="cb180-12"><a href="analysis-of-variance.html#cb180-12" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Fertilizer&quot;</span>,</span>
-<span id="cb180-13"><a href="analysis-of-variance.html#cb180-13" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Yield&quot;</span>)</span>
-<span id="cb180-14"><a href="analysis-of-variance.html#cb180-14" tabindex="-1"></a></span>
-<span id="cb180-15"><a href="analysis-of-variance.html#cb180-15" tabindex="-1"></a><span class="co"># (d)</span></span>
-<span id="cb180-16"><a href="analysis-of-variance.html#cb180-16" tabindex="-1"></a>fert_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(yield <span class="sc">~</span> fertilizer, <span class="at">data =</span> fert)</span>
-<span id="cb180-17"><a href="analysis-of-variance.html#cb180-17" tabindex="-1"></a><span class="fu">anova</span>(fert_model)</span>
-<span id="cb180-18"><a href="analysis-of-variance.html#cb180-18" tabindex="-1"></a><span class="co"># Response: yield</span></span>
-<span id="cb180-19"><a href="analysis-of-variance.html#cb180-19" tabindex="-1"></a><span class="co">#            Df Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
-<span id="cb180-20"><a href="analysis-of-variance.html#cb180-20" tabindex="-1"></a><span class="co"># fertilizer  3 659.97  219.99   43.84 6.03e-12 ***</span></span>
-<span id="cb180-21"><a href="analysis-of-variance.html#cb180-21" tabindex="-1"></a><span class="co"># Residuals  35 175.62    5.02</span></span>
-<span id="cb180-22"><a href="analysis-of-variance.html#cb180-22" tabindex="-1"></a></span>
-<span id="cb180-23"><a href="analysis-of-variance.html#cb180-23" tabindex="-1"></a><span class="co"># (e)</span></span>
-<span id="cb180-24"><a href="analysis-of-variance.html#cb180-24" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(fert<span class="sc">$</span>yield, fert<span class="sc">$</span>fertilizer,</span>
-<span id="cb180-25"><a href="analysis-of-variance.html#cb180-25" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span>
-<span id="cb180-26"><a href="analysis-of-variance.html#cb180-26" tabindex="-1"></a><span class="co">#    F1      F2      F3</span></span>
-<span id="cb180-27"><a href="analysis-of-variance.html#cb180-27" tabindex="-1"></a><span class="co"># F2 1.8e-05 -       -</span></span>
-<span id="cb180-28"><a href="analysis-of-variance.html#cb180-28" tabindex="-1"></a><span class="co"># F3 7.3e-12 3.7e-05 -</span></span>
-<span id="cb180-29"><a href="analysis-of-variance.html#cb180-29" tabindex="-1"></a><span class="co"># F4 0.049   0.054   1.1e-08</span></span></code></pre></div>
+<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="analysis-of-variance.html#cb174-1" tabindex="-1"></a>fert <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;ch8-fertilizer-yield.csv&quot;</span>)</span>
+<span id="cb174-2"><a href="analysis-of-variance.html#cb174-2" tabindex="-1"></a></span>
+<span id="cb174-3"><a href="analysis-of-variance.html#cb174-3" tabindex="-1"></a><span class="co"># (b)</span></span>
+<span id="cb174-4"><a href="analysis-of-variance.html#cb174-4" tabindex="-1"></a><span class="fu">table</span>(fert<span class="sc">$</span>fertilizer)</span>
+<span id="cb174-5"><a href="analysis-of-variance.html#cb174-5" tabindex="-1"></a><span class="co"># F1 F2 F3 F4</span></span>
+<span id="cb174-6"><a href="analysis-of-variance.html#cb174-6" tabindex="-1"></a><span class="co">#  8 10 12  9</span></span>
+<span id="cb174-7"><a href="analysis-of-variance.html#cb174-7" tabindex="-1"></a></span>
+<span id="cb174-8"><a href="analysis-of-variance.html#cb174-8" tabindex="-1"></a><span class="co"># (c)</span></span>
+<span id="cb174-9"><a href="analysis-of-variance.html#cb174-9" tabindex="-1"></a><span class="fu">boxplot</span>(yield <span class="sc">~</span> fertilizer,</span>
+<span id="cb174-10"><a href="analysis-of-variance.html#cb174-10" tabindex="-1"></a>        <span class="at">data =</span> fert,</span>
+<span id="cb174-11"><a href="analysis-of-variance.html#cb174-11" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">&quot;Crop Yield by Fertilizer&quot;</span>,</span>
+<span id="cb174-12"><a href="analysis-of-variance.html#cb174-12" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">&quot;Fertilizer&quot;</span>,</span>
+<span id="cb174-13"><a href="analysis-of-variance.html#cb174-13" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">&quot;Yield&quot;</span>)</span>
+<span id="cb174-14"><a href="analysis-of-variance.html#cb174-14" tabindex="-1"></a></span>
+<span id="cb174-15"><a href="analysis-of-variance.html#cb174-15" tabindex="-1"></a><span class="co"># (d)</span></span>
+<span id="cb174-16"><a href="analysis-of-variance.html#cb174-16" tabindex="-1"></a>fert_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(yield <span class="sc">~</span> fertilizer, <span class="at">data =</span> fert)</span>
+<span id="cb174-17"><a href="analysis-of-variance.html#cb174-17" tabindex="-1"></a><span class="fu">anova</span>(fert_model)</span>
+<span id="cb174-18"><a href="analysis-of-variance.html#cb174-18" tabindex="-1"></a><span class="co"># Response: yield</span></span>
+<span id="cb174-19"><a href="analysis-of-variance.html#cb174-19" tabindex="-1"></a><span class="co">#            Df Sum Sq Mean Sq F value    Pr(&gt;F)</span></span>
+<span id="cb174-20"><a href="analysis-of-variance.html#cb174-20" tabindex="-1"></a><span class="co"># fertilizer  3 659.97  219.99   43.84 6.03e-12 ***</span></span>
+<span id="cb174-21"><a href="analysis-of-variance.html#cb174-21" tabindex="-1"></a><span class="co"># Residuals  35 175.62    5.02</span></span>
+<span id="cb174-22"><a href="analysis-of-variance.html#cb174-22" tabindex="-1"></a></span>
+<span id="cb174-23"><a href="analysis-of-variance.html#cb174-23" tabindex="-1"></a><span class="co"># (e)</span></span>
+<span id="cb174-24"><a href="analysis-of-variance.html#cb174-24" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(fert<span class="sc">$</span>yield, fert<span class="sc">$</span>fertilizer,</span>
+<span id="cb174-25"><a href="analysis-of-variance.html#cb174-25" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span>
+<span id="cb174-26"><a href="analysis-of-variance.html#cb174-26" tabindex="-1"></a><span class="co">#    F1      F2      F3</span></span>
+<span id="cb174-27"><a href="analysis-of-variance.html#cb174-27" tabindex="-1"></a><span class="co"># F2 1.8e-05 -       -</span></span>
+<span id="cb174-28"><a href="analysis-of-variance.html#cb174-28" tabindex="-1"></a><span class="co"># F3 7.3e-12 3.7e-05 -</span></span>
+<span id="cb174-29"><a href="analysis-of-variance.html#cb174-29" tabindex="-1"></a><span class="co"># F4 0.049   0.054   1.1e-08</span></span></code></pre></div>
 <p>ANOVA result: <span class="math inline">\(F = 43.84\)</span>, p-value <span class="math inline">\(= 6.03 \times 10^{-12} \ll 0.05\)</span> → <strong>reject <span class="math inline">\(H_0\)</span></strong>.</p>
 <p>Bonferroni pairwise results:
 - F1 vs F2, F1 vs F3, F2 vs F3, F3 vs F4: all significantly different (p <span class="math inline">\(\ll 0.05\)</span>).
